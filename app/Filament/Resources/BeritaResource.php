@@ -13,6 +13,8 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Actions\DeleteAction;
+use Illuminate\Support\Facades\Storage;
 
 class BeritaResource extends Resource
 {
@@ -35,16 +37,26 @@ class BeritaResource extends Resource
     }
 
     public static function table(Tables\Table $table): Tables\Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('title')->sortable()->searchable(),
-                ImageColumn::make('image'),
-                TextColumn::make('status')->badge(),
-                TextColumn::make('created_at')->dateTime(),
-            ])
-            ->filters([]);
-    }
+{
+    return $table
+        ->columns([
+            TextColumn::make('title')->sortable()->searchable(),
+            ImageColumn::make('image'),
+            TextColumn::make('status')->badge(),
+            TextColumn::make('created_at')->dateTime(),
+        ])
+        ->actions([
+            DeleteAction::make()
+            ->before(function ($record) {
+                if ($record->image) {
+                    $imagePath = 'berita-images/' . $record->image;
+                    if (Storage::disk('public')->exists($imagePath)) {
+                        Storage::disk('public')->delete($imagePath);
+                    }
+                }
+            }),
+        ]);
+}
 
     public static function getPages(): array
     {
