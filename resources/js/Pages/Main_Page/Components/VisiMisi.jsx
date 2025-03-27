@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { FaUsers } from "react-icons/fa";
 
 const VisiMisi = () => {
     return (
