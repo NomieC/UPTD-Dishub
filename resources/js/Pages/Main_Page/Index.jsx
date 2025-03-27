@@ -4,13 +4,15 @@ import Discover from './Components/Discover';
 import Kontak from './Components/Kontak';
 import VisiMisi from './Components/VisiMisi';
 import Review from './Components/Review';
-import Navbar from '../../Components/Navbar/Navbar';
+import Status from './Components/Status';
+import Navbar from '@/Components/Navbar/Navbar';
 
 const index = () => {
   return (
     <div>
         <Navbar />
         <Header />
+        <Status />
         <VisiMisi />
         <Discover />
         <Kontak />
