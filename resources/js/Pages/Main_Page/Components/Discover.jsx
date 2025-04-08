@@ -2,8 +2,7 @@ import React from "react";
 
 const Discover = () => {
     return (
-        <div className="p-6 bg-gray-50 h-full mx-auto py-24 sm:py-32">
-            <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
+        <div className="p-6 bg-white">
             {/* Header */}
             <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold flex items-center gap-2">
@@ -14,63 +13,62 @@ const Discover = () => {
                 </a>
             </div>
 
-                {/* Main News */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-2xl overflow-hidden h-[400px]">
-                    {/* Text Section */}
-                    <div className="p-8 flex flex-col justify-start relative z-10 w-full md:w-1/2">
-                        <h3 className="text-lg font-bold">
-                            Perangkat Daerah Kota Tangerang Selatan Tangsel
-                        </h3>
-                        <p className="text-sm mt-2 text-white">
-                            aokwakwakwakwakwakwakwaokwak
-                            oawkoawkowakokwakoawkawkowk...
-                        </p>
-                        <button className="mt-4 bg-white text-black py-2 px-4 rounded-full flex items-center gap-2">
-                            Selengkapnya &rarr;
-                        </button>
-                    </div>
-                    {/* Image Section with Stronger Smoke Effect */}
-                    <div className="absolute top-0 right-0 w-1/2 h-full">
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
-                        <img
-                            src="/images/gambar1.jpg" // Pastikan gambar ada di folder public
-                            alt="News"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
+            {/* Main News */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[400px]">
+                {/* Text Section */}
+                <div className="p-8 flex flex-col justify-start relative z-10 w-full md:w-1/2">
+                    <h3 className="text-lg font-bold">
+                        Perangkat Daerah Kota Tangerang Selatan Tangsel
+                    </h3>
+                    <p className="text-sm mt-2 text-white">
+                        aokwakwakwakwakwakwakwaokwak
+                        oawkoawkowakokwakoawkawkowk...
+                    </p>
+                    <button className="mt-4 bg-white text-black py-2 px-4 rounded-full flex items-center gap-2">
+                        Selengkapnya &rarr;
+                    </button>
                 </div>
+                {/* Image Section with Stronger Smoke Effect */}
+                <div className="absolute top-0 right-0 w-1/2 h-full">
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
+                    <img
+                        src="/images/gambar1.jpg" // Pastikan gambar ada di folder public
+                        alt="News"
+                        className="w-full h-full object-cover"
+                    />
+                </div>
+            </div>
 
-                {/* Sub News */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                    {[1, 2].map((item) => (
-                        <div
-                            key={item}
-                            className="relative bg-blue-900 text-yellow-500 rounded-2xl overflow-hidden h-[250px] flex"
-                        >
-                            {/* Text Section - Position Adjusted */}
-                            <div className="p-6 flex flex-col justify-start relative z-10 w-1/2">
-                                <h4 className="text-md font-bold">
-                                    Pengenalan Dishub Tangerang Selatan
-                                </h4>
-                                <a
-                                    href="#"
-                                    className="text-sm text-yellow-500 mt-2 block"
-                                >
-                                    See More &rarr;
-                                </a>
-                            </div>
-                            {/* Image Section with Stronger Smoke Effect */}
-                            <div className="absolute top-0 right-0 w-1/2 h-full">
-                                <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
-                                <img
-                                    src="/images/gambar1.jpg" // Pastikan gambar ada di folder public
-                                    alt="News"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
+            {/* Sub News */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                {[1, 2].map((item) => (
+                    <div
+                        key={item}
+                        className="relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[250px] flex"
+                    >
+                        {/* Text Section - Position Adjusted */}
+                        <div className="p-6 flex flex-col justify-start relative z-10 w-1/2">
+                            <h4 className="text-md font-bold">
+                                Pengenalan Dishub Tangerang Selatan
+                            </h4>
+                            <a
+                                href="#"
+                                className="text-sm text-yellow-500 mt-2 block"
+                            >
+                                See More &rarr;
+                            </a>
                         </div>
-                    ))}
-                </div>
+                        {/* Image Section with Stronger Smoke Effect */}
+                        <div className="absolute top-0 right-0 w-1/2 h-full">
+                            <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
+                            <img
+                                src="/images/gambar1.jpg" // Pastikan gambar ada di folder public
+                                alt="News"
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                ))}
             </div>
         </div>
     );
