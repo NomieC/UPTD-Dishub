@@ -1,6 +1,6 @@
 export default function Header() {
   return (
-    <div className="bg-gray-50 h-screen">
+    <div className="bg-gray-100 h-screen">
       <div className="relative isolate px-6 pt-14 lg:px-8">
         {/* GRADIENT BACKGROUND TOP */}
         <div
