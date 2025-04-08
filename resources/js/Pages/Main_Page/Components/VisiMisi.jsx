@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { FaUsers } from "react-icons/fa";
 
 const VisiMisi = () => {
     return (
-        <div className="bg-gray-50 py-24 sm:py-32">
+        <div className="bg-gray-100 py-24 sm:py-32">
             <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 <h2 className="text-center text-base/7 font-semibold text-indigo-600">
                     Useful Online Services
