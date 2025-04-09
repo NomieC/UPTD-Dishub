@@ -10,7 +10,7 @@ const VisiMisi = () => {
                 <p className="mx-auto mt-2 max-w-lg text-center text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl">
                     Booking Kir Online
                 </p>
-                <div className="w-full h-full mx-auto my-10 bg-gray-200 rounded-lg relative z-[1] shadow-lg">
+                <div className="w-full h-full mx-auto my-10 bg-gray-200 rounded-lg relative z-[1]">
                     <div className="flex items-center p-2.5">
                         <div className="px-1">
                             <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#ff605c]"></span>
