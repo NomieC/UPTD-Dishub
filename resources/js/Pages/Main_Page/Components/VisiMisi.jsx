@@ -62,7 +62,7 @@ const VisiMisi = () => {
                     Booking Kir Online
                 </p>
 
-                <div className="w-full h-full mx-auto my-10 bg-gray-200 rounded-lg relative z-[1] shadow-lg">
+                <div className="w-full h-full mx-auto my-10 bg-gray-200 backdrop-blur-md rounded-lg relative z-[1] shadow-lg">
                     <div className="flex items-center p-2.5">
                         {["#ff605c", "#ffbd44", "#00ca4e"].map((color, i) => (
                             <div key={i} className="px-1">
