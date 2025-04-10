@@ -53,6 +53,23 @@ const data = [
     },
 ];
 
+const ArrowIcon = ({ direction }) => {
+    if (direction === "right") {
+        return (
+            <div className="absolute top-1/2 -right-6 transform -translate-y-1/2 text-2xl text-gray-500">
+                ➜
+            </div>
+        );
+    } else if (direction === "down") {
+        return (
+            <div className="absolute left-1/2 top-full transform -translate-x-1/2 text-2xl text-gray-500 mt-2">
+                ⬇
+            </div>
+        );
+    }
+    return null;
+};
+
 const VisiMisi = () => {
     return (
         <div className="bg-gray-100 py-24 sm:py-32">
@@ -95,17 +112,50 @@ const VisiMisi = () => {
                     </div>
 
                     <div className="p-4">
-                        <div className="container mx-auto px-4 py-8 max-w-6xl">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {data.map((item, idx) => (
-                                    <CardBooking
-                                        key={idx}
-                                        title={item.title}
-                                        content={item.content}
-                                        gradient={item.gradient}
-                                    />
-                                ))}
-                            </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+                            {data.map((item, idx) => {
+                                const isLast = idx === data.length - 1;
+                                const isEndOfRow = (idx + 1) % 3 === 0;
+
+                                return (
+                                    <div key={idx} className="relative">
+                                        <CardBooking
+                                            title={item.title}
+                                            content={item.content}
+                                            gradient={item.gradient}
+                                        />
+
+                                        {/* Panah ke kanan */}
+                                        {/* {!isEndOfRow &&
+                                            idx < data.length - 1 && (
+                                                <ArrowIcon direction="right" />
+                                            )} */}
+
+                                        {/* Panah ke bawah */}
+                                        {/* {isEndOfRow && !isLast && (
+                                            <ArrowIcon direction="down" />
+                                        )} */}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Tombol Pendaftaran */}
+                        <div className="mt-6 text-center">
+                            <a
+                                href="http://bookir.tangerangselatankota.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block relative px-6 py-3 font-semibold text-white rounded-full
+                                            bg-gradient-to-r from-indigo-500 to-violet-600
+                                    shadow-lg hover:shadow-[0_0_25px_5px_rgba(99,102,241,0.6)]
+                                    transition-all duration-300
+                                    before:absolute before:inset-0 before:rounded-full
+                                    before:bg-indigo-500/30 before:blur-xl before:opacity-60
+                                    before:animate-pulse"
+                            >
+                                Pendaftaran Bookir
+                            </a>
                         </div>
                     </div>
                 </motion.div>
