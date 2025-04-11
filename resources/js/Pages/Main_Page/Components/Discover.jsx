@@ -15,7 +15,7 @@ const Discover = () => {
                 </div>
 
                 {/* Main News */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[400px]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-400 rounded-lg overflow-hidden h-[400px] shadow-lg">
                     {/* Text Section */}
                     <div className="p-8 flex flex-col justify-start relative z-10 w-full md:w-1/2">
                         <h3 className="text-lg font-bold">
@@ -45,7 +45,7 @@ const Discover = () => {
                     {[1, 2].map((item) => (
                         <div
                             key={item}
-                            className="relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[250px] flex"
+                            className="relative bg-blue-900 text-yellow-400 rounded-lg overflow-hidden h-[250px] flex shadow-lg"
                         >
                             {/* Text Section - Position Adjusted */}
                             <div className="p-6 flex flex-col justify-start relative z-10 w-1/2">
@@ -54,7 +54,7 @@ const Discover = () => {
                                 </h4>
                                 <a
                                     href="#"
-                                    className="text-sm text-yellow-500 mt-2 block"
+                                    className="text-sm text-yellow-400 mt-2 block"
                                 >
                                     See More &rarr;
                                 </a>

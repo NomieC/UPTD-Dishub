@@ -51,7 +51,7 @@ export default function Header() {
                             </a>
                         </div>
                     </motion.div>
-                    
+
                     <motion.img
                         variants={fadeIn("right", 0, 1.5)}
                         initial="hidden"
