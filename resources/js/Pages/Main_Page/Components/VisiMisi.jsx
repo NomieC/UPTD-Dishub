@@ -72,7 +72,7 @@ const ArrowIcon = ({ direction }) => {
 
 const VisiMisi = () => {
     return (
-        <div className="bg-gray-100 py-24 sm:py-32">
+        <div className="bg-gray-100 pb-24">
             <div className="relative isolate mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 <motion.h2
                     variants={fadeIn("up", "tween", 0.2, 1)}
