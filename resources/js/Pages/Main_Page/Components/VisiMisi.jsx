@@ -97,8 +97,8 @@ const VisiMisi = () => {
                     variants={fadeIn("up", "tween", 0.2, 1)}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: false, amount: 0.25 }}
-                    className="w-full h-full mx-auto my-10 bg-white/30 backdrop-blur-2xl border border-white/40 rounded-lg relative z-[1] shadow-lg"
+                    viewport={{ once: false, amount: 0.1 }}
+                    className="w-full h-full mx-auto my-10 bg-white/30 backdrop-blur-3xl border border-white/40 rounded-lg relative z-[1] shadow-lg"
                 >
                     <div className="flex items-center p-2.5">
                         {["#ff605c", "#ffbd44", "#00ca4e"].map((color, i) => (
@@ -124,17 +124,6 @@ const VisiMisi = () => {
                                             content={item.content}
                                             gradient={item.gradient}
                                         />
-
-                                        {/* Panah ke kanan */}
-                                        {/* {!isEndOfRow &&
-                                            idx < data.length - 1 && (
-                                                <ArrowIcon direction="right" />
-                                            )} */}
-
-                                        {/* Panah ke bawah */}
-                                        {/* {isEndOfRow && !isLast && (
-                                            <ArrowIcon direction="down" />
-                                        )} */}
                                     </div>
                                 );
                             })}

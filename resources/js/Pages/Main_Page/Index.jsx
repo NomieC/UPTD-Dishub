@@ -9,7 +9,7 @@ import Navbar from '@/Components/Navbar/Navbar';
 
 const index = () => {
   return (
-    <div>
+    <div className='bg-gray-100 overflow-hidden'>
         <Navbar />
         <Header />
         <Status />
