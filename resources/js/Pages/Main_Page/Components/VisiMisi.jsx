@@ -53,23 +53,6 @@ const data = [
     },
 ];
 
-const ArrowIcon = ({ direction }) => {
-    if (direction === "right") {
-        return (
-            <div className="absolute top-1/2 -right-6 transform -translate-y-1/2 text-2xl text-gray-500">
-                ➜
-            </div>
-        );
-    } else if (direction === "down") {
-        return (
-            <div className="absolute left-1/2 top-full transform -translate-x-1/2 text-2xl text-gray-500 mt-2">
-                ⬇
-            </div>
-        );
-    }
-    return null;
-};
-
 const VisiMisi = () => {
     return (
         <div className="bg-gray-100 pb-24">
