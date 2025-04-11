@@ -1,21 +1,35 @@
 import React from "react";
+import { motion } from "framer-motion";
+import { fadeIn } from "@/motion";
 
 const Discover = () => {
     return (
-        <div className="p-6 bg-gray-100 h-full">
+        <div className="p-6 bg-gray-100 h-full pb-24">
             <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 {/* Header */}
-                <div className="flex justify-between items-center mb-4">
+                <motion.div
+                    variants={fadeIn("up", "tween", 0.2, 0.75)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="flex justify-between items-center mb-4"
+                >
                     <h2 className="text-xl font-bold flex items-center gap-2">
                         <span className="text-yellow-500">&#9632;</span> News
                     </h2>
                     <a href="#" className="text-sm text-yellow-500">
                         VIEW MORE NEWS &rarr;
                     </a>
-                </div>
+                </motion.div>
 
                 {/* Main News */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[400px]">
+                <motion.div
+                    variants={fadeIn("up", "tween", 0.2, 0.75)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[400px]"
+                >
                     {/* Text Section */}
                     <div className="p-8 flex flex-col justify-start relative z-10 w-full md:w-1/2">
                         <h3 className="text-lg font-bold">
@@ -38,10 +52,16 @@ const Discover = () => {
                             className="w-full h-full object-cover"
                         />
                     </div>
-                </div>
+                </motion.div>
 
                 {/* Sub News */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <motion.div
+                    variants={fadeIn("up", "tween", 0.2, 0.75)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6"
+                >
                     {[1, 2].map((item) => (
                         <div
                             key={item}
@@ -70,7 +90,7 @@ const Discover = () => {
                             </div>
                         </div>
                     ))}
-                </div>
+                </motion.div>
             </div>
         </div>
     );

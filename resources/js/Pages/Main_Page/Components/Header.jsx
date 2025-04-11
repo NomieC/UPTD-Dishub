@@ -53,13 +53,13 @@ export default function Header() {
                     </motion.div>
                     
                     <motion.img
-                        variants={fadeIn("right", 0, 1.5)}
+                        variants={fadeIn("up", "tween", 0.2, 1)}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.1 }}
+                        viewport={{ once: false, amount: 0.4 }}
                         src="/images/walid.png"
                         alt=""
-                        className="lg:h-[150%] relative  lg:my-auto lg:left-[-50%]"
+                        className=" relative  lg:my-auto lg:left-[-50%]"
                     />
 
                     <motion.div
@@ -93,13 +93,13 @@ export default function Header() {
                         </div>
                     </motion.div>
                     <motion.img
-                        variants={fadeIn("left", 0, 1.5)}
+                        variants={fadeIn("up", "tween", 0.2, 1)}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.1 }}
+                        viewport={{ once: false, amount: 0.4 }}
                         src="/images/wakilwalid.png"
                         alt=""
-                        className="lg:h-[150%]  relative lg:my-auto lg:left-[50%]"
+                        className="relative lg:my-auto lg:left-[50%]"
                     />
                 </div>
 
