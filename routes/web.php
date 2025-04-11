@@ -18,6 +18,14 @@ Route::get('/tentangkami', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+
+Route::get('/berita', function () {
+    return Inertia::render('Berita/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
 Route::get('/logindulubang', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),

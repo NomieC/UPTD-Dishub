@@ -24,3 +24,6 @@ textarea,
 button {
   outline: 0;
 }
+
+
+@import "@heroui/react/styles";

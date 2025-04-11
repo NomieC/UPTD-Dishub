@@ -8,8 +8,9 @@ export default {
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
         './resources/js/**/*.jsx',
+        './node_modules/@heroui/react/**/*.{js,ts,jsx,tsx}'
     ],
-
+    
     theme: {
         extend: {
             fontFamily: {
