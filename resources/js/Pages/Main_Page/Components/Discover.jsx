@@ -47,7 +47,7 @@ const Discover = () => {
                     <div className="absolute top-0 right-0 w-1/2 h-full">
                         <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
                         <img
-                            src="/images/gambar1.jpg" // Pastikan gambar ada di folder public
+                            src="/images/debug.jpg" // Pastikan gambar ada di folder public
                             alt="News"
                             className="w-full h-full object-cover"
                         />
@@ -65,7 +65,7 @@ const Discover = () => {
                     {[1, 2].map((item) => (
                         <div
                             key={item}
-                            className="relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[250px] flex"
+                            className="relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[250px] flex "
                         >
                             {/* Text Section - Position Adjusted */}
                             <div className="p-6 flex flex-col justify-start relative z-10 w-1/2">
@@ -83,7 +83,7 @@ const Discover = () => {
                             <div className="absolute top-0 right-0 w-1/2 h-full">
                                 <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
                                 <img
-                                    src="/images/gambar1.jpg" // Pastikan gambar ada di folder public
+                                    src="/images/debug.jpg" // Pastikan gambar ada di folder public
                                     alt="News"
                                     className="w-full h-full object-cover"
                                 />
