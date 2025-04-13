@@ -20,7 +20,7 @@ export default function Header() {
                 </div>
 
                 {/* CONTENT */}
-                <div className="relative  lg:h-full w-full mx-auto max-w-3xl py-32 sm:py-48 lg:py-56 flex flex-row items-center justify-center text-center">
+                <div className="relative  lg:h-full w-full mx-auto max-w-3xl py-72 lg:py-56 flex flex-row items-center justify-center text-center">
                     <motion.div
                         variants={textVariant(0.2)}
                         initial="hidden"
@@ -59,7 +59,7 @@ export default function Header() {
                         viewport={{ once: false, amount: 0.4 }}
                         src="/images/walid.png"
                         alt=""
-                        className=" relative  lg:my-auto lg:left-[-50%]"
+                        className=" absolute lg:bottom-0 bottom-[-40%] md:bottom-[-70%] right-[50%] md:right-[55%] lg:right-[85%] w-[245px] md:w-[400px] lg:w-[450px]"
                     />
 
                     <motion.div
@@ -99,7 +99,7 @@ export default function Header() {
                         viewport={{ once: false, amount: 0.4 }}
                         src="/images/wakilwalid.png"
                         alt=""
-                        className="relative lg:my-auto lg:left-[50%]"
+                        className="absolute lg:bottom-0 bottom-[-40%] md:bottom-[-70%] left-[50%] md:left-[50%] lg:left-[80%] w-[275px] md:w-[450px] lg:w-[500px]"
                     />
                 </div>
 

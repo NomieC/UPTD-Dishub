@@ -12,13 +12,13 @@ const Navbar = () => {
             link: "#",
             megaMenu: [
                 {
-                    title: "Layanan 1",
+                    title: "SOP Pelayanan",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
                     link: "#",
                 },
                 {
-                    title: "Layanan 2",
+                    title: "Bookir",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
                     link: "#",
