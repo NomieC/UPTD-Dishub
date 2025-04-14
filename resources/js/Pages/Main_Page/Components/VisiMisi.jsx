@@ -55,7 +55,7 @@ const data = [
 
 const VisiMisi = () => {
     return (
-        <div className="bg-gray-100 py-24 sm:py-32">
+        <div className="bg-gray-100 pb-24">
             <div className="relative isolate mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 <motion.h2
                     variants={fadeIn("up", "tween", 0.2, 1)}
@@ -80,8 +80,8 @@ const VisiMisi = () => {
                     variants={fadeIn("up", "tween", 0.2, 1)}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: false, amount: 0.25 }}
-                    className="w-full h-full mx-auto my-10 bg-white/30 backdrop-blur-2xl border border-white/40 rounded-lg relative z-[1] shadow-lg"
+                    viewport={{ once: false, amount: 0.1 }}
+                    className="w-full h-full mx-auto my-10 bg-white/30 backdrop-blur-3xl border border-white/40 rounded-lg relative z-[1] shadow-lg"
                 >
                     <div className="flex items-center p-2.5">
                         {["#ff605c", "#ffbd44", "#00ca4e"].map((color, i) => (
@@ -95,17 +95,39 @@ const VisiMisi = () => {
                     </div>
 
                     <div className="p-4">
-                        <div className="container mx-auto px-4 py-8 max-w-6xl">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {data.map((item, idx) => (
-                                    <CardBooking
-                                        key={idx}
-                                        title={item.title}
-                                        content={item.content}
-                                        gradient={item.gradient}
-                                    />
-                                ))}
-                            </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+                            {data.map((item, idx) => {
+                                const isLast = idx === data.length - 1;
+                                const isEndOfRow = (idx + 1) % 3 === 0;
+
+                                return (
+                                    <div key={idx} className="relative">
+                                        <CardBooking
+                                            title={item.title}
+                                            content={item.content}
+                                            gradient={item.gradient}
+                                        />
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Tombol Pendaftaran */}
+                        <div className="mt-6 text-center">
+                            <a
+                                href="http://bookir.tangerangselatankota.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block relative px-6 py-3 font-semibold text-white rounded-full
+                                            bg-gradient-to-r from-indigo-500 to-violet-600
+                                    shadow-lg hover:shadow-[0_0_25px_5px_rgba(99,102,241,0.6)]
+                                    transition-all duration-300
+                                    before:absolute before:inset-0 before:rounded-full
+                                    before:bg-indigo-500/30 before:blur-xl before:opacity-60
+                                    before:animate-pulse"
+                            >
+                                Pendaftaran Bookir
+                            </a>
                         </div>
                     </div>
                 </motion.div>

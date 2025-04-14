@@ -10,7 +10,7 @@ const stats = [
   
   export default function Status() {
     return (
-      <div className="bg-gray-100 py-24 sm:py-32">
+      <div className="bg-gray-100 py-24 sm:py-32 relative isolate overflow-hidden">
         <motion.div 
         variants={fadeIn(0.2, "spring", 0.2, 0.35)}
         initial="hidden"

@@ -1,10 +1,10 @@
-import { slideIn,textVariant } from "@/motion";
+import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
 
 export default function Header() {
     return (
-        <div className="bg-gray-100 h-screen">
-            <div className="relative isolate px-6 pt-14 lg:px-8">
+        <div className="bg-gray-100 h-screen z-[-1]">
+            <div className="relative h-full isolate px-6 pt-14 lg:px-8">
                 {/* GRADIENT BACKGROUND TOP */}
                 <div
                     aria-hidden="true"
@@ -20,14 +20,14 @@ export default function Header() {
                 </div>
 
                 {/* CONTENT */}
-                <motion.div
-                    variants={textVariant(0.2)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: false, amount: 0.25 }}
-                    className="mx-auto my-20 max-w-3xl py-32 sm:py-48 lg:py-56"
-                >
-                    <div className="text-center">
+                <div className="relative  lg:h-full w-full mx-auto max-w-3xl py-72 lg:py-56 flex flex-row items-center justify-center text-center">
+                    <motion.div
+                        variants={textVariant(0.2)}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: false, amount: 0.25 }}
+                        className="z-10 absolute inline lg:hidden text-center"
+                    >
                         <h1 className="text-5xl font-semibold tracking-tight text-gray-900 sm:text-7xl">
                             Dinas Perhubungan Kota Tangerang Selatan
                         </h1>
@@ -50,8 +50,58 @@ export default function Header() {
                                 Learn more <span aria-hidden="true">→</span>
                             </a>
                         </div>
-                    </div>
-                </motion.div>
+                    </motion.div>
+                    
+                    <motion.img
+                        variants={fadeIn("up", "tween", 0.2, 1)}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: false, amount: 0.4 }}
+                        src="/images/walid.png"
+                        alt=""
+                        className=" absolute lg:bottom-0 bottom-[-40%] md:bottom-[-70%] right-[50%] md:right-[55%] lg:right-[85%] w-[245px] md:w-[400px] lg:w-[450px]"
+                    />
+
+                    <motion.div
+                        variants={textVariant(0.2)}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: false, amount: 0.25 }}
+                        className="z-10 absolute hidden lg:inline text-center"
+                    >
+                        <h1 className="text-5xl font-semibold tracking-tight text-gray-900 sm:text-7xl">
+                            Dinas Perhubungan Kota Tangerang Selatan
+                        </h1>
+
+                        <p className="mt-8 text-lg font-medium text-gray-500 sm:text-xl">
+                            Unit Pelaksanaan Teknis Daerah (UPTD) Pengujian
+                            Kendaraan Bermotor (PKB) Kota Tangerang Selatan
+                        </p>
+                        <div className="mt-10 flex items-center justify-center gap-x-6">
+                            <a
+                                href="http://bookir.tangerangselatankota.go.id/"
+                                className="rounded-xl bg-indigo-600 px-3.5 py-2.5 text-md font-semibold text-white shadow hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
+                            >
+                                Pendaftaran Bookir
+                            </a>
+                            <a
+                                href="#"
+                                className="text-sm font-semibold text-gray-900"
+                            >
+                                Learn more <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </motion.div>
+                    <motion.img
+                        variants={fadeIn("up", "tween", 0.2, 1)}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: false, amount: 0.4 }}
+                        src="/images/wakilwalid.png"
+                        alt=""
+                        className="absolute lg:bottom-0 bottom-[-40%] md:bottom-[-70%] left-[50%] md:left-[50%] lg:left-[80%] w-[275px] md:w-[450px] lg:w-[500px]"
+                    />
+                </div>
 
                 {/* GRADIENT BACKGROUND BOTTOM */}
                 <div
