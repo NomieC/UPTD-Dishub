@@ -19,6 +19,13 @@ Route::get('/tentangkami', function () {
     ]);
 });
 
+Route::get('/sop', function () {
+    return Inertia::render('Pelayanan/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
 Route::get('/berita', function () {
     return Inertia::render('Berita/index', [
         'laravelVersion' => Application::VERSION,
