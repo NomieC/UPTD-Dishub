@@ -11,7 +11,12 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
-
+Route::get('/visimisi', function () {
+    return Inertia::render('VisiMisi/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 Route::get('/tentangkami', function () {
     return Inertia::render('TentangKami/index', [
         'laravelVersion' => Application::VERSION,
