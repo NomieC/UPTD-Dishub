@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('beritas', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->string('thumbnail_url')->nullable();
+            $table->longText('content');
+            $table->boolean('is_published')->default(false)->index();
+            $table->timestamp('published_at')->nullable()->index();
+            $table->softDeletes('deleted_at', precision: 0);
             $table->timestamps();
         });
     }
