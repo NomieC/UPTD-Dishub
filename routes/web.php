@@ -32,7 +32,7 @@ Route::get('/sop', function () {
 });
 
 Route::get('/berita', function () {
-    return Inertia::render('Berita/index', [
+    return Inertia::render('Berita/Index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);

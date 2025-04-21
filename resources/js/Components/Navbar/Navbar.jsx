@@ -45,7 +45,7 @@ const Navbar = () => {
                     title: "Berita Terbaru",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/berita",
                 },
                 {
                     title: "Arsip Berita",
