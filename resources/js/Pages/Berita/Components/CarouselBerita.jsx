@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { slideIn, fadeIn, textVariant } from "@/motion";
+import { motion } from "framer-motion";
 
 const CarouselBerita = ({ items }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -21,7 +23,12 @@ const CarouselBerita = ({ items }) => {
   };
 
   return (
-    <div className="relative  px-32 mx-auto h-[250px] md:h-[350px] lg:h-[450px] overflow-hidden mb-16 rounded-2xl shadow-lg">
+    <motion.div 
+    variants={textVariant(0.2)}
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true, amount: 0.2 }}
+    className="relative  px-32 mx-auto h-[250px] md:h-[350px] lg:h-[450px] overflow-hidden mb-16 rounded-2xl shadow-lg">
       {items.map((item, index) => (
         <div
           key={item.id}
@@ -65,7 +72,7 @@ const CarouselBerita = ({ items }) => {
           />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 };
 

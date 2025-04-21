@@ -1,5 +1,7 @@
 import React from "react";
 import CardVideo from "./sub/CardVideo";
+import { motion } from "framer-motion";
+import { fadeIn, textVariant } from "@/motion";
 
 const CardVideoSection = ({ videos }) => {
     if (videos.length === 0) return null;
@@ -12,7 +14,13 @@ const CardVideoSection = ({ videos }) => {
             <h2 className="text-xl font-bold mb-4">📺 Latest Videos</h2>
             <div className="flex flex-col md:flex-row gap-4">
                 {/* Main Video */}
-                <div className="flex-1 rounded-xl overflow-hidden shadow-lg">
+                <motion.div
+                    variants={textVariant(0.2)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="flex-1 rounded-xl overflow-hidden shadow-lg"
+                >
                     <iframe
                         src={`https://www.youtube.com/embed/${mainVideo.youtubeId}`}
                         title={mainVideo.title}
@@ -27,7 +35,7 @@ const CardVideoSection = ({ videos }) => {
                             {mainVideo.description}
                         </p>
                     </div>
-                </div>
+                </motion.div>
 
                 {/* Side Videos */}
                 <div className="w-full md:w-96 flex flex-col gap-3">
