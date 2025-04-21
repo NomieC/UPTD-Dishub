@@ -35,7 +35,7 @@ export default function Header() {
                         variants={textVariant(0.2)}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.25 }}
+                        viewport={{ once: true, amount: 0.25 }}
                         className="z-10 absolute inline lg:hidden text-center"
                     >
                         <h1 className="text-5xl font-semibold tracking-tight text-gray-900 sm:text-7xl">
@@ -67,7 +67,7 @@ export default function Header() {
                         variants={fadeIn("up", "tween", 0.2, 1)}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.4 }}
+                        viewport={{ once: true, amount: 0.4 }}
                         src="/images/walid.png"
                         alt=""
                         className="absolute lg:bottom-0 bottom-[-40%] md:bottom-[-70%] right-[50%] md:right-[55%] lg:right-[85%] w-[245px] md:w-[400px] lg:w-[450px]"
@@ -78,7 +78,7 @@ export default function Header() {
                         variants={textVariant(0.2)}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.25 }}
+                        viewport={{ once: true, amount: 0.25 }}
                         className="z-10 absolute hidden lg:inline text-center"
                     >
                         <h1 className="text-5xl font-semibold tracking-tight text-gray-900 sm:text-7xl">
@@ -109,7 +109,7 @@ export default function Header() {
                         variants={fadeIn("up", "tween", 0.2, 1)}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.4 }}
+                        viewport={{ once: true, amount: 0.4 }}
                         src="/images/wakilwalid.png"
                         alt=""
                         className="absolute lg:bottom-0 bottom-[-40%] md:bottom-[-70%] left-[50%] md:left-[50%] lg:left-[80%] w-[275px] md:w-[450px] lg:w-[500px]"

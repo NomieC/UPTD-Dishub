@@ -15,7 +15,7 @@ const Navbar = () => {
                     title: "SOP Pelayanan",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/sop",
                 },
                 {
                     title: "Bookir",
@@ -45,7 +45,7 @@ const Navbar = () => {
                     title: "Berita Terbaru",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/berita",
                 },
                 {
                     title: "Arsip Berita",
