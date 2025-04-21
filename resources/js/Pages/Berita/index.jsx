@@ -3,9 +3,11 @@ import Navbar from "@/Components/Navbar/Navbar";
 import CardBerita from "./Components/CardBerita";
 import CardVideo from "./Components/CardVideoSection";
 import CarouselBerita from "./Components/CarouselBerita";
-import Footer from "@/Components/Footer/Footer";
+import Footer from "@/Components/Footer/CallFooter";
 import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
+
+
 
 const news = [
     {
@@ -214,6 +216,7 @@ const Index = () => {
             <div className="h-20" />
             </div>
             <Footer />
+
         </div>
     );
 };

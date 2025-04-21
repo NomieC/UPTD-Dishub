@@ -6,7 +6,7 @@ import VisiMisi from './Components/VisiMisi';
 import Review from './Components/Review';
 import Status from './Components/Status';
 import Navbar from '@/Components/Navbar/Navbar';
-import Footer from '@/Components/Footer/Footer';
+import Footer from '@/Components/Footer/CallFooter';
 
 
 const index = () => {

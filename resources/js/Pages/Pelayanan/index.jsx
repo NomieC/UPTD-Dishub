@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import SOPPelayanan from "./Components/SOPPelayanan";
+import Footer from "@/Components/Footer/CallFooter";
 
 const index = () => {
     return (
