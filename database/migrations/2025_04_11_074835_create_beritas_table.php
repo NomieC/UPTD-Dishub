@@ -12,15 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('beritas', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
+            $table->uuid('id')->primary();
             $table->string('slug')->unique();
-            $table->string('thumbnail_url')->nullable();
-            $table->longText('content');
-            $table->boolean('is_published')->default(false)->index();
-            $table->timestamp('published_at')->nullable()->index();
+            $table->uuid('current_version_id');
+            $table->enum('status', ['draft', 'review', 'published', 'archived'])->default('draft');
+            $table->string('thumbnail_id');
+            $table->timestamp('published_at')->nullable();
             $table->softDeletes('deleted_at', precision: 0);
             $table->timestamps();
+
+            $table->index('published_at');
+            $table->index('status');
         });
     }
 
