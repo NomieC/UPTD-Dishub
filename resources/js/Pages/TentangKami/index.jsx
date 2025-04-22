@@ -8,18 +8,23 @@ const tentangKamiImage = "/images/gambar1.jpg";
 const milestoneImages = [
     {
         text: "Meningkatkan Kualitas Infrastruktur Transportasi: Mengembangkan dan memelihara infrastruktur transportasi darat, laut, dan udara yang memadai untuk menunjang mobilitas masyarakat dan pertumbuhan ekonomi.",
+        gradient: "from-purple-500 to-teal-500",
     },
     {
         text: "Menyediakan Layanan Transportasi yang Aman dan Nyaman: Menerapkan standar keselamatan dan kenyamanan dalam seluruh moda transportasi untuk menciptakan pengalaman perjalanan yang positif bagi masyarakat.",
+        gradient: "from-pink-500 to-yellow-500",
     },
     {
         text: "Mengoptimalkan Penggunaan Teknologi dalam Transportasi: Mendorong inovasi teknologi dalam pengelolaan transportasi untuk meningkatkan efisiensi dan aksesibilitas layanan.",
+        gradient: "from-green-400 to-blue-500",
     },
     {
         text: "Meningkatkan Kesadaran Keselamatan Berlalu Lintas: Melaksanakan program edukasi dan kampanye keselamatan transportasi untuk mengurangi kecelakaan dan meningkatkan kepatuhan terhadap peraturan lalu lintas.",
+        gradient: "from-red-400 to-orange-500",
     },
     {
         text: "Mengembangkan Kerja Sama dengan Stakeholder: Menjalin kemitraan strategis dengan instansi pemerintah, swasta, dan masyarakat dalam rangka memperkuat sistem transportasi yang terpadu dan berkelanjutan.",
+        gradient: "from-indigo-400 to-cyan-400",
     },
 ];
 
@@ -44,7 +49,7 @@ const TentangKamiFixed = () => {
     }, []);
 
     return (
-        <div className="bg-white flex flex-col items-center w-full">
+        <div className="bg-grey-100 flex flex-col items-center w-full">
             <Navbar className="fixed top-0 left-0 w-full z-50 shadow-md" />
 
             {/* Section: Tentang Kami */}
@@ -53,7 +58,7 @@ const TentangKamiFixed = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true }}
-                className="w-full max-w-6xl mt-40 flex flex-col lg:flex-row items-center justify-between px-6"
+                className="w-full max-w-6xl mt-40 flex flex-col lg:flex-row justify-between px-6"
             >
                 <div className="lg:w-1/2 mb-10 lg:mb-0">
                     <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -82,13 +87,13 @@ const TentangKamiFixed = () => {
             </motion.div>
 
             {/* Milestone Section */}
-            <div className="w-full max-w-6xl mt-24 px-6 text-black bg-gray-300 py-16 rounded-lg backdrop-blur-3xl shadow-md">
-                <h2 className="text-3xl font-bold mb-6 text-center text-[#0B2242]">
+            <div className="w-full max-w-6xl mt-24 px-6 py-16 rounded-3xl bg-gradient-to-br from-blue-50 to-purple-100 shadow-2xl border border-blue-200">
+                <h2 className="text-4xl font-bold mb-10 text-center text-gray-900">
                     Misi Kami
                 </h2>
                 <div
                     ref={milestoneRef}
-                    className="overflow-hidden pointer-events-none grid grid-flow-col gap-6 auto-cols-[300px]"
+                    className="overflow-x-auto grid grid-flow-col gap-8 auto-cols-[320px] px-2 no-scrollbar white-space-nowrap"
                 >
                     {milestoneImages.map((item, index) => (
                         <motion.div
@@ -100,9 +105,9 @@ const TentangKamiFixed = () => {
                                 delay: index * 0.2,
                             }}
                             viewport={{ once: true }}
-                            className="bg-white text-gray-800 text-center p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+                            className={`bg-gradient-to-br ${item.gradient} text-white text-center p-6 rounded-2xl shadow-2xl border-2 border-white hover:scale-105 transform transition-all duration-300`}
                         >
-                            <h4 className="text-xl font-bold mb-4 text-[#0B2242]">
+                            <h4 className="text-xl font-bold mb-4">
                                 Tahap {index + 1}
                             </h4>
                             <p className="text-sm leading-relaxed">
@@ -113,16 +118,24 @@ const TentangKamiFixed = () => {
                 </div>
             </div>
 
-            {/* Komitmen Section */}
-            <div className="w-full max-w-6xl mt-32 text-center">
-                <h2 className="bg-blue-100 text-2xl font-semibold text-black py-3 rounded-lg shadow-md">
+            {/* Komitmen Pelayanan */}
+            <div className="w-full max-w-6xl mt-32 text-center px-6">
+                <h2 className="inline-block bg-white text-gray-900 text-2xl font-semibold px-4 py-2 rounded-md shadow-md -mb-4 relative z-10">
                     Komitmen Pelayanan
                 </h2>
-                <p className="mt-4 text-gray-600 px-6">
-                    Dinas Perhubungan Tangerang Selatan berupaya memberikan
-                    pelayanan terbaik kepada masyarakat dengan mengutamakan
-                    transparansi, akuntabilitas, dan responsibilitas...
-                </p>
+                <div className="relative bg-[#0B3D6E] text-white mt-6 py-10 px-8 rounded-2xl shadow-lg text-left leading-relaxed">
+                    <p>
+                        Dinas Perhubungan Tangerang Selatan berupaya memberikan
+                        pelayanan terbaik kepada masyarakat dengan mengutamakan
+                        transparansi, akuntabilitas, dan responsivitas.
+                    </p>
+                    <p className="mt-4">
+                        Melalui dedikasi dan kerja keras, Dinas Perhubungan
+                        Tangerang Selatan terus berinovasi untuk menghadirkan
+                        solusi transportasi yang dapat mendukung perkembangan
+                        Tangerang Selatan secara regional dan nasional.
+                    </p>
+                </div>
             </div>
 
             {/* Struktur Organisasi */}
@@ -137,11 +150,6 @@ const TentangKamiFixed = () => {
                         src={baganSegedeGedeAnjing1}
                     />
                 </div>
-            </div>
-
-            {/* Placeholder Section */}
-            <div className="w-full max-w-6xl mt-12 bg-gray-300 text-gray-500 py-16 flex items-center justify-center rounded-lg shadow-md">
-                Placeholder Teks Atas
             </div>
 
             {/* Footer Section */}
