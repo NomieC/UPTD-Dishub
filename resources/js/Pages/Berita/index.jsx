@@ -7,8 +7,6 @@ import Footer from "@/Components/Footer/CallFooter";
 import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
 
-
-
 const news = [
     {
         id: 1,
@@ -199,7 +197,7 @@ const Index = () => {
                         BERITA
                     </h1>
                 </motion.div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center">
                     {news.slice(3, 12).map((item) => (
                         <CardBerita
@@ -213,10 +211,9 @@ const Index = () => {
                         />
                     ))}
                 </div>
-            <div className="h-20" />
+                <div className="h-20" />
             </div>
             <Footer />
-
         </div>
     );
 };

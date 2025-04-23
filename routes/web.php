@@ -17,6 +17,12 @@ Route::get('/visimisi', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+Route::get('/bookir', function () {
+    return Inertia::render('Bookir/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 Route::get('/tentangkami', function () {
     return Inertia::render('TentangKami/index', [
         'laravelVersion' => Application::VERSION,

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/Components/Navbar/Navbar";
+import Footer from "@/Components/Footer/CallFooter";
 
 const baganSegedeGedeAnjing1 = "/images/bagan-segede-gede-anjing-1.png";
 const tentangKamiImage = "/images/gambar1.jpg";
@@ -49,7 +50,7 @@ const TentangKamiFixed = () => {
     }, []);
 
     return (
-        <div className="bg-grey-100 flex flex-col items-center w-full">
+        <div className="bg-grey-100  w-full">
             <Navbar className="fixed top-0 left-0 w-full z-50 shadow-md" />
 
             {/* Section: Tentang Kami */}
@@ -58,7 +59,7 @@ const TentangKamiFixed = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true }}
-                className="w-full max-w-6xl mt-40 flex flex-col lg:flex-row justify-between px-6"
+                className="mx-auto w-full max-w-6xl mt-40 flex flex-col lg:flex-row justify-between px-6"
             >
                 <div className="lg:w-1/2 mb-10 lg:mb-0">
                     <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -87,7 +88,7 @@ const TentangKamiFixed = () => {
             </motion.div>
 
             {/* Milestone Section */}
-            <div className="w-full max-w-6xl mt-24 px-6 py-16 rounded-3xl bg-gradient-to-br from-blue-50 to-purple-100 shadow-2xl border border-blue-200">
+            <div className="mx-auto w-full max-w-6xl mt-24 px-6 py-16 rounded-3xl bg-gradient-to-br from-blue-50 to-purple-100 shadow-2xl border border-blue-200">
                 <h2 className="text-4xl font-bold mb-10 text-center text-gray-900">
                     Misi Kami
                 </h2>
@@ -119,11 +120,11 @@ const TentangKamiFixed = () => {
             </div>
 
             {/* Komitmen Pelayanan */}
-            <div className="w-full max-w-6xl mt-32 text-center px-6">
+            <div className="mx-auto w-full max-w-6xl mt-32 text-center px-6">
                 <h2 className="inline-block bg-white text-gray-900 text-2xl font-semibold px-4 py-2 rounded-md shadow-md -mb-4 relative z-10">
                     Komitmen Pelayanan
                 </h2>
-                <div className="relative bg-[#0B3D6E] text-white mt-6 py-10 px-8 rounded-2xl shadow-lg text-left leading-relaxed">
+                <div className="relative bg-white text-black mt-6 py-10 px-8 rounded-2xl shadow-lg text-left leading-relaxed border-2 border-gray-200">
                     <p>
                         Dinas Perhubungan Tangerang Selatan berupaya memberikan
                         pelayanan terbaik kepada masyarakat dengan mengutamakan
@@ -139,7 +140,7 @@ const TentangKamiFixed = () => {
             </div>
 
             {/* Struktur Organisasi */}
-            <div className="w-full max-w-6xl mt-16 text-center">
+            <div className="mx-auto w-full max-w-6xl mt-16 text-center">
                 <h2 className="bg-blue-100 text-2xl font-semibold text-black py-3 rounded-lg shadow-md">
                     Struktur Organisasi
                 </h2>
@@ -152,27 +153,7 @@ const TentangKamiFixed = () => {
                 </div>
             </div>
 
-            {/* Footer Section */}
-            <footer className="w-full bg-blue-900 text-white mt-16 py-6 text-center">
-                <div className="max-w-6xl mx-auto">
-                    <h3 className="font-semibold text-lg">Kelembagaan</h3>
-                    <div className="h-1 w-12 bg-yellow-400 mx-auto my-2"></div>
-                    <ul className="text-sm space-y-2">
-                        <li className="underline cursor-pointer">
-                            Sekretariat
-                        </li>
-                        <li className="underline cursor-pointer">
-                            Bidang - Bidang
-                        </li>
-                        <li className="underline cursor-pointer">
-                            Unit Pelayanan Teknis
-                        </li>
-                    </ul>
-                    <p className="text-sm mt-4">
-                        @2024 Dishub Tangsel | All Rights Reserved
-                    </p>
-                </div>
-            </footer>
+            <Footer />
         </div>
     );
 };
