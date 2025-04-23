@@ -7,8 +7,6 @@ import Footer from "@/Components/Footer/CallFooter";
 import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
 
-
-
 const news = [
     {
         id: 1,
@@ -174,7 +172,13 @@ const Index = () => {
                 {/* Content */}
 
                 <CarouselBerita items={news} />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center">
+                <motion.div
+                    variants={textVariant(0.2)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.25 }}
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center"
+                >
                     {news.slice(0, 3).map((item) => (
                         <CardBerita
                             key={item.id}
@@ -186,7 +190,7 @@ const Index = () => {
                             onClick={() => console.log(`Berita ID: ${item.id}`)}
                         />
                     ))}
-                </div>
+                </motion.div>
                 <CardVideo videos={videos} />
                 <motion.div
                     variants={textVariant(0.2)}
@@ -199,8 +203,14 @@ const Index = () => {
                         BERITA
                     </h1>
                 </motion.div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center">
+
+                <motion.div
+                    variants={textVariant(0.2)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.25 }}
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center"
+                >
                     {news.slice(3, 12).map((item) => (
                         <CardBerita
                             key={item.id}
@@ -212,11 +222,10 @@ const Index = () => {
                             onClick={() => console.log(`Berita ID: ${item.id}`)}
                         />
                     ))}
-                </div>
-            <div className="h-20" />
+                </motion.div>
+                <div className="h-20" />
             </div>
             <Footer />
-
         </div>
     );
 };
