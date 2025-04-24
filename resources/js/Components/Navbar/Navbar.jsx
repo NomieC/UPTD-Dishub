@@ -1,8 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Logo from "./Logo";
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 10);
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     const menuItems = [
         {
@@ -162,8 +172,16 @@ const Navbar = () => {
     ];
 
     return (
-        <nav className="fixed top-3 sm:top-4 md:top-6 left-1/2 transform -translate-x-1/2 w-full z-50 px-3 sm:px-4">
-            <div className="bg-white/35 backdrop-blur-lg shadow-lg rounded-full flex items-center justify-between h-[72px] sm:h-[80px] md:h-[90px] max-w-6xl w-full px-4 sm:px-6 md:px-8 lg:px-6 mx-auto">
+        <nav
+            className={`fixed top-3 left-1/2 transform -translate-x-1/2 z-50 px-3 sm:px-4 transition-all duration-1000
+            ${
+                isScrolled
+                    ? "rounded-full  bg-white/50 shadow-lg backdrop-blur-md w-[1000px]"
+                    : "w-full bg-white/30 backdrop-blur-lg shadow-md"
+            }
+        `}
+        >
+            <div className=" mx-auto flex items-center justify-between h-[72px] sm:h-[80px] md:h-[90px] w-full">
                 <div className="logo z-50">
                     <Logo />
                 </div>
@@ -184,7 +202,11 @@ const Navbar = () => {
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             strokeWidth={2}
-                            d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                            d={
+                                isMobileMenuOpen
+                                    ? "M6 18L18 6M6 6l12 12"
+                                    : "M4 6h16M4 12h16M4 18h16"
+                            }
                         />
                     </svg>
                 </button>
@@ -193,7 +215,10 @@ const Navbar = () => {
                 <ul className="hidden lg:flex space-x-6 mx-auto font-semibold lg:text-lg">
                     {menuItems.map((item, index) => (
                         <li key={index} className="relative group">
-                            <a href={item.link} className="text-gray-700 hover:text-blue-500">
+                            <a
+                                href={item.link}
+                                className="text-gray-700 hover:text-blue-500"
+                            >
                                 {item.name}
                             </a>
                             {item.megaMenu && (
@@ -202,37 +227,45 @@ const Navbar = () => {
                                     style={{
                                         left: index > 3 ? "auto" : "50%",
                                         right: index > 3 ? "0" : "auto",
-                                        transform: index > 3 ? "none" : "translateX(-50%)",
+                                        transform:
+                                            index > 3
+                                                ? "none"
+                                                : "translateX(-50%)",
                                     }}
                                 >
                                     <div className="grid grid-cols-4 gap-2">
-                                        {item.megaMenu.map((submenu, subIndex) => (
-                                            <a
-                                                key={subIndex}
-                                                href={submenu.link}
-                                                className="flex flex-col items-center text-center bg-gray-100/95 backdrop-blur-lg p-2 rounded-md hover:scale-105 hover:shadow-lg transition-all"
-                                            >
-                                                <img
-                                                    src={submenu.image}
-                                                    alt={submenu.title}
-                                                    className="w-full h-[80px] object-cover rounded-md"
-                                                />
-                                                <div className="mt-1">
-                                                    <h3 className="text-sm font-semibold text-gray-700">
-                                                        {submenu.title}
-                                                    </h3>
-                                                    <p className="text-xs text-gray-500">
-                                                        {submenu.description}
-                                                    </p>
-                                                </div>
-                                            </a>
-                                        ))}
+                                        {item.megaMenu.map(
+                                            (submenu, subIndex) => (
+                                                <a
+                                                    key={subIndex}
+                                                    href={submenu.link}
+                                                    className="flex flex-col items-center text-center bg-gray-100/95 backdrop-blur-lg p-2 rounded-md hover:scale-105 hover:shadow-lg transition-all"
+                                                >
+                                                    <img
+                                                        src={submenu.image}
+                                                        alt={submenu.title}
+                                                        className="w-full h-[80px] object-cover rounded-md"
+                                                    />
+                                                    <div className="mt-1">
+                                                        <h3 className="text-sm font-semibold text-gray-700">
+                                                            {submenu.title}
+                                                        </h3>
+                                                        <p className="text-xs text-gray-500">
+                                                            {
+                                                                submenu.description
+                                                            }
+                                                        </p>
+                                                    </div>
+                                                </a>
+                                            )
+                                        )}
                                     </div>
                                 </div>
                             )}
                         </li>
                     ))}
                 </ul>
+                <Logo />
             </div>
 
             {/* Mobile Menu */}
@@ -242,7 +275,10 @@ const Navbar = () => {
                         {menuItems.map((item, index) => (
                             <li key={index}>
                                 {!item.megaMenu ? (
-                                    <a href={item.link} className="text-gray-800 block">
+                                    <a
+                                        href={item.link}
+                                        className="text-gray-800 block"
+                                    >
                                         {item.name}
                                     </a>
                                 ) : (
@@ -252,15 +288,17 @@ const Navbar = () => {
                                             <span className="text-xs">▼</span>
                                         </summary>
                                         <div className="pl-4 mt-1 flex flex-col gap-1">
-                                            {item.megaMenu.map((submenu, subIndex) => (
-                                                <a
-                                                    key={subIndex}
-                                                    href={submenu.link}
-                                                    className="text-gray-600 text-sm"
-                                                >
-                                                    {submenu.title}
-                                                </a>
-                                            ))}
+                                            {item.megaMenu.map(
+                                                (submenu, subIndex) => (
+                                                    <a
+                                                        key={subIndex}
+                                                        href={submenu.link}
+                                                        className="text-gray-600 text-sm"
+                                                    >
+                                                        {submenu.title}
+                                                    </a>
+                                                )
+                                            )}
                                         </div>
                                     </details>
                                 )}
