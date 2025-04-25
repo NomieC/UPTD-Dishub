@@ -4,7 +4,7 @@ const logoImage = "/images/Logo.png";
 const Logo = () => {
     return (
         <div className="logo-container">
-            <img src={logoImage} alt="Logo" className="w-16 h-15" />
+            <img href="/" src={logoImage} alt="Logo" className="w-16 h-15" />
         </div>
     );
 };

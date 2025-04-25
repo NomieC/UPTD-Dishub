@@ -11,7 +11,18 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
-
+Route::get('/visimisi', function () {
+    return Inertia::render('VisiMisi/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+Route::get('/bookir', function () {
+    return Inertia::render('Bookir/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 Route::get('/tentangkami', function () {
     return Inertia::render('TentangKami/index', [
         'laravelVersion' => Application::VERSION,
@@ -19,8 +30,21 @@ Route::get('/tentangkami', function () {
     ]);
 });
 
+Route::get('/sop', function () {
+    return Inertia::render('Pelayanan/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
 Route::get('/berita', function () {
-    return Inertia::render('Berita/index', [
+    return Inertia::render('Berita/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+Route::get('/beritapage', function () {
+    return Inertia::render('Berita/Berita', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
