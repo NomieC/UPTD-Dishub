@@ -1,6 +1,37 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "@/motion";
+import Carousel from "../../Berita/Components/CarouselBerita";
+import Berita from "../../Berita/Components/CardBerita";
+
+const news = [
+    {
+        id: 1,
+        title: "Berita Terkini: Ekonomi Indonesia Tumbuh Pesat",
+        image: "/images/debug.jpg",
+        excerpt: "Pertumbuhan ekonomi Indonesia mencatatkan angka positif...",
+        date: "17 April 2025",
+        views: 2150,
+    },
+    {
+        id: 2,
+        title: "Teknologi AI Mulai Diadopsi di Sektor Pendidikan",
+        image: "/images/debug.jpg",
+        excerpt:
+            "Sekolah-sekolah mulai mengintegrasikan AI ke dalam kurikulum dan pembelajaran digital...",
+        date: "16 April 2025",
+        views: 18765,
+    },
+    {
+        id: 3,
+        title: "Inovasi Transportasi Publik Ramah Lingkungan",
+        image: "/images/debug.jpg",
+        excerpt:
+            "Pemerintah mulai mengembangkan moda transportasi publik berbasis listrik...",
+        date: "15 April 2025",
+        views: 925,
+    },
+]
 
 const Discover = () => {
     return (
@@ -17,7 +48,7 @@ const Discover = () => {
                     <h2 className="text-xl font-bold flex items-center gap-2">
                         <span className="text-yellow-500">&#9632;</span> News
                     </h2>
-                    <a href="#" className="text-sm text-yellow-500">
+                    <a href="/berita" className="text-sm text-yellow-500">
                         VIEW MORE NEWS &rarr;
                     </a>
                 </motion.div>
@@ -28,30 +59,8 @@ const Discover = () => {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[400px] shadow-lg"
                 >
-                    {/* Text Section */}
-                    <div className="p-8 flex flex-col justify-start relative z-10 w-full md:w-1/2">
-                        <h3 className="text-lg font-bold">
-                            Perangkat Daerah Kota Tangerang Selatan Tangsel
-                        </h3>
-                        <p className="text-sm mt-2 text-white">
-                            aokwakwakwakwakwakwakwaokwak
-                            oawkoawkowakokwakoawkawkowk...
-                        </p>
-                        <button className="mt-4 bg-white text-black py-2 px-4 rounded-full flex items-center gap-2">
-                            Selengkapnya &rarr;
-                        </button>
-                    </div>
-                    {/* Image Section with Stronger Smoke Effect */}
-                    <div className="absolute top-0 right-0 w-1/2 h-full">
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
-                        <img
-                            src="/images/debug.jpg" // Pastikan gambar ada di folder public
-                            alt="News"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
+                    <Carousel items={news} />
                 </motion.div>
 
                 {/* Sub News */}
@@ -60,35 +69,18 @@ const Discover = () => {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center"
                 >
-                    {[1, 2].map((item) => (
-                        <div
-                            key={item}
-                            className="relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[250px] flex "
-                        >
-                            {/* Text Section - Position Adjusted */}
-                            <div className="p-6 flex flex-col justify-start relative z-10 w-1/2">
-                                <h4 className="text-md font-bold">
-                                    Pengenalan Dishub Tangerang Selatan
-                                </h4>
-                                <a
-                                    href="#"
-                                    className="text-sm text-yellow-400 mt-2 block"
-                                >
-                                    See More &rarr;
-                                </a>
-                            </div>
-                            {/* Image Section with Stronger Smoke Effect */}
-                            <div className="absolute top-0 right-0 w-1/2 h-full">
-                                <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
-                                <img
-                                    src="/images/debug.jpg" // Pastikan gambar ada di folder public
-                                    alt="News"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                        </div>
+                    {news.slice(0,3).map((item) => (
+                        <Berita
+                            key={item.id}
+                            title={item.title}
+                            image={item.image}
+                            excerpt={item.excerpt}
+                            date={item.date}
+                            views={item.views}
+                            onClick={() => console.log(`Berita ID: ${item.id}`)}
+                        />
                     ))}
                 </motion.div>
             </div>

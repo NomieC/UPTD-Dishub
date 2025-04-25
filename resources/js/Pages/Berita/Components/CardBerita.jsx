@@ -12,11 +12,6 @@ const formatViews = (num) => {
 const CardBerita = ({ image, title, excerpt, date, onClick, views }) => {
     return (
         <motion.div
-            variants={fadeIn("up", "spring", 0.2)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            onClick={onClick}
             className="bg-white/70 backdrop-blur-2lg rounded-2xl flex-grow shadow-md hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer max-w-sm"
         >
             <img src={image} alt={title} className="w-full h-48 object-cover" />
