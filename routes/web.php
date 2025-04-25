@@ -43,6 +43,12 @@ Route::get('/berita', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+Route::get('/beritapage', function () {
+    return Inertia::render('Berita/Berita', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 
 Route::get('/logindulubang', function () {
     return Inertia::render('Welcome', [
