@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -11,10 +12,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('article_category', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('article_id');
-            $table->uuid('category_id');
+        Schema::table('tags_column_on_berita', function (Blueprint $table) {
+            DB::statement('CREATE INDEX tags_gin_index ON berita USING GIN (tags)');
         });
     }
 
@@ -23,6 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('article_category');
+        Schema::table('tags_column_on_berita', function (Blueprint $table) {
+            DB::statement('DROP INDEX IF EXISTS tags_gin_index');
+        });
     }
 };

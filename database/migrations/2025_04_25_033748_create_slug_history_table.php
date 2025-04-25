@@ -11,10 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('article_tag', function (Blueprint $table) {
+        Schema::create('berita_slug_history', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->uuid('article_id');
-            $table->uuid('tag_id');
+            $table->uuid('berita_id');
+            $table->string('old_slug', 100);
+            $table->timestamp('created_at')->useCurrent();
+
+            $table->foreign('berita_id')->references('id')->on('berita')->onDelete('cascade');
+            $table->unique('old_slug');
         });
     }
 
@@ -23,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('article_tag');
+        Schema::dropIfExists('berita_slug_history');
     }
 };

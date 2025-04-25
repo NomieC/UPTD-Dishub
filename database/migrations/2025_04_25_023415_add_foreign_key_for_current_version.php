@@ -11,12 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('categories', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->string('category');
-            $table->string('slug')->unique();
-            $table->string('description')->nullable();
-            $table->timestamps();
+        Schema::table('berita', function (Blueprint $table) {
+            $table->foreign('current_version_id')->references('id')->on('berita_versions');
         });
     }
 
@@ -25,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('categories');
+        Schema::table('berita', function (Blueprint $table) {
+            $table->dropForeign(['current_version_id']);
+        });
     }
 };

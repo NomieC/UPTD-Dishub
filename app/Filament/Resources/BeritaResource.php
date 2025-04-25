@@ -12,7 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\{TextInput, Textarea, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput};
+use Filament\Forms\Components\{TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
 use Illuminate\Support\Str;
 
 class BeritaResource extends Resource
@@ -28,30 +28,58 @@ class BeritaResource extends Resource
                 Grid::make(2)->schema([
                     TextInput::make('title')
                         ->required()
-                        ->maxLength(70)
-                        ->helperText("Maximum of 70 characters.")
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(function ($state, callable $set) {
-                            $set('slug', Str::slug($state));
-                        }),
+                        ->autocomplete(false)
+                        ->maxLength(255)
+                        ->helperText("Maximum of 255 characters.")
+                        // ->afterStateUpdated(function ($state, callable $set) {
+                        //     $set('slug', Str::slug($state));
+                        // })
+                        ->live(onBlur: true),
 
-                    TextInput::make('slug')
-                        ->required()
-                        ->unique(ignoreRecord: true)
-                        ->dehydrated(true)  // Ensures the field is submitted even when disabled
-                        ->disabled()
-                        ->helperText('This slug is automatically generated from the title.'),
-                    TextInput::make('subheadline')
+                    TagsInput::make('tags')
+                        ->label('Tags'),
+
+                    // TextInput::make('slug')
+                    //     ->required()
+                    //     ->unique(Berita::class, 'slug', ignoreRecord: true)
+                    //     ->dehydrated(true)  // Ensures the field is submitted even when disabled
+                    //     ->disabled()
+                    //     ->hidden()
+                    //     ->helperText('This slug is automatically generated from the title.'),
+
+                    TextArea::make('excerpt')
                         ->label('Subheadline')
+                        ->rows(3)
+                        ->maxLength(500)
+                        ->helperText("Brief summary of the article (maximum of 500 characters)")
                         ->columnSpanFull(),
 
-                    FileUpload::make('thumbnail_image')
+                    Toggle::make('is_featured')
+                        ->default(false)
+                        ->label('Feature this article'),
+
+                    // Select::make('status')
+                    //     ->options([
+                    //         'draft' => 'Draft',
+                    //         'published' => 'Published',
+                    //         'archived' => 'Archived',
+                    //     ])
+                    //     ->default('draft')
+                    //     ->required(),
+
+                    FileUpload::make('thumbnail')
                         ->label('Thumbnail Image')
+                        ->directory('thumbnails')
+                        ->acceptedFileTypes(['*/*']) // Accept any file temporarily for testing
                         ->image()
-                        ->required()
+                        ->imageEditor()
+                        ->panelLayout('integrated')
+                        // ->required()
                         ->imageResizeMode('cover')
-                        ->imageResizeTargetWidth('1000')
-                        ->imageResizeTargetHeight('525')
+                        ->imageEditorAspectRatios([
+                            '16:9',
+                            '4:3'
+                        ])
                         ->columnSpanFull(),
 
                     RichEditor::make('content')
@@ -73,41 +101,15 @@ class BeritaResource extends Resource
                         ->label('Content')
                         ->required()
                         ->columnSpanFull(),
-
-                    // TextInput::make('estimated_read_time')
-                    //     ->numeric()
-                    //     ->label('Estimated Read Time (minutes)')
-                    //     ->hint('Automatically filled on save')
-                    //     ->disabled(),
-
-                    // DateTimePicker::make('published_at')
-                    //     ->label('Published At')
-                    //     ->default(now()),
-
-                    Toggle::make('status')
-                        ->label('Published')
-                        ->inline(false),
+                    DateTimePicker::make('published_at')
+                        ->label('Publication Date')
+                        ->helperText('Leave empty to use the current time when publishing'),
+                    // KeyValue::make('metadata')
+                    //     ->label('Additional Metadata')
+                    //     ->keyLabel('Key')
+                    //     ->valueLabel('Value')
+                    //     ->helperText('Add any additional metadata for this article'),
                 ]),
-
-                // SEO Section
-                Grid::make(2)->schema([
-                    TextInput::make('seo_title')
-                        ->label('SEO Title')
-                        ->maxLength(60),
-
-                    Textarea::make('seo_description')
-                        ->label('SEO Description')
-                        ->maxLength(160)
-                        ->rows(3),
-
-                    TextInput::make('canonical_url')
-                        ->label('Canonical URL'),
-                ]),
-
-                // SpatieTagsInput::make('tags')
-                //     ->label('Tags')
-                //     ->type('articles')
-                //     ->suggestions(['news', 'opinion', 'tech', 'local']),
             ]);
     }
 
