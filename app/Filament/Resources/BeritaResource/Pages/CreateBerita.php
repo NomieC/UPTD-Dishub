@@ -54,6 +54,7 @@ class CreateBerita extends CreateRecord
                 ]);
 
                 $berita->current_version_id = $version->id;
+                $berita->save();
 
                 $plainTextContent = strip_tags($data['content']);
 

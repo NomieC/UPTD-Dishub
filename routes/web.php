@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -38,17 +39,23 @@ Route::get('/sop', function () {
 });
 
 Route::get('/berita', function () {
-    return Inertia::render('Berita/Index', [
+    return Inertia::render('Berita/index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
 });
-Route::get('/beritapage', function () {
-    return Inertia::render('Berita/Berita', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
 });
+
+// Route::get('/beritapage', function () {
+//     return Inertia::render('Berita/Berita', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
 
 Route::get('/logindulubang', function () {
     return Inertia::render('Welcome', [

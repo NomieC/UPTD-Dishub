@@ -31,21 +31,10 @@ class BeritaResource extends Resource
                         ->autocomplete(false)
                         ->maxLength(255)
                         ->helperText("Maximum of 255 characters.")
-                        // ->afterStateUpdated(function ($state, callable $set) {
-                        //     $set('slug', Str::slug($state));
-                        // })
                         ->live(onBlur: true),
 
                     TagsInput::make('tags')
                         ->label('Tags'),
-
-                    // TextInput::make('slug')
-                    //     ->required()
-                    //     ->unique(Berita::class, 'slug', ignoreRecord: true)
-                    //     ->dehydrated(true)  // Ensures the field is submitted even when disabled
-                    //     ->disabled()
-                    //     ->hidden()
-                    //     ->helperText('This slug is automatically generated from the title.'),
 
                     TextArea::make('excerpt')
                         ->label('Subheadline')
@@ -57,15 +46,6 @@ class BeritaResource extends Resource
                     Toggle::make('is_featured')
                         ->default(false)
                         ->label('Feature this article'),
-
-                    // Select::make('status')
-                    //     ->options([
-                    //         'draft' => 'Draft',
-                    //         'published' => 'Published',
-                    //         'archived' => 'Archived',
-                    //     ])
-                    //     ->default('draft')
-                    //     ->required(),
 
                     FileUpload::make('thumbnail')
                         ->label('Thumbnail Image')
@@ -117,14 +97,15 @@ class BeritaResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('title')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('thumbnail_url')
-                    ->searchable(),
-                Tables\Columns\IconColumn::make('is_published')
-                    ->boolean(),
+                Tables\Columns\SelectColumn::make('status')
+                    ->options([
+                        'draft' => 'Draft',
+                        'published' => 'Published',
+                        'archive' => 'Archive'
+                    ]),
+                Tables\Columns\CheckboxColumn::make('is_featured'),
                 Tables\Columns\TextColumn::make('published_at')
                     ->dateTime()
                     ->sortable(),
