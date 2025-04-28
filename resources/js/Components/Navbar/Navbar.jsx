@@ -173,10 +173,10 @@ const Navbar = () => {
 
     return (
         <nav
-            className={`fixed top-3 left-1/2 transform -translate-x-1/2 z-50 px-3 sm:px-4 transition-all duration-1000
+            className={`fixed left-1/2 transform -translate-x-1/2 z-50 px-3 sm:px-4 transition-all duration-1000
             ${
                 isScrolled
-                    ? "rounded-full  bg-white/50 shadow-lg backdrop-blur-md w-[1000px]"
+                    ? "rounded-full  bg-white/50 shadow-lg backdrop-blur-md w-[1000px] mt-5"
                     : "w-full bg-white/30 backdrop-blur-lg shadow-md"
             }
         `}

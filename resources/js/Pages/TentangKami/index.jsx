@@ -50,8 +50,8 @@ const TentangKamiFixed = () => {
     }, []);
 
     return (
-        <div className="bg-grey-100  w-full">
-            <Navbar className="fixed top-0 left-0 w-full z-50 shadow-md" />
+        <div className="bg-gray-100 overflow-hidden ">
+            <Navbar/>
 
             {/* Section: Tentang Kami */}
             <motion.div

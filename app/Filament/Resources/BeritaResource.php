@@ -3,67 +3,163 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\BeritaResource\Pages;
+use App\Filament\Resources\BeritaResource\RelationManagers;
 use App\Models\Berita;
 use Filament\Forms;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Select;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ImageColumn;
-use Filament\Tables\Actions\DeleteAction;
-use Illuminate\Support\Facades\Storage;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\{TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
+use Illuminate\Support\Str;
 
 class BeritaResource extends Resource
 {
     protected static ?string $model = Berita::class;
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = 'Content Management';
 
-    public static function form(Forms\Form $form): Forms\Form
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                TextInput::make('title')->required(),
-                Textarea::make('content')->required(),
-                FileUpload::make('image')->image()->directory('berita-images'),
-                Select::make('status')->options([
-                    'draft' => 'Draft',
-                    'published' => 'Published',
-                ])->required(),
+                Grid::make(2)->schema([
+                    TextInput::make('title')
+                        ->required()
+                        ->autocomplete(false)
+                        ->maxLength(255)
+                        ->helperText("Maximum of 255 characters.")
+                        ->live(onBlur: true),
+
+                    TagsInput::make('tags')
+                        ->label('Tags'),
+
+                    TextArea::make('excerpt')
+                        ->label('Subheadline')
+                        ->rows(3)
+                        ->maxLength(500)
+                        ->helperText("Brief summary of the article (maximum of 500 characters)")
+                        ->columnSpanFull(),
+
+                    Toggle::make('is_featured')
+                        ->default(false)
+                        ->label('Feature this article'),
+
+                    FileUpload::make('thumbnail')
+                        ->label('Thumbnail Image')
+                        ->directory('thumbnails')
+                        ->acceptedFileTypes(['*/*']) // Accept any file temporarily for testing
+                        ->image()
+                        ->imageEditor()
+                        ->panelLayout('integrated')
+                        // ->required()
+                        ->imageResizeMode('cover')
+                        ->imageEditorAspectRatios([
+                            '16:9',
+                            '4:3'
+                        ])
+                        ->columnSpanFull(),
+
+                    RichEditor::make('content')
+                        ->toolbarButtons([
+                            'bold',
+                            'italic',
+                            'underline',
+                            'attachFiles',
+                            'bulletList',
+                            'orderedList',
+                            'link',
+                            'h1',
+                            'h2',
+                            'h3',
+                            'undo',
+                            'redo',
+                            'blockquote'
+                        ])
+                        ->label('Content')
+                        ->required()
+                        ->columnSpanFull(),
+                    DateTimePicker::make('published_at')
+                        ->label('Publication Date')
+                        ->helperText('Leave empty to use the current time when publishing'),
+                    // KeyValue::make('metadata')
+                    //     ->label('Additional Metadata')
+                    //     ->keyLabel('Key')
+                    //     ->valueLabel('Value')
+                    //     ->helperText('Add any additional metadata for this article'),
+                ]),
             ]);
     }
 
-    public static function table(Tables\Table $table): Tables\Table
-{
-    return $table
-        ->columns([
-            TextColumn::make('title')->sortable()->searchable(),
-            ImageColumn::make('image'),
-            TextColumn::make('status')->badge(),
-            TextColumn::make('created_at')->dateTime(),
-        ])
-        ->actions([
-            DeleteAction::make()
-            ->before(function ($record) {
-                if ($record->image) {
-                    $imagePath = 'berita-images/' . $record->image;
-                    if (Storage::disk('public')->exists($imagePath)) {
-                        Storage::disk('public')->delete($imagePath);
-                    }
-                }
-            }),
-        ]);
-}
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('slug')
+                    ->searchable(),
+                Tables\Columns\SelectColumn::make('status')
+                    ->options([
+                        'draft' => 'Draft',
+                        'published' => 'Published',
+                        'archive' => 'Archive'
+                    ]),
+                Tables\Columns\CheckboxColumn::make('is_featured'),
+                Tables\Columns\TextColumn::make('published_at')
+                    ->dateTime()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('deleted_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                Tables\Filters\TrashedFilter::make(),
+            ])
+            ->actions([
+                Tables\Actions\ViewAction::make(),
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\ForceDeleteBulkAction::make(),
+                    Tables\Actions\RestoreBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
 
     public static function getPages(): array
     {
         return [
             'index' => Pages\ListBeritas::route('/'),
             'create' => Pages\CreateBerita::route('/create'),
+            'view' => Pages\ViewBerita::route('/{record}'),
             'edit' => Pages\EditBerita::route('/{record}/edit'),
         ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
+            ]);
     }
 }
