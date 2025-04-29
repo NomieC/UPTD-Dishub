@@ -149,7 +149,7 @@ const Berita = ({ latestBerita, featuredBerita }) => {
                             Recent Posts
                         </h3>
                         <div className="space-y-4">
-                            {latestBerita.map((berita) => (
+                            {/* {latestBerita.map((berita) => (
                                 <div
                                     key={berita.id}
                                     className="bg-white rounded-lg shadow p-4 hover:shadow-md transition"
@@ -175,7 +175,7 @@ const Berita = ({ latestBerita, featuredBerita }) => {
                                         </div>
                                     </div>
                                 </div>
-                            ))}
+                            ))} */}
 
                             {/* {news.slice(1, 4).map((item) => (
                                 <div

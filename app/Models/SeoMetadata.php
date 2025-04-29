@@ -57,7 +57,7 @@ class SeoMetadata extends Model
      */
     protected $casts = [
         'id' => 'string',
-        'article_version_id' => 'string',
+        'berita_version_id' => 'string',
         'structured_data' => 'array',
     ];
 

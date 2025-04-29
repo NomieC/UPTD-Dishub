@@ -38,12 +38,12 @@ Route::get('/sop', function () {
     ]);
 });
 
-Route::get('/berita', function () {
-    return Inertia::render('Berita/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+// Route::get('/berita', function () {
+//     return Inertia::render('Berita/index', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
 
 Route::prefix('berita')->group(function () {
     Route::get('/', [BeritaController::class, 'index'])->name('berita.index');

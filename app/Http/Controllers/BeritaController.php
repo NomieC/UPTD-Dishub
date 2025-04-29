@@ -30,9 +30,22 @@ class BeritaController extends Controller
         //     dump($berita->currentVersion);
         // }
 
-        return Inertia::render('Berita/Berita', [
+        return Inertia::render('Berita/index', [
             'latestBerita' => $data['latest'],
             'featuredBerita' => $data['featured'],
+            'laravelVersion' => Application::VERSION,
+            'phpVersion' => PHP_VERSION,
+        ]);
+    }
+
+    public function show($slug)
+    {
+        $berita = Berita::where('slug', $slug)
+            ->with('currentVersion')
+            ->firstOrFail();
+
+        return Inertia::render('Berita/Berita', [
+            'berita' => $berita,
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);

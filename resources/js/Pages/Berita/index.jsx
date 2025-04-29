@@ -151,7 +151,7 @@ const videos = [
     // ...more video items
 ];
 
-const Index = () => {
+const Index = ({ latestBerita, featuredBerita }) => {
     return (
         <div className="bg-gray-100 overflow-hidden ">
             <Navbar />

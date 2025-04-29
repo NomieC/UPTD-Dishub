@@ -20,6 +20,7 @@ class CreateBerita extends CreateRecord
 {
     protected static string $resource = BeritaResource::class;
 
+
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         // Generate slug from title
@@ -71,7 +72,6 @@ class CreateBerita extends CreateRecord
 
                 Log::debug('Created Berita:', ['berita' => $berita]);
 
-
                 return $berita;
             });
         } catch (Exception $e) {
@@ -85,14 +85,58 @@ class CreateBerita extends CreateRecord
 
     protected function generateKeywords(string $content): string
     {
-        // Extract important words from content
-        $words = str_word_count($content, 1);
+        $content = strtolower($content); // Convert to lowercase
+
+        // Customize allowed characters to include Indonesian-specific characters
+        $words = preg_split('/\s+/', $content);
         $words = array_filter($words, function ($word) {
-            return strlen($word) > 3; // Filter out short words
+            // Remove punctuation and non-alphabetic characters
+            $word = preg_replace('/[^\p{L}]/u', '', $word);
+            return strlen($word) > 2; // Filter out short words (adjust threshold - many Indonesian words are shorter)
         });
 
-        // Remove common words (this is a simple implementation - could be enhanced)
-        $commonWords = ['this', 'that', 'then', 'than', 'they', 'them', 'their', 'there', 'these', 'those', 'with', 'from', 'have', 'were', 'what', 'when', 'where', 'which'];
+        // Remove common Indonesian words
+        $commonWords = [
+            'yang',
+            'dan',
+            'di',
+            'dengan',
+            'untuk',
+            'dari',
+            'ini',
+            'itu',
+            'pada',
+            'ke',
+            'ada',
+            'akan',
+            'juga',
+            'saya',
+            'kamu',
+            'kami',
+            'mereka',
+            'bisa',
+            'oleh',
+            'atau',
+            'tidak',
+            'sudah',
+            'telah',
+            'dalam',
+            'secara',
+            'hanya',
+            'ketika',
+            'karena',
+            'jika',
+            'tentang',
+            'tersebut',
+            'sebagai',
+            'lebih',
+            'bahwa',
+            'sebuah',
+            'para',
+            'sangat',
+            'adalah',
+            'dapat'
+        ];
         $words = array_diff($words, $commonWords);
 
         // Get most frequent words

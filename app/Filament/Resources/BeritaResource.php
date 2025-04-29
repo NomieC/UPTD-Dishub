@@ -12,7 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\{TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
+use Filament\Forms\Components\{TextInput, TagsInput, Textarea, Toggle, FileUpload, RichEditor, Grid};
 use Illuminate\Support\Str;
 
 class BeritaResource extends Resource
@@ -29,8 +29,8 @@ class BeritaResource extends Resource
                     TextInput::make('title')
                         ->required()
                         ->autocomplete(false)
-                        ->maxLength(255)
-                        ->helperText("Maximum of 255 characters.")
+                        ->maxLength(100)
+                        ->helperText("Maximum of 100 characters.")
                         ->live(onBlur: true),
 
                     TagsInput::make('tags')
@@ -39,8 +39,8 @@ class BeritaResource extends Resource
                     TextArea::make('excerpt')
                         ->label('Subheadline')
                         ->rows(3)
-                        ->maxLength(500)
-                        ->helperText("Brief summary of the article (maximum of 500 characters)")
+                        ->maxLength(200)
+                        ->helperText("Brief summary of the article (maximum of 200 characters)")
                         ->columnSpanFull(),
 
                     Toggle::make('is_featured')
@@ -81,14 +81,6 @@ class BeritaResource extends Resource
                         ->label('Content')
                         ->required()
                         ->columnSpanFull(),
-                    DateTimePicker::make('published_at')
-                        ->label('Publication Date')
-                        ->helperText('Leave empty to use the current time when publishing'),
-                    // KeyValue::make('metadata')
-                    //     ->label('Additional Metadata')
-                    //     ->keyLabel('Key')
-                    //     ->valueLabel('Value')
-                    //     ->helperText('Add any additional metadata for this article'),
                 ]),
             ]);
     }
@@ -97,14 +89,22 @@ class BeritaResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('slug')
+                Tables\Columns\TextColumn::make('currentVersion.title')
+                    ->label('Title')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\SelectColumn::make('status')
                     ->options([
                         'draft' => 'Draft',
                         'published' => 'Published',
-                        'archive' => 'Archive'
-                    ]),
+                        'archived' => 'Archive'
+                    ])
+                    ->afterStateUpdated(function ($record, $state) {
+                        if ($state === 'published' && is_null($record->published_at)) {
+                            $record->published_at = now();
+                            $record->save();
+                        }
+                    }),
                 Tables\Columns\CheckboxColumn::make('is_featured'),
                 Tables\Columns\TextColumn::make('published_at')
                     ->dateTime()
@@ -126,7 +126,9 @@ class BeritaResource extends Resource
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
+                Tables\Actions\ViewAction::make()
+                    ->url(fn($record): string => route('berita.show', ['slug' => $record->slug]))
+                    ->openUrlInNewTab(),
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
