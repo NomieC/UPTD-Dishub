@@ -52,6 +52,13 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/ppid', function () {
+    return Inertia::render('PpidSop/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
 Route::prefix('berita')->group(function () {
     Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
     Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
