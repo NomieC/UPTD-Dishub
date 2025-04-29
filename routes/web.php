@@ -38,6 +38,14 @@ Route::get('/sop', function () {
     ]);
 });
 
+
+Route::get('/ppid', function () {
+    return Inertia::render('PpidSop/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
 Route::get('/berita', function () {
     return Inertia::render('Berita/index', [
         'laravelVersion' => Application::VERSION,
