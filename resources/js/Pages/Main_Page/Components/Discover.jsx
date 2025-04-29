@@ -1,99 +1,65 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { fadeIn } from "@/motion";
+import { fadeIn, textVariant } from "@/motion"; // sudah benar, import dua
+import Carousel from "../../Berita/Components/CarouselBerita";
+import CardBerita from "../../Berita/Components/CardBerita";
+import { usePage } from "@inertiajs/react";
 
 const Discover = () => {
-    return (
-        <div className="p-6 bg-gray-100 h-full pb-24">
-            <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
-                {/* Header */}
-                <motion.div
-                    variants={fadeIn("up", "tween", 0.2, 0.75)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="flex justify-between items-center mb-4"
-                >
-                    <h2 className="text-xl font-bold flex items-center gap-2">
-                        <span className="text-yellow-500">&#9632;</span> News
-                    </h2>
-                    <a href="#" className="text-sm text-yellow-500">
-                        VIEW MORE NEWS &rarr;
-                    </a>
-                </motion.div>
+  const { latestBerita, featuredBerita } = usePage().props;
 
-                {/* Main News */}
-                <motion.div
-                    variants={fadeIn("up", "tween", 0.2, 0.75)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6 relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[400px]"
-                >
-                    {/* Text Section */}
-                    <div className="p-8 flex flex-col justify-start relative z-10 w-full md:w-1/2">
-                        <h3 className="text-lg font-bold">
-                            Perangkat Daerah Kota Tangerang Selatan Tangsel
-                        </h3>
-                        <p className="text-sm mt-2 text-white">
-                            aokwakwakwakwakwakwakwaokwak
-                            oawkoawkowakokwakoawkawkowk...
-                        </p>
-                        <button className="mt-4 bg-white text-black py-2 px-4 rounded-full flex items-center gap-2">
-                            Selengkapnya &rarr;
-                        </button>
-                    </div>
-                    {/* Image Section with Stronger Smoke Effect */}
-                    <div className="absolute top-0 right-0 w-1/2 h-full">
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
-                        <img
-                            src="/images/debug.jpg" // Pastikan gambar ada di folder public
-                            alt="News"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
-                </motion.div>
+  return (
+    <div className="p-6 bg-gray-100 h-full pb-24">
+      <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
+        {/* Header */}
+        <motion.div
+          variants={fadeIn("up", "tween", 0.2, 0.75)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="flex justify-between items-center mb-4"
+        >
+          <h2 className="text-xl font-bold flex items-center gap-2">
+            <span className="text-yellow-500">&#9632;</span> News
+          </h2>
+          <a href="/berita" className="text-sm text-yellow-500">
+            VIEW MORE NEWS &rarr;
+          </a>
+        </motion.div>
 
-                {/* Sub News */}
-                <motion.div
-                    variants={fadeIn("up", "tween", 0.2, 0.75)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6"
-                >
-                    {[1, 2].map((item) => (
-                        <div
-                            key={item}
-                            className="relative bg-blue-900 text-yellow-500 rounded-lg overflow-hidden h-[250px] flex "
-                        >
-                            {/* Text Section - Position Adjusted */}
-                            <div className="p-6 flex flex-col justify-start relative z-10 w-1/2">
-                                <h4 className="text-md font-bold">
-                                    Pengenalan Dishub Tangerang Selatan
-                                </h4>
-                                <a
-                                    href="#"
-                                    className="text-sm text-yellow-500 mt-2 block"
-                                >
-                                    See More &rarr;
-                                </a>
-                            </div>
-                            {/* Image Section with Stronger Smoke Effect */}
-                            <div className="absolute top-0 right-0 w-1/2 h-full">
-                                <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-transparent opacity-100"></div>
-                                <img
-                                    src="/images/debug.jpg" // Pastikan gambar ada di folder public
-                                    alt="News"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                        </div>
-                    ))}
-                </motion.div>
-            </div>
-        </div>
-    );
+        {/* Main News (Featured Berita) */}
+        <motion.div
+          variants={fadeIn("up", "tween", 0.2, 0.75)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <Carousel items={latestBerita} />
+        </motion.div>
+
+        {/* Sub News (Latest Berita) */}
+        <motion.div
+          variants={textVariant(0.2)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center mt-10"
+        >
+          {latestBerita.slice(0, 3).map((item) => (
+            <CardBerita
+              key={item.id}
+              title={item.current_version.title}
+              image={"/storage/" + item.current_version.thumbnail}
+              excerpt={item.current_version.excerpt}
+              date={item.published_at?.substring(0, 10)}
+              views={item.views}
+              href={`/berita/${item.slug}`}
+            />
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  );
 };
 
 export default Discover;

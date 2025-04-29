@@ -61,7 +61,7 @@ const VisiMisi = () => {
                     variants={fadeIn("up", "tween", 0.2, 1)}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: false, amount: 0.25 }}
+                    viewport={{ once: true, amount: 0.25 }}
                     className="text-center text-base font-semibold text-indigo-600"
                 >
                     Useful Online Services
@@ -70,7 +70,7 @@ const VisiMisi = () => {
                     variants={fadeIn("up", "tween", 0.2, 1)}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: false, amount: 0.25 }}
+                    viewport={{ once: true, amount: 0.25 }}
                     className="mx-auto mt-2 max-w-lg text-center text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl"
                 >
                     Booking Kir Online
@@ -80,7 +80,7 @@ const VisiMisi = () => {
                     variants={fadeIn("up", "tween", 0.2, 1)}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: false, amount: 0.1 }}
+                    viewport={{ once: true, amount: 0.1 }}
                     className="w-full h-full mx-auto my-10 bg-white/30 backdrop-blur-3xl border border-white/40 rounded-lg relative z-[1] shadow-lg"
                 >
                     <div className="flex items-center p-2.5">

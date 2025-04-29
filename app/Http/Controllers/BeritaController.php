@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Berita;
+use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Cache;
+use Inertia\Inertia;
+
+class BeritaController extends Controller
+{
+    public function index()
+    {
+        $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
+            $beritas = Berita::published()
+                ->with('currentVersion')
+                ->latest('published_at')
+                ->get();
+
+            return [
+                'latest' => $beritas->take(10),
+                'featured' => $beritas->where('is_featured', true)->take(5),
+            ];
+        });
+
+        return Inertia::render('Berita/Index', [
+            'latestBerita' => $data['latest'],
+            'featuredBerita' => $data['featured'],
+            'laravelVersion' => Application::VERSION,
+            'phpVersion' => PHP_VERSION,
+        ]);
+    }
+
+    public function show($slug)
+    {
+        $berita = Berita::with('currentVersion')->where('slug', $slug)->firstOrFail();
+
+        $featuredBerita = Berita::published()
+            ->with('currentVersion')
+            ->where('is_featured', true)
+            ->latest('published_at')
+            ->take(5)
+            ->get();
+
+        return Inertia::render('Berita/Berita', [
+            'berita' => $berita,
+            'featuredBerita' => $featuredBerita,
+            'laravelVersion' => Application::VERSION,
+            'phpVersion' => PHP_VERSION,
+        ]);
+    }
+}

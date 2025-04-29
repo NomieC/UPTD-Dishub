@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -11,7 +12,18 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
-
+Route::get('/visimisi', function () {
+    return Inertia::render('VisiMisi/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+Route::get('/bookir', function () {
+    return Inertia::render('Bookir/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 Route::get('/tentangkami', function () {
     return Inertia::render('TentangKami/index', [
         'laravelVersion' => Application::VERSION,
@@ -19,12 +31,45 @@ Route::get('/tentangkami', function () {
     ]);
 });
 
-Route::get('/berita', function () {
-    return Inertia::render('Berita/index', [
+Route::get('/sop', function () {
+    return Inertia::render('Pelayanan/index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
 });
+
+Route::get('/', function () {
+    $beritas = \App\Models\Berita::published()
+        ->with('currentVersion')
+        ->latest('published_at')
+        ->get();
+
+    return Inertia::render('Main_Page/Index', [
+        'latestBerita' => $beritas->take(10),
+        'featuredBerita' => $beritas->where('is_featured', true)->take(5),
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+Route::get('/ppid', function () {
+    return Inertia::render('PpidSop/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+});
+
+// Route::get('/beritapage', function () {
+//     return Inertia::render('Berita/Berita', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
 
 Route::get('/logindulubang', function () {
     return Inertia::render('Welcome', [
@@ -45,4 +90,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
