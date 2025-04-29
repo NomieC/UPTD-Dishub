@@ -14,15 +14,17 @@ return new class extends Migration
         Schema::create('seo_metadata', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('berita_version_id');
-            $table->string('meta_title', 70); // Optimal length for SEO title
-            $table->string('meta_description', 160); // Optimal length for meta description
+            $table->string('meta_title', 100)->nullable(); // Optimized for SEO (if different from article title)
+            $table->string('meta_description', 200)->nullable(); // Aligned with excerpt length
             $table->string('meta_keywords', 255)->nullable();
-            $table->string('og_title', 95); // Facebook recommends 95 characters
-            $table->string('og_description', 200); // Facebook recommends 200 characters
+            $table->string('og_title', 100)->nullable(); // Facebook recommends 95 characters
+            $table->string('og_description', 200)->nullable(); // Facebook recommends 200 characters
             $table->string('og_image')->nullable();
-            $table->string('canonical_url');
+            $table->string('canonical_url', 255);
             $table->string('twitter_card_type', 20)->default('summary_large_image');
-            $table->json('structured_data')->nullable(); // For JSON-LD structured data
+            $table->jsonb('structured_data')->nullable(); // For JSON-LD structured data
+            $table->boolean('use_excerpt_as_meta_description')->default(true); // Flag to use excerpt if no meta_description
+            $table->boolean('use_title_as_meta_title')->default(true); // Flag to use title if no meta_title
 
             $table->foreign('berita_version_id')->references('id')->on('berita_versions')->onDelete('cascade');
 

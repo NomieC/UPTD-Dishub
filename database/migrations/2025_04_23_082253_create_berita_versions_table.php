@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('berita_versions', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('berita_id');
-            $table->string('title', 255);
-            $table->text('excerpt');
+            $table->string('title', 100); // Optimized for SEO title length (55-70 chars)
+            $table->string('excerpt', 200); // Changed to string with max SEO meta description length
             $table->longText('content');
             $table->string('thumbnail')->nullable();
             $table->integer('version_number')->unsigned();
@@ -25,6 +25,7 @@ return new class extends Migration
             $table->text('change_summary')->nullable(); // Summary of changes in this version
             $table->string('content_format', 16)->default('html'); // markdown, html, etc.
             $table->json('content_metadata')->nullable(); // Store additional metadata about content
+
 
             $table->foreign('berita_id')->references('id')->on('berita')->onDelete('cascade');
 
