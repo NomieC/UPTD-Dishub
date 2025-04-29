@@ -49,7 +49,7 @@ const Index = () => {
     return (
         <div className="bg-gray-100 overflow-hidden ">
             <Navbar />
-            <div className="bg-gray-100 overflow-hidden md:px-16 lg:px-32 px-4">
+            <div className="bg-gray-100 overflow-hidden md:px-16 lg:px-32 px-4 mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 {/* Header */}
                 <motion.div
                     variants={textVariant(0.2)}
