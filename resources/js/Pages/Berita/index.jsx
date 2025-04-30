@@ -11,19 +11,19 @@ import { usePage } from "@inertiajs/react"; // <= ini penting
 const videos = [
     {
         id: 1,
-        youtubeId: "loc312oyoOo",
+        youtubeId: "hdyvp4_35_0?si",
         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
         description:
             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/loc312oyoOo/hqdefault.jpg",
+        thumbnail: "https://img.youtube.com/vi/hdyvp4_35_0?si/hqdefault.jpg",
     },
     {
         id: 2,
-        youtubeId: "loc312oyoOo",
+        youtubeId: "rxHDtJ5ilVM?si",
         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
         description:
             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/loc312oyoOo/hqdefault.jpg",
+        thumbnail: "https://img.youtube.com/vi/rxHDtJ5ilVM?si/hqdefault.jpg",
     },
     {
         id: 3,
