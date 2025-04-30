@@ -1,12 +1,19 @@
 import { useState } from "react";
-import BookirPage from "./BookirPage";
+import BookirPage from "./components/BookirPage";
+import DaftarPage from "./components/DaftarPage";
+import PembayaranPage from "./components/PembayaranPage";
+import PembayaranSuksesPage from "./components/PembayaranSuksesPage";
 
 export default function Index() {
-    const [showBookirPage, setShowBookirPage] = useState(false);
+    const [currentPage, setCurrentPage] = useState("landing");
 
-    if (showBookirPage) {
-        return <BookirPage />;
-    }
+    if (currentPage === "bookir")
+        return <BookirPage onNext={() => setCurrentPage("daftar")} />;
+    if (currentPage === "daftar")
+        return <DaftarPage onNext={() => setCurrentPage("pembayaran")} />;
+    if (currentPage === "pembayaran")
+        return <PembayaranPage onNext={() => setCurrentPage("sukses")} />;
+    if (currentPage === "sukses") return <PembayaranSuksesPage />;
 
     return (
         <div
@@ -29,7 +36,7 @@ export default function Index() {
                     Bermotor (PKB) Kota Tangerang Selatan
                 </p>
                 <button
-                    onClick={() => setShowBookirPage(true)}
+                    onClick={() => setCurrentPage("bookir")}
                     className="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-2 px-6 rounded-full shadow-md transition"
                 >
                     Daftar ➔

@@ -1,10 +1,8 @@
-export default function BookirPage() {
+export default function BookirPage({ onNext }) {
     return (
         <div
             className="relative min-h-screen bg-cover bg-center"
-            style={{
-                backgroundImage: "url('/images/bg.png')",
-            }}
+            style={{ backgroundImage: "url('/images/bg.png')" }}
         >
             <div className="absolute inset-0 bg-grey bg-opacity-50"></div>
             <div className="relative flex items-center justify-center min-h-screen px-6">
@@ -39,7 +37,10 @@ export default function BookirPage() {
                     <p className="text-xs mb-6 text-black">
                         *Gunakan alamat Email atau nomor Whatsapp
                     </p>
-                    <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md">
+                    <button
+                        onClick={onNext}
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md"
+                    >
                         Login
                     </button>
                 </div>
