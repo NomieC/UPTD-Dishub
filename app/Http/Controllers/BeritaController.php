@@ -24,7 +24,7 @@ class BeritaController extends Controller
             ];
         });
 
-        return Inertia::render('Berita/Index', [
+        return Inertia::render('Berita/index', [
             'latestBerita' => $data['latest'],
             'featuredBerita' => $data['featured'],
             'laravelVersion' => Application::VERSION,
