@@ -15,6 +15,7 @@ class BeritaController extends Controller
             $beritas = Berita::published()
                 ->with('currentVersion')
                 ->latest('published_at')
+                ->withoutTrashed()
                 ->get();
 
             return [
