@@ -18,15 +18,20 @@ class BeritaController extends Controller
                 ->withoutTrashed()
                 ->get();
 
-            return [
-                'latest' => $beritas->take(10),
-                'featured' => $beritas->where('is_featured', true)->take(5),
-            ];
-        });
+                return [
+                    'latest' => $beritas->take(10),
+                ];
+            });
+            
+            $featuredBerita = Berita::published()
+                ->with('currentVersion')
+                ->where('is_featured', true)
+                ->latest('published_at')
+                ->get();
 
         return Inertia::render('Berita/Index', [
             'latestBerita' => $data['latest'],
-            'featuredBerita' => $data['featured'],
+            'featuredBerita' => $featuredBerita,
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);
