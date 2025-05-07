@@ -8,6 +8,7 @@ import { textVariant } from "@/motion";
 
 const Berita = () => {
     const { berita, featuredBerita, articleSchema } = usePage().props;
+    const content = JSON.parse(berita.current_version.content || "[]");
 
     return (
         <div className="bg-gray-100 text-gray-800">
@@ -98,7 +99,7 @@ const Berita = () => {
 
                     <article className="prose prose-lg max-w-none mx-auto">
                         {/* Contoh penggunaan content yang baru, tolong diperbagus */}
-                        {berita.current_version.content.map((block, index) => {
+                        {content.map((block, index) => {
                             switch (block.type) {
                                 case "paragraph":
                                     return (

@@ -62,7 +62,6 @@ class Berita extends Model
         'published_at' => 'datetime',
         'deleted_at' => 'datetime',
         'tags' => 'array',
-        'views' => 'integer',
     ];
 
     /**
