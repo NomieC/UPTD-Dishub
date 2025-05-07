@@ -10,11 +10,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use Filament\Notifications\Notification;
 use App\Models\Berita;
-use App\Models\SeoMetadata;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Mews\Purifier\Facades\Purifier;
 
 class CreateBerita extends CreateRecord
 {
@@ -24,12 +24,15 @@ class CreateBerita extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         // Generate slug from title
-        $data['slug'] = Str::slug(Str::limit($data['title'], 70));
-
-        if (empty($data['published_at'])) {
-            $data['published_at'] = now();
-        }
-
+        $data['slug'] = Str::slug(Str::limit($data['title'], 100));
+        $data['content'] = collect($data['content'])->map(function ($block) {
+            if ($block['type'] === 'paragraph') {
+                $block['data']['content'] = Purifier::clean($block['data']['content'], [
+                    'HTML.Allowed' => 'p,b,strong,i,em,u,a[href],ul,ol,li,h1,h2,h3,blockquote,br',
+                ]);
+            }
+            return $block;
+        })->toArray();
 
         return $data;
     }
@@ -45,33 +48,27 @@ class CreateBerita extends CreateRecord
                     'published_at' => $data['published_at']
                 ]);
 
+
                 $version = ArticleVersion::create([
                     'berita_id' => $berita->id,
                     'title' => $data['title'],
                     'excerpt' => $data['excerpt'],
-                    'content' => $data['content'],
+                    'content' => json_encode($data['content']),
                     'thumbnail' => $data['thumbnail'],
+                    'thumbnail_alt' => $data['thumbnail_alt'],
                     'version_number' => 1,
+                    'meta_title' => Str::limit($data['title'], 100),
+                    'meta_description' => Str::limit($data['excerpt'], 160),
+                    'og_title' => Str::limit($data['title'], 100),
+                    'og_description' => Str::limit($data['excerpt'], 250),
+                    'og_image' => $data['thumbnail'],
+                    'canonical_url' => url('/berita/' . $data['slug']),
                 ]);
 
                 $berita->current_version_id = $version->id;
                 $berita->save();
 
-                $plainTextContent = strip_tags($data['content']);
-
-                $seo_metadata = SeoMetadata::create([
-                    'berita_version_id' => $version->id,
-                    'meta_title' => Str::limit($data['title'], 60),
-                    'meta_description' => Str::limit($data['excerpt'], 150),
-                    'meta_keywords' => $this->generateKeywords($plainTextContent),
-                    'og_title' => Str::limit($data['title'], 70),
-                    'og_description' => Str::limit($data['excerpt'], 160),
-                    'og_image' => $data['thumbnail'],
-                    'canonical_url' => url('/article/' . $berita->slug),
-                ]);
-
-                Log::debug('Created Berita:', ['berita' => $berita]);
-
+                // dd($berita, $version);
                 return $berita;
             });
         } catch (Exception $e) {
@@ -79,80 +76,15 @@ class CreateBerita extends CreateRecord
             Log::error('Failed to create berita: ' . $e->getMessage());
 
             // Re-throw a more specific exception
-            throw new \Exception('Error creating article: ' . $e->getMessage());
+            throw new Exception('Error creating article: ' . $e->getMessage());
         }
-    }
-
-    protected function generateKeywords(string $content): string
-    {
-        $content = strtolower($content); // Convert to lowercase
-
-        // Customize allowed characters to include Indonesian-specific characters
-        $words = preg_split('/\s+/', $content);
-        $words = array_filter($words, function ($word) {
-            // Remove punctuation and non-alphabetic characters
-            $word = preg_replace('/[^\p{L}]/u', '', $word);
-            return strlen($word) > 2; // Filter out short words (adjust threshold - many Indonesian words are shorter)
-        });
-
-        // Remove common Indonesian words
-        $commonWords = [
-            'yang',
-            'dan',
-            'di',
-            'dengan',
-            'untuk',
-            'dari',
-            'ini',
-            'itu',
-            'pada',
-            'ke',
-            'ada',
-            'akan',
-            'juga',
-            'saya',
-            'kamu',
-            'kami',
-            'mereka',
-            'bisa',
-            'oleh',
-            'atau',
-            'tidak',
-            'sudah',
-            'telah',
-            'dalam',
-            'secara',
-            'hanya',
-            'ketika',
-            'karena',
-            'jika',
-            'tentang',
-            'tersebut',
-            'sebagai',
-            'lebih',
-            'bahwa',
-            'sebuah',
-            'para',
-            'sangat',
-            'adalah',
-            'dapat'
-        ];
-        $words = array_diff($words, $commonWords);
-
-        // Get most frequent words
-        $wordCounts = array_count_values($words);
-        arsort($wordCounts);
-
-        // Take top 5-7 keywords
-        $keywords = array_slice(array_keys($wordCounts), 0, 6);
-
-        return implode(', ', $keywords);
     }
 
     protected function getRedirectUrl(): string
     {
         return static::getResource()::getUrl('index');
     }
+
 
     protected function getSavedNotification(): ?Notification
     {

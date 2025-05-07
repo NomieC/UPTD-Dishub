@@ -12,7 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\{TextInput, TagsInput, Textarea, Toggle, FileUpload, RichEditor, Grid};
+use Filament\Forms\Components\{Builder as ComponentsBuilder, TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
 use Illuminate\Support\Str;
 
 class BeritaResource extends Resource
@@ -61,26 +61,57 @@ class BeritaResource extends Resource
                             '4:3'
                         ])
                         ->columnSpanFull(),
-
-                    RichEditor::make('content')
-                        ->toolbarButtons([
-                            'bold',
-                            'italic',
-                            'underline',
-                            'attachFiles',
-                            'bulletList',
-                            'orderedList',
-                            'link',
-                            'h1',
-                            'h2',
-                            'h3',
-                            'undo',
-                            'redo',
-                            'blockquote'
-                        ])
-                        ->label('Content')
+                    TextInput::make('thumbnail_alt')
                         ->required()
+                        ->autocomplete(false)
+                        ->label('Alternative Text')
+                        ->live(onBlur: true)
                         ->columnSpanFull(),
+                    ComponentsBuilder::make('content')
+                        ->blocks([
+                            ComponentsBuilder\Block::make('paragraph')
+                                ->schema([
+                                    RichEditor::make('content')
+                                        ->toolbarButtons([
+                                            'bold',
+                                            'italic',
+                                            'underline',
+                                            'bulletList',
+                                            'orderedList',
+                                            'link',
+                                            'h1',
+                                            'h2',
+                                            'h3',
+                                            'undo',
+                                            'redo',
+                                            'blockquote'
+                                        ])
+                                        ->hiddenLabel()
+                                        ->required()
+                                ]),
+                            ComponentsBuilder\Block::make('image')
+                                ->schema([
+                                    FileUpload::make('media')
+                                        ->directory('media')
+                                        ->acceptedFileTypes(['*/*']) // Accept any file temporarily for testing
+                                        ->image()
+                                        ->imageEditor()
+                                        ->panelLayout('integrated')
+                                        ->required()
+                                        ->imageResizeMode('cover')
+                                        ->imageEditorAspectRatios([
+                                            '16:9',
+                                            '4:3'
+                                        ]),
+                                    TextInput::make('alt')
+                                        ->label('Alternative Text')
+                                        ->required()
+                                ])
+                        ])->columnSpanFull(),
+                    DateTimePicker::make('published_at')
+                        ->label('Publication Date')
+                        ->helperText('Leave empty to use the current time when publishing'),
+
                 ]),
             ]);
     }
@@ -126,11 +157,10 @@ class BeritaResource extends Resource
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make()
-                    ->url(fn($record): string => route('berita.show', ['slug' => $record->slug]))
-                    ->openUrlInNewTab(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make()->url(fn($record) => route('berita.show', $record->slug)),
             ])
+            ->recordUrl(fn($record) => static::getUrl('edit', ['record' => $record]))
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),

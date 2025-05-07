@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Berita;
-use Inertia\Inertia;
 use Illuminate\Foundation\Application;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Inertia\Inertia;
 
 class BeritaController extends Controller
 {
     public function index()
     {
-        // Fetch the data from cache, if none then query the database
         $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
             $beritas = Berita::published()
                 ->with('currentVersion')
                 ->latest('published_at')
+                ->withoutTrashed()
                 ->get();
 
             return [
@@ -24,11 +23,6 @@ class BeritaController extends Controller
                 'featured' => $beritas->where('is_featured', true)->take(5),
             ];
         });
-
-        // dump($data);
-        // foreach ($data['latest'] as $berita) {
-        //     dump($berita->currentVersion);
-        // }
 
         return Inertia::render('Berita/index', [
             'latestBerita' => $data['latest'],
@@ -40,12 +34,20 @@ class BeritaController extends Controller
 
     public function show($slug)
     {
-        $berita = Berita::where('slug', $slug)
+        $berita = Berita::with('currentVersion')->where('slug', $slug)->firstOrFail();
+
+        $featuredBerita = Berita::published()
             ->with('currentVersion')
-            ->firstOrFail();
+            ->where('is_featured', true)
+            ->latest('published_at')
+            ->take(5)
+            ->get();
+
 
         return Inertia::render('Berita/Berita', [
             'berita' => $berita,
+            'featuredBerita' => $featuredBerita,
+            'beritaSchema' => generateBeritaSchema($berita),
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);
