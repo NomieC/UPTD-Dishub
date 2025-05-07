@@ -43,9 +43,11 @@ class BeritaController extends Controller
             ->take(5)
             ->get();
 
+
         return Inertia::render('Berita/Berita', [
             'berita' => $berita,
             'featuredBerita' => $featuredBerita,
+            'beritaSchema' => generateBeritaSchema($berita),
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);
