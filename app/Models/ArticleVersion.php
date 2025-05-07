@@ -117,14 +117,6 @@ class ArticleVersion extends Model
     }
 
     /**
-     * Get the SEO metadata for this version.
-     */
-    public function seoMetadata()
-    {
-        return $this->hasOne(SeoMetadata::class, 'berita_versions_id');
-    }
-
-    /**
      * Get the revisions for this version.
      */
     public function revisions()
