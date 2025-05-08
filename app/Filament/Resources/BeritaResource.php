@@ -2,18 +2,19 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\BeritaResource\Pages;
-use App\Filament\Resources\BeritaResource\RelationManagers;
-use App\Models\Berita;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
 use Filament\Tables;
+use App\Models\Berita;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\{Builder as ComponentsBuilder, TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
 use Illuminate\Support\Str;
+use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\BeritaResource\Pages;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\BeritaResource\RelationManagers;
+use Filament\Forms\Components\{Builder as ComponentsBuilder, TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
 
 class BeritaResource extends Resource
 {
@@ -46,20 +47,18 @@ class BeritaResource extends Resource
                     Toggle::make('is_featured')
                         ->default(false)
                         ->label('Feature this article'),
-
                     FileUpload::make('thumbnail')
                         ->label('Thumbnail Image')
+                        ->disk('public')
                         ->directory('thumbnails')
-                        ->acceptedFileTypes(['*/*']) // Accept any file temporarily for testing
+                        ->acceptedFileTypes(['image/*'])
                         ->image()
                         ->imageEditor()
                         ->panelLayout('integrated')
-                        // ->required()
+                        ->required()
                         ->imageResizeMode('cover')
-                        ->imageEditorAspectRatios([
-                            '16:9',
-                            '4:3'
-                        ])
+                        ->imageEditorAspectRatios(['16:9', '4:3'])
+                        ->visibility('public')
                         ->columnSpanFull(),
                     TextInput::make('thumbnail_alt')
                         ->required()
@@ -93,7 +92,7 @@ class BeritaResource extends Resource
                                 ->schema([
                                     FileUpload::make('media')
                                         ->directory('media')
-                                        ->acceptedFileTypes(['*/*']) // Accept any file temporarily for testing
+                                        ->acceptedFileTypes(['images/*']) // Accept any file temporarily for testing
                                         ->image()
                                         ->imageEditor()
                                         ->panelLayout('integrated')
