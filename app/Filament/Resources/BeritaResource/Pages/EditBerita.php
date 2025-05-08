@@ -19,6 +19,8 @@ class EditBerita extends EditRecord
 {
     protected static string $resource = BeritaResource::class;
 
+    public string $originalDataHash = '';
+
     protected function getHeaderActions(): array
     {
         return [
@@ -43,13 +45,40 @@ class EditBerita extends EditRecord
         ]);
     }
 
+    protected function afterFill(): void
+    {
+        $state = $this->form->getState();
+        ksort($state); // ensure consistent key order
+        $this->originalDataHash = md5(json_encode($state));
+    }
+
+    protected function beforeSave(): void
+    {
+        $newState = $this->form->getState();
+
+        // Optional: normalize arrays to avoid key ordering issues
+        ksort($newState);
+        $newHash = md5(json_encode($newState));
+
+
+        if ($newHash === $this->originalDataHash) {
+            Notification::make()
+                ->title('No Changes Detected')
+                ->info()
+                ->body('The data has not been changed. No updates were made.')
+                ->send();
+
+            $this->halt();
+        }
+    }
+
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $data['slug'] = Str::slug(Str::limit($data['title'], 100));
         $data['content'] = collect($data['content'])->map(function ($block) {
             if ($block['type'] === 'paragraph') {
                 $block['data']['content'] = Purifier::clean($block['data']['content'], [
-                    'HTML.Allowed' => 'p,b,strong,i,em,u,a[href],ul,ol,li,h1,h2,h3,blockquote,br',
+                    'HTML.Allowed' => 'p,b,strong,i,em,u,a[href],ul,ol,li,h1,h2,h3,blockquote,br,span',
                 ]);
             }
             return $block;
@@ -87,8 +116,6 @@ class EditBerita extends EditRecord
                     'meta_title' => Str::limit($data['title'], 100),
                     'meta_description' => Str::limit($data['excerpt'], 160),
                     'version_number' => $lastVersion->version_number + 1,
-                    'meta_title' => Str::limit($data['title'], 100),
-                    'meta_description' => Str::limit($data['excerpt'], 160),
                     'og_title' => $lastVersion['og_title'],
                     'og_description' => $lastVersion['og_description'],
                     'og_image' => $lastVersion['og_image'],
@@ -97,16 +124,6 @@ class EditBerita extends EditRecord
 
                 $record->current_version_id = $newVersion->id;
                 $record->save();
-
-                // $record->currentVersion->update([
-                //     'title' => $data['title'],
-                //     'excerpt' => $data['excerpt'],
-                //     'content' => json_encode($data['content']),
-                //     'thumbnail' => $data['thumbnail'],
-                //     'thumbnail_alt' => $data['thumbnail_alt'],
-                //     'meta_title' => Str::limit($data['title'], 100),
-                //     'meta_description' => Str::limit($data['excerpt'], 160),
-                // ]);
 
                 return $record;
             });
