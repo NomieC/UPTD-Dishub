@@ -129,6 +129,7 @@ class BeritaResource extends Resource
                         'published' => 'Published',
                         'archived' => 'Archive'
                     ])
+                    ->selectablePlaceholder(false)
                     ->afterStateUpdated(function ($record, $state) {
                         if ($state === 'published' && is_null($record->published_at)) {
                             $record->published_at = now();
