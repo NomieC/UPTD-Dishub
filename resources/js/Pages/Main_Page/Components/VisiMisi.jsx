@@ -1,7 +1,21 @@
 import React from "react";
-import CardBooking from "./Sub/CardBooking";
 import { motion } from "framer-motion";
-import { textVariant, fadeIn } from "@/motion";
+import { fadeIn } from "@/motion";
+
+const CardBooking = ({ title, content }) => {
+    return (
+        <div
+            className="bg-[#0C4474] text-white rounded-xl p-6 shadow-xl h-full flex flex-col 
+                       transition-all duration-300 hover:shadow-[0_0_25px_5px_rgba(12,68,116,0.6)] 
+                       hover:scale-[1.03]"
+        >
+            <div className="text-2xl md:text-3xl font-bold mb-3">{title}</div>
+            <div className="text-sm md:text-base leading-relaxed">
+                {content}
+            </div>
+        </div>
+    );
+};
 
 const data = [
     {
@@ -19,50 +33,44 @@ const data = [
                 </a>
             </>
         ),
-        gradient: "from-blue-500 to-purple-500",
     },
     {
         title: "2",
         content:
-            "Pemohonan Menginputkan nomor uji kendaraan, rencana tanggal pengujian dan sesi pengujian",
-        gradient: "from-purple-500 to-teal-500",
+            "Pemohonan menginputkan nomor uji kendaraan, rencana tanggal pengujian dan sesi pengujian",
     },
     {
         title: "3",
         content:
             "Pemohonan melakukan pembayaran biaya uji melalui QRIS atau Virtual Account yang muncul pada aplikasi",
-        gradient: "from-purple-500 to-lime-500",
     },
     {
         title: "4",
         content:
             "Setelah pembayaran diterima, aplikasi akan mengeluarkan kode booking dalam bentuk QRCODE",
-        gradient: "from-purple-500 to-amber-500",
     },
     {
         title: "5",
         content:
             "Pada tanggal pengujian yang sudah ditentukan pemohon datang ke gedung pengujian UPTD PKB Dishub Tangsel dan melakukan check in dengan scan QRCODE booking online",
-        gradient: "from-blue-500 to-yellow-500",
     },
     {
         title: "6",
         content:
             "Pemohonan masuk ke gedung pengujian untuk melakukan uji kendaraan",
-        gradient: "from-blue-500 to-green-500",
     },
 ];
 
 const VisiMisi = () => {
     return (
         <div className="bg-gray-100 pb-24">
-            <div className="relative isolate mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
+            <div className="relative isolate mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
                 <motion.h2
                     variants={fadeIn("up", "tween", 0.2, 1)}
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, amount: 0.25 }}
-                    className="text-center text-base font-semibold text-indigo-600"
+                    className="text-center text-sm sm:text-base font-semibold text-indigo-600"
                 >
                     Useful Online Services
                 </motion.h2>
@@ -71,7 +79,7 @@ const VisiMisi = () => {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, amount: 0.25 }}
-                    className="mx-auto mt-2 max-w-lg text-center text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl"
+                    className="mx-auto mt-2 max-w-xl text-center text-3xl sm:text-5xl font-bold tracking-tight text-gray-950"
                 >
                     Booking Kir Online
                 </motion.p>
@@ -81,7 +89,7 @@ const VisiMisi = () => {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, amount: 0.1 }}
-                    className="w-full h-full mx-auto my-10 bg-white/30 backdrop-blur-3xl border border-white/40 rounded-lg relative z-[1] shadow-lg"
+                    className="w-full my-10 bg-white/30 backdrop-blur-3xl border border-white/40 rounded-lg shadow-lg relative z-[1]"
                 >
                     <div className="flex items-center p-2.5">
                         {["#ff605c", "#ffbd44", "#00ca4e"].map((color, i) => (
@@ -94,46 +102,41 @@ const VisiMisi = () => {
                         ))}
                     </div>
 
-                    <div className="p-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
-                            {data.map((item, idx) => {
-                                const isLast = idx === data.length - 1;
-                                const isEndOfRow = (idx + 1) % 3 === 0;
-
-                                return (
-                                    <div key={idx} className="relative">
-                                        <CardBooking
-                                            title={item.title}
-                                            content={item.content}
-                                            gradient={item.gradient}
-                                        />
-                                    </div>
-                                );
-                            })}
+                    <div className="p-4 sm:p-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {data.map((item, idx) => (
+                                <CardBooking
+                                    key={idx}
+                                    title={item.title}
+                                    content={item.content}
+                                />
+                            ))}
                         </div>
 
                         {/* Tombol Pendaftaran */}
-                        <div className="mt-6 text-center">
+                        <div className="mt-8 text-center">
                             <a
                                 href="http://bookir.tangerangselatankota.go.id/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-block relative px-6 py-3 font-semibold text-white rounded-full
-                                            bg-gradient-to-r from-indigo-500 to-violet-600
-                                    shadow-lg hover:shadow-[0_0_25px_5px_rgba(99,102,241,0.6)]
-                                    transition-all duration-300
-                                    before:absolute before:inset-0 before:rounded-full
-                                    before:bg-indigo-500/30 before:blur-xl before:opacity-60
-                                    before:animate-pulse"
+            bg-[#0C4474]
+            shadow-lg hover:shadow-[0_0_25px_5px_rgba(37,99,235,0.6)]
+            transition-all duration-300
+            before:absolute before:inset-0 before:rounded-full
+            before:bg-blue-600/30 before:blur-xl before:opacity-60
+            before:animate-pulse"
                             >
                                 Pendaftaran Bookir
                             </a>
                         </div>
                     </div>
                 </motion.div>
+
+                {/* Background blur decor */}
                 <div
                     aria-hidden="true"
-                    className=" absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-38rem)]"
+                    className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-38rem)]"
                 >
                     <div
                         style={{
