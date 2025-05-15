@@ -45,7 +45,7 @@ const videos = [
 
 const Index = () => {
     const { latestBerita, featuredBerita } = usePage().props;
-  
+
     return (
         <div className="bg-gray-100 overflow-hidden ">
             <Navbar />
@@ -65,7 +65,7 @@ const Index = () => {
 
                 {/* Content */}
 
-                <CarouselBerita/>
+                <CarouselBerita />
                 <motion.div
                     variants={textVariant(0.2)}
                     initial="hidden"

@@ -45,6 +45,7 @@ class ArticleVersion extends Model
         'excerpt',
         'content',
         'thumbnail',
+        'thumbnail_alt',
         'version_number',
         'is_published',
         'created_by_id',
@@ -52,6 +53,12 @@ class ArticleVersion extends Model
         'content_format',
         'estimated_read_minutes',
         'content_metadata',
+        'meta_title',
+        'meta_description',
+        'og_title',
+        'og_description',
+        'og_image',
+        'canonical_url',
     ];
 
     protected $casts = [
@@ -61,6 +68,7 @@ class ArticleVersion extends Model
         'version_number' => 'integer',
         'content_metadata' => 'array',
         'created_at' => 'datetime',
+        'content' => 'array',
         // 'estimated_read_minutes' => 'integer',
     ];
 
@@ -106,14 +114,6 @@ class ArticleVersion extends Model
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by_id');
-    }
-
-    /**
-     * Get the SEO metadata for this version.
-     */
-    public function seoMetadata()
-    {
-        return $this->hasOne(SeoMetadata::class, 'berita_versions_id');
     }
 
     /**

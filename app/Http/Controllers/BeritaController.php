@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Berita;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class BeritaController extends Controller
@@ -20,13 +21,18 @@ class BeritaController extends Controller
 
             return [
                 'latest' => $beritas->take(10),
-                'featured' => $beritas->where('is_featured', true)->take(5),
             ];
         });
 
-        return Inertia::render('Berita/Index', [
+        $featuredBerita = Berita::published()
+            ->with('currentVersion')
+            ->where('is_featured', true)
+            ->latest('published_at')
+            ->get();
+
+        return Inertia::render('Berita/index', [
             'latestBerita' => $data['latest'],
-            'featuredBerita' => $data['featured'],
+            'featuredBerita' => $featuredBerita,
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);
@@ -43,9 +49,11 @@ class BeritaController extends Controller
             ->take(5)
             ->get();
 
+        // dump($berita);
         return Inertia::render('Berita/Berita', [
             'berita' => $berita,
             'featuredBerita' => $featuredBerita,
+            'beritaSchema' => generateBeritaSchema($berita),
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);
