@@ -18,8 +18,8 @@ Route::get('/visimisi', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
-Route::get('/bookir', function () {
-    return Inertia::render('Bookir/Index', [
+Route::get('/dokumentasi', function () {
+    return Inertia::render('Dokumentasi/Index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
