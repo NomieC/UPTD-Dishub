@@ -10,6 +10,9 @@ class BeritaSlugHistory extends Model
 {
     use HasFactory, HasUuids;
 
+    protected $table = "berita_slug_history";
+    public $timestamps = false;
+
     /**
      * The attributes that are mass assignable.
      *

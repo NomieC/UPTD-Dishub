@@ -6,132 +6,24 @@ import CarouselBerita from "./Components/CarouselBerita";
 import Footer from "@/Components/Footer/CallFooter";
 import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
-
-const news = [
-    {
-        id: 1,
-        title: "Berita Terkini: Ekonomi Indonesia Tumbuh Pesat",
-        image: "/images/debug.jpg",
-        excerpt: "Pertumbuhan ekonomi Indonesia mencatatkan angka positif...",
-        date: "17 April 2025",
-        views: 2150,
-    },
-    {
-        id: 2,
-        title: "Teknologi AI Mulai Diadopsi di Sektor Pendidikan",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Sekolah-sekolah mulai mengintegrasikan AI ke dalam kurikulum dan pembelajaran digital...",
-        date: "16 April 2025",
-        views: 18765,
-    },
-    {
-        id: 3,
-        title: "Inovasi Transportasi Publik Ramah Lingkungan",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Pemerintah mulai mengembangkan moda transportasi publik berbasis listrik...",
-        date: "15 April 2025",
-        views: 925,
-    },
-    {
-        id: 4,
-        title: "Kegiatan Donor Darah Massal Digelar di Tangsel",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Ratusan warga ikut serta dalam aksi sosial donor darah di Lapangan Cilenggang...",
-        date: "14 April 2025",
-        views: 31700,
-    },
-    {
-        id: 5,
-        title: "Pelatihan UMKM Digital Disambut Antusias",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Ratusan pelaku usaha mikro mengikuti pelatihan digitalisasi bisnis...",
-        date: "13 April 2025",
-        views: 548,
-    },
-    {
-        id: 6,
-        title: "Kota Tangsel Raih Penghargaan Kota Layak Anak",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Penghargaan ini diraih atas komitmen kota terhadap perlindungan anak...",
-        date: "12 April 2025",
-        views: 2400,
-    },
-    {
-        id: 7,
-        title: "Pembangunan Ruang Terbuka Hijau Ditambah",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Dinas pertamanan meresmikan 3 lokasi RTH baru di kawasan BSD...",
-        date: "11 April 2025",
-        views: 13400,
-    },
-    {
-        id: 8,
-        title: "Pentas Seni Budaya Tangsel Diselenggarakan",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Ribuan penonton hadir dalam pergelaran budaya daerah di Serpong...",
-        date: "10 April 2025",
-        views: 770,
-    },
-    {
-        id: 9,
-        title: "Pelajar Tangsel Juara Olimpiade Sains Nasional",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Siswa SMA Negeri 2 berhasil menyabet medali emas di ajang OSN 2025...",
-        date: "9 April 2025",
-        views: 9921,
-    },
-    {
-        id: 10,
-        title: "Simulasi Penanggulangan Bencana di Ciputat",
-        image: "/images/debug.jpg",
-        excerpt: "BPBD bersama warga melakukan simulasi evakuasi gempa bumi...",
-        date: "8 April 2025",
-        views: 150,
-    },
-    {
-        id: 11,
-        title: "Tangsel Gelar Festival Kuliner Tradisional",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Festival menghadirkan puluhan UMKM makanan khas dari seluruh nusantara...",
-        date: "7 April 2025",
-        views: 3267,
-    },
-    {
-        id: 12,
-        title: "Infrastruktur Jalan di Tangsel Makin Ditingkatkan",
-        image: "/images/debug.jpg",
-        excerpt:
-            "Pemkot menargetkan peningkatan kualitas jalan utama hingga 30% di tahun ini...",
-        date: "6 April 2025",
-        views: 8056,
-    },
-];
+import { usePage } from "@inertiajs/react"; // <= ini penting
 
 const videos = [
     {
         id: 1,
-        youtubeId: "loc312oyoOo",
+        youtubeId: "hdyvp4_35_0?si",
         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
         description:
             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/loc312oyoOo/hqdefault.jpg",
+        thumbnail: "https://img.youtube.com/vi/hdyvp4_35_0?si/hqdefault.jpg",
     },
     {
         id: 2,
-        youtubeId: "loc312oyoOo",
+        youtubeId: "rxHDtJ5ilVM?si",
         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
         description:
             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/loc312oyoOo/hqdefault.jpg",
+        thumbnail: "https://img.youtube.com/vi/rxHDtJ5ilVM?si/hqdefault.jpg",
     },
     {
         id: 3,
@@ -152,10 +44,12 @@ const videos = [
 ];
 
 const Index = () => {
+    const { latestBerita, featuredBerita } = usePage().props;
+
     return (
         <div className="bg-gray-100 overflow-hidden ">
             <Navbar />
-            <div className="bg-gray-100 overflow-hidden md:px-16 lg:px-32 px-4">
+            <div className="bg-gray-100 overflow-hidden md:px-16 lg:px-32 px-4 mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 {/* Header */}
                 <motion.div
                     variants={textVariant(0.2)}
@@ -171,7 +65,7 @@ const Index = () => {
 
                 {/* Content */}
 
-                <CarouselBerita items={news} />
+                <CarouselBerita />
                 <motion.div
                     variants={textVariant(0.2)}
                     initial="hidden"
@@ -179,15 +73,15 @@ const Index = () => {
                     viewport={{ once: true, amount: 0.25 }}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center"
                 >
-                    {news.slice(0, 3).map((item) => (
+                    {latestBerita.slice(0, 3).map((item) => (
                         <CardBerita
                             key={item.id}
-                            title={item.title}
-                            image={item.image}
-                            excerpt={item.excerpt}
-                            date={item.date}
+                            title={item.current_version.title}
+                            image={"storage/" + item.current_version.thumbnail}
+                            excerpt={item.current_version.excerpt}
+                            date={item.publish_at}
                             views={item.views}
-                            onClick={() => console.log(`Berita ID: ${item.id}`)}
+                            href={`/berita/${item.slug}`}
                         />
                     ))}
                 </motion.div>
@@ -211,15 +105,15 @@ const Index = () => {
                     viewport={{ once: true, amount: 0.25 }}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center"
                 >
-                    {news.slice(3, 12).map((item) => (
+                    {latestBerita.slice(3, 12).map((item) => (
                         <CardBerita
                             key={item.id}
-                            title={item.title}
-                            image={item.image}
-                            excerpt={item.excerpt}
-                            date={item.date}
+                            title={item.current_version.title}
+                            image={"storage/" + item.current_version.thumbnail}
+                            excerpt={item.current_version.excerpt}
+                            date={item.publish_at}
                             views={item.views}
-                            onClick={() => console.log(`Berita ID: ${item.id}`)}
+                            href={`/berita/${item.slug}`}
                         />
                     ))}
                 </motion.div>

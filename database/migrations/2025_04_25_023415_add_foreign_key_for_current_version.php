@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('berita', function (Blueprint $table) {
-            $table->foreign('current_version_id')->references('id')->on('berita_versions');
+            $table->foreign('current_version_id')->references('id')->on('berita_versions')->onDelete('set null');
         });
     }
 

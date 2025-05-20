@@ -2,18 +2,19 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\BeritaResource\Pages;
-use App\Filament\Resources\BeritaResource\RelationManagers;
-use App\Models\Berita;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
 use Filament\Tables;
+use App\Models\Berita;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\{TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
 use Illuminate\Support\Str;
+use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\BeritaResource\Pages;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\BeritaResource\RelationManagers;
+use Filament\Forms\Components\{Builder as ComponentsBuilder, TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
 
 class BeritaResource extends Resource
 {
@@ -29,8 +30,8 @@ class BeritaResource extends Resource
                     TextInput::make('title')
                         ->required()
                         ->autocomplete(false)
-                        ->maxLength(255)
-                        ->helperText("Maximum of 255 characters.")
+                        ->maxLength(100)
+                        ->helperText("Maximum of 100 characters.")
                         ->live(onBlur: true),
 
                     TagsInput::make('tags')
@@ -39,56 +40,77 @@ class BeritaResource extends Resource
                     TextArea::make('excerpt')
                         ->label('Subheadline')
                         ->rows(3)
-                        ->maxLength(500)
-                        ->helperText("Brief summary of the article (maximum of 500 characters)")
+                        ->maxLength(200)
+                        ->helperText("Brief summary of the article (maximum of 200 characters)")
                         ->columnSpanFull(),
 
                     Toggle::make('is_featured')
                         ->default(false)
                         ->label('Feature this article'),
-
                     FileUpload::make('thumbnail')
                         ->label('Thumbnail Image')
+                        ->disk('public')
                         ->directory('thumbnails')
-                        ->acceptedFileTypes(['*/*']) // Accept any file temporarily for testing
+                        ->acceptedFileTypes(['image/*'])
                         ->image()
                         ->imageEditor()
                         ->panelLayout('integrated')
-                        // ->required()
-                        ->imageResizeMode('cover')
-                        ->imageEditorAspectRatios([
-                            '16:9',
-                            '4:3'
-                        ])
-                        ->columnSpanFull(),
-
-                    RichEditor::make('content')
-                        ->toolbarButtons([
-                            'bold',
-                            'italic',
-                            'underline',
-                            'attachFiles',
-                            'bulletList',
-                            'orderedList',
-                            'link',
-                            'h1',
-                            'h2',
-                            'h3',
-                            'undo',
-                            'redo',
-                            'blockquote'
-                        ])
-                        ->label('Content')
                         ->required()
+                        ->imageResizeMode('cover')
+                        ->imageEditorAspectRatios(['16:9', '4:3'])
+                        ->visibility('public')
                         ->columnSpanFull(),
+                    TextInput::make('thumbnail_alt')
+                        ->required()
+                        ->autocomplete(false)
+                        ->label('Alternative Text')
+                        ->live(onBlur: true)
+                        ->columnSpanFull(),
+                    ComponentsBuilder::make('content')
+                        ->blocks([
+                            ComponentsBuilder\Block::make('paragraph')
+                                ->schema([
+                                    RichEditor::make('content')
+                                        ->toolbarButtons([
+                                            'bold',
+                                            'italic',
+                                            'underline',
+                                            'bulletList',
+                                            'orderedList',
+                                            'link',
+                                            'h1',
+                                            'h2',
+                                            'h3',
+                                            'undo',
+                                            'redo',
+                                            'blockquote'
+                                        ])
+                                        ->hiddenLabel()
+                                        ->required()
+                                ]),
+                            ComponentsBuilder\Block::make('image')
+                                ->schema([
+                                    FileUpload::make('media')
+                                        ->directory('media')
+                                        ->acceptedFileTypes(['images/*']) // Accept any file temporarily for testing
+                                        ->image()
+                                        ->imageEditor()
+                                        ->panelLayout('integrated')
+                                        ->required()
+                                        ->imageResizeMode('cover')
+                                        ->imageEditorAspectRatios([
+                                            '16:9',
+                                            '4:3'
+                                        ]),
+                                    TextInput::make('alt')
+                                        ->label('Alternative Text')
+                                        ->required()
+                                ])
+                        ])->columnSpanFull(),
                     DateTimePicker::make('published_at')
                         ->label('Publication Date')
                         ->helperText('Leave empty to use the current time when publishing'),
-                    // KeyValue::make('metadata')
-                    //     ->label('Additional Metadata')
-                    //     ->keyLabel('Key')
-                    //     ->valueLabel('Value')
-                    //     ->helperText('Add any additional metadata for this article'),
+
                 ]),
             ]);
     }
@@ -97,14 +119,23 @@ class BeritaResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('slug')
+                Tables\Columns\TextColumn::make('currentVersion.title')
+                    ->label('Title')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\SelectColumn::make('status')
                     ->options([
                         'draft' => 'Draft',
                         'published' => 'Published',
-                        'archive' => 'Archive'
-                    ]),
+                        'archived' => 'Archive'
+                    ])
+                    ->selectablePlaceholder(false)
+                    ->afterStateUpdated(function ($record, $state) {
+                        if ($state === 'published' && is_null($record->published_at)) {
+                            $record->published_at = now();
+                            $record->save();
+                        }
+                    }),
                 Tables\Columns\CheckboxColumn::make('is_featured'),
                 Tables\Columns\TextColumn::make('published_at')
                     ->dateTime()
@@ -126,9 +157,10 @@ class BeritaResource extends Resource
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make()->url(fn($record) => route('berita.show', $record->slug)),
             ])
+            ->recordUrl(fn($record) => static::getUrl('edit', ['record' => $record]))
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),

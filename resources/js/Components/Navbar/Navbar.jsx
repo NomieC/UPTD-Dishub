@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import Logo from "./Logo";
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -20,6 +19,10 @@ const Navbar = () => {
             link: "/",
         },
         {
+            name: "Berita",
+            link: "/berita",
+        },
+        {
             name: "Pelayanan",
             link: "#",
             megaMenu: [
@@ -33,52 +36,11 @@ const Navbar = () => {
                     title: "Bookir",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Layanan 3",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Layanan 4",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/bookir",
                 },
             ],
         },
-        {
-            name: "Berita",
-            link: "#",
-            megaMenu: [
-                {
-                    title: "Berita Terbaru",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/berita",
-                },
-                {
-                    title: "Arsip Berita",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Trending Berita",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Highlight Berita",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-            ],
-        },
+
         {
             name: "Kelembagaan",
             link: "#",
@@ -114,10 +76,10 @@ const Navbar = () => {
             link: "#",
             megaMenu: [
                 {
-                    title: "Produk Hukum",
+                    title: "SOP PPID",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/ppid",
                 },
                 {
                     title: "Dokumentasi",
@@ -135,84 +97,38 @@ const Navbar = () => {
                     title: "Berita PPID",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/",
                 },
             ],
         },
         {
             name: "Profil",
-            link: "#",
-            megaMenu: [
-                {
-                    title: "Tentang Kami",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/tentangkami",
-                },
-                {
-                    title: "Visi Misi",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Tim Kami",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Karier",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-            ],
+            link: "/tentangkami",
         },
     ];
 
     return (
         <nav
-            className={`fixed left-1/2 transform -translate-x-1/2 z-50 px-3 sm:px-4 transition-all duration-1000
+            className={`fixed z-50 px-3 sm:px-4 transition-all duration-1000 w-full
             ${
                 isScrolled
-                    ? "rounded-full  bg-white/50 shadow-lg backdrop-blur-md w-[1000px] mt-5"
-                    : "w-full bg-white/30 backdrop-blur-lg shadow-md"
+                    ? "bg-white/50 md:shadow-lg backdrop-blur-md sm:rounded-full sm:left-1/2 sm:-translate-x-1/2 sm:w-[1000px] sm:mt-5"
+                    : "bg-white/30 md:backdrop-blur-lg shadow-md sm:left-1/2 sm:-translate-x-1/2 sm:w-full"
             }
-        `}
+          `}
         >
             <div className=" mx-auto flex items-center justify-between h-[72px] sm:h-[80px] md:h-[90px] w-full">
-                <div className="logo z-50">
-                    <Logo />
+                <div className="logo-container hidden sm:block">
+                    <img
+                        href="/"
+                        src="/images/logo.png"
+                        alt="Logo"
+                        className="w-16 h-15"
+                    />
                 </div>
 
-                {/* Hamburger Button */}
-                <button
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    className="lg:hidden z-50 text-gray-800 focus:outline-none"
-                >
-                    <svg
-                        className="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d={
-                                isMobileMenuOpen
-                                    ? "M6 18L18 6M6 6l12 12"
-                                    : "M4 6h16M4 12h16M4 18h16"
-                            }
-                        />
-                    </svg>
-                </button>
-
                 {/* Desktop Menu */}
-                <ul className="hidden lg:flex space-x-6 mx-auto font-semibold lg:text-lg">
+                <ul className="hidden md:flex space-x-6 mx-auto font-semibold lg:text-lg">
                     {menuItems.map((item, index) => (
                         <li key={index} className="relative group">
                             <a
@@ -265,12 +181,43 @@ const Navbar = () => {
                         </li>
                     ))}
                 </ul>
-                <Logo />
+                <div className="logo-container hidden sm:block">
+                    <img
+                        href="/"
+                        src="/images/logo2.png"
+                        alt="Logo"
+                        className="w-16 h-15"
+                    />
+                </div>
+                {/* Hamburger Button */}
+                <button
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    className="md:hidden z-50 text-gray-800 focus:outline-none"
+                >
+                    <svg
+                        className="w-6 h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d={
+                                isMobileMenuOpen
+                                    ? "M6 18L18 6M6 6l12 12"
+                                    : "M4 6h16M4 12h16M4 18h16"
+                            }
+                        />
+                    </svg>
+                </button>
             </div>
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden mt-2 px-4 sm:px-6 md:px-8">
+                <div className="md:hidden mt-2 px-4 sm:px-6 md:px-8">
                     <ul className="flex flex-col gap-2 bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-xl text-sm font-medium">
                         {menuItems.map((item, index) => (
                             <li key={index}>

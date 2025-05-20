@@ -14,8 +14,7 @@ const Footer = () => {
                 {/* Kiri: Logo dan Kontak */}
                 <div>
                     <div className="flex items-center gap-4 mb-4">
-                        <img src="/logo1.png" alt="Logo 1" className="h-12" />
-                        <img src="/logo2.png" alt="Logo 2" className="h-12" />
+
                     </div>
                     <p className="text-sm mb-3">
                         Jl. Raya Serpong No.1, Setu, Kec. Setu, Kota Tangerang

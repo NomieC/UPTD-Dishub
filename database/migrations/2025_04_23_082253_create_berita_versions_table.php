@@ -13,27 +13,37 @@ return new class extends Migration
     {
         Schema::create('berita_versions', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->uuid('berita_id');
-            $table->string('title', 255);
-            $table->text('excerpt');
-            $table->longText('content');
+            $table->foreignUuid('berita_id')->constrained('berita')->onDelete('cascade');
+            $table->string('title', 100); // Optimized for SEO title length (55-70 chars)
+            $table->string('excerpt', 250);
+            $table->jsonb('content');
             $table->string('thumbnail')->nullable();
-            $table->integer('version_number')->unsigned();
+            $table->unsignedInteger('version_number');
             $table->boolean('is_published')->default(false);
-            $table->timestamp('created_at')->useCurrent();
-            $table->uuid('created_by_id')->nullable();
+            $table->foreignId('created_by_id')->nullable()->constrained('users')->nullOnDelete();
             $table->text('change_summary')->nullable(); // Summary of changes in this version
             $table->string('content_format', 16)->default('html'); // markdown, html, etc.
             $table->json('content_metadata')->nullable(); // Store additional metadata about content
 
-            $table->foreign('berita_id')->references('id')->on('berita')->onDelete('cascade');
+            $table->string('meta_title', 100)->nullable(); // Optimized for SEO (if different from article title)
+            $table->string('meta_description', 160)->nullable();
+            $table->string('og_title', 100)->nullable(); // Facebook recommends 95 characters
+            $table->string('og_description', 250)->nullable(); // Facebook recommends 200 characters
+            $table->string('og_image')->nullable();
+            $table->string('canonical_url', 255);
+            $table->string('twitter_card_type', 20)->default('summary_large_image');
+            $table->boolean('use_excerpt_as_meta_description')->default(true); // Flag to use excerpt if no meta_description
+            $table->boolean('use_title_as_meta_title')->default(true); // Flag to use title if no meta_title
+
+            $table->timestamps();
 
             // Ensure each version number is unique per article
             $table->unique(['berita_id', 'version_number']);
 
             // Indexes for performance
             $table->index('is_published');
-            $table->index(['berita_id', 'is_published']); // Composite index
+            $table->index(['berita_id', 'is_published']); // For scoped queries
+
             $table->index('created_at');
         });
     }
