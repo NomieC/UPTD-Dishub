@@ -148,4 +148,39 @@ class Youtube extends Model
     {
         return $query->where('published_at', '>=', now()->subDays($days));
     }
+
+    /**
+     * Scope to get the one video shown on home.
+     */
+    public function scopeHomeVideo($query)
+    {
+        return $query->where('show_on_home', true)->latest('published_at')->limit(1);
+    }
+
+    /**
+     * Scope to get videos shown on news.
+     */
+    public function scopeNewsVideos($query)
+    {
+        return $query->where('show_on_news', true)
+            ->where('news_priority', '!=', 0)
+            ->orderByDesc('news_priority')
+            ->orderByDesc('published_at');
+    }
+
+    /**
+     * Static method to get the video for home directly.
+     */
+    public static function getHomeVideo()
+    {
+        return static::homeVideo()->first();
+    }
+
+    /**
+     * Static method to get news videos directly.
+     */
+    public static function getNewsVideos()
+    {
+        return static::newsVideos()->get();
+    }
 }

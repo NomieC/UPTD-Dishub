@@ -8,43 +8,45 @@ import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
 import { usePage } from "@inertiajs/react"; // <= ini penting
 
-const videos = [
-    {
-        id: 1,
-        youtubeId: "hdyvp4_35_0?si",
-        title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
-        description:
-            "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/hdyvp4_35_0?si/hqdefault.jpg",
-    },
-    {
-        id: 2,
-        youtubeId: "rxHDtJ5ilVM?si",
-        title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
-        description:
-            "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/rxHDtJ5ilVM?si/hqdefault.jpg",
-    },
-    {
-        id: 3,
-        youtubeId: "loc312oyoOo",
-        title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
-        description:
-            "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
-        thumbnail: "https://img.youtube.com/vi/loc312oyoOo/hqdefault.jpg",
-    },
-    {
-        id: 4,
-        youtubeId: "abc123XYZ",
-        title: "Punya Fidel Bikin Ganteng",
-        description: "Program tangsel terbaru dari Dinas...",
-        thumbnail: "https://img.youtube.com/vi/abc123XYZ/hqdefault.jpg",
-    },
-    // ...more video items
-];
+// const videos = [
+//     {
+//         id: 1,
+//         youtubeId: "hdyvp4_35_0?si",
+//         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
+//         description:
+//             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
+//         thumbnail: "https://img.youtube.com/vi/hdyvp4_35_0?si/hqdefault.jpg",
+//     },
+//     {
+//         id: 2,
+//         youtubeId: "rxHDtJ5ilVM?si",
+//         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
+//         description:
+//             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
+//         thumbnail: "https://img.youtube.com/vi/rxHDtJ5ilVM?si/hqdefault.jpg",
+//     },
+//     {
+//         id: 3,
+//         youtubeId: "loc312oyoOo",
+//         title: "Penyerahan Kendaraan Patwal Dinas Perhubungan Kota Tangsel",
+//         description:
+//             "Wakil Walikota Tangerang Selatan Serahkan Kendaraan Dinas Patwal...",
+//         thumbnail: "https://img.youtube.com/vi/loc312oyoOo/hqdefault.jpg",
+//     },
+//     {
+//         id: 4,
+//         youtubeId: "abc123XYZ",
+//         title: "Punya Fidel Bikin Ganteng",
+//         description: "Program tangsel terbaru dari Dinas...",
+//         thumbnail: "https://img.youtube.com/vi/abc123XYZ/hqdefault.jpg",
+//     },
+//     // ...more video items
+// ];
 
 const Index = () => {
-    const { latestBerita, featuredBerita } = usePage().props;
+    const { latestBerita, featuredBerita, videos } = usePage().props;
+
+    console.log(videos);
 
     return (
         <div className="bg-gray-100 overflow-hidden ">
@@ -113,7 +115,7 @@ const Index = () => {
                             excerpt={item.current_version.excerpt}
                             date={item.publish_at}
                             views={item.views}
-                            href={`/berita/${item.slug}`}
+                            href={`/${item.slug}`}
                         />
                     ))}
                 </motion.div>
