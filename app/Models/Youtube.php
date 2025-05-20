@@ -101,10 +101,6 @@ class Youtube extends Model
         });
     }
 
-
-
-
-
     /**
      * Accessor to embed YouTube iframe.
      */
@@ -164,7 +160,7 @@ class Youtube extends Model
     {
         return $query->where('show_on_news', true)
             ->where('news_priority', '!=', 0)
-            ->orderByDesc('news_priority')
+            ->orderBy('news_priority')
             ->orderByDesc('published_at');
     }
 

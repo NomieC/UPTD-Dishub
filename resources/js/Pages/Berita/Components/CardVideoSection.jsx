@@ -6,8 +6,8 @@ import { fadeIn, textVariant } from "@/motion";
 const CardVideoSection = ({ videos }) => {
     if (videos.length === 0) return null;
 
-    const mainVideo = videos[0];
-    const sideVideos = videos.slice(1);
+    const mainVideo = videos.find((video) => video.news_priority === 1);
+    const sideVideos = videos.filter((video) => video.news_priority === 2);
 
     return (
         <div className="w-full px-4 md:px-12 my-12 px-32 mx-auto">
