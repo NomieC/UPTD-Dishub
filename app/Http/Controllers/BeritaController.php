@@ -6,11 +6,12 @@ use App\Models\Berita;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Models\Youtube;
 use Inertia\Inertia;
 
 class BeritaController extends Controller
 {
-    public function index()
+public function index()
     {
         $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
             $beritas = Berita::published()
@@ -30,9 +31,12 @@ class BeritaController extends Controller
             ->latest('published_at')
             ->get();
 
+        $newsVideos = Youtube::getNewsVideos();     // Returns up to 3 videos with show_on_news = true
+
         return Inertia::render('Berita/index', [
             'latestBerita' => $data['latest'],
             'featuredBerita' => $featuredBerita,
+            'videos' => $newsVideos,
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);
