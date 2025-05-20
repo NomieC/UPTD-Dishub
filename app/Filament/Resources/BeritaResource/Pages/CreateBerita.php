@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use Filament\Notifications\Notification;
 use App\Models\Berita;
+use App\Models\BeritaSlug;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -67,6 +68,13 @@ class CreateBerita extends CreateRecord
 
                 $berita->current_version_id = $version->id;
                 $berita->save();
+
+                BeritaSlug::create([
+                    'berita_id' => $berita->id,
+                    'slug' => $data['slug'],
+                    'is_current' => true,
+                    'created_at' => now(),
+                ]);
 
                 // dd($berita, $version);
                 return $berita;

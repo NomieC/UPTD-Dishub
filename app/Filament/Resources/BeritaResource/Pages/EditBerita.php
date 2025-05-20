@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Filament\Resources\Pages\EditRecord;
 use App\Filament\Resources\BeritaResource;
 use App\Models\ArticleVersion;
+use App\Models\BeritaSlug;
 use App\Models\BeritaSlugHistory;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
@@ -91,21 +92,43 @@ class EditBerita extends EditRecord
     {
         try {
             return DB::transaction(function () use ($record, $data) {
-                if ($record['slug'] !== $data['slug']) {
-                    $slugHistory = BeritaSlugHistory::create([
-                        'berita_id' => $record->id,
-                        'old_slug' => $record['slug']
-                    ]);
+                $currentSlug = $record->slugs()->where('is_current', true)->first();
+
+                // if there's no slug set as the current slug or if the current slug is different
+                // than the newly updated slug
+                if (!$currentSlug || $currentSlug->slug !== $data['slug']) {
+
+                    // find the if the newly updated slug already exists for the article
+                    $existing = $record->slugs()->where('slug', $data['slug'])->first();
+
+
+                    if (!$existing) {
+                        // if the newly updated slug does not exists, insert the new slug
+                        // after updating the previous slug's is_current to false
+                        $record->slugs()->update(['is_current' => false]);
+
+                        $record->slugs()->create([
+                            'slug' => $data['slug'],
+                            'is_current' => true,
+                            'created_at' => now(),
+                        ]);
+                    } else {
+                        // if it exists, update the existing slug is_current to true,
+                        //  and the other slug to false/
+                        $record->slugs()->where('slug', $data['slug'])->update(['is_current' => true]);
+                        $record->slugs()->where('slug', '!=', $data['slug'])->update(['is_current' => false]);
+                    }
                 }
 
+                // update the tags, and if the article wants to be featured
                 $record->update([
-                    'slug' => $data['slug'],
                     'tags' => $data['tags'],
                     'is_featured' => $data['is_featured'],
                 ]);
 
                 $lastVersion = $record->currentVersion;
 
+                // create a new updated version of the article/berita
                 $newVersion = ArticleVersion::create([
                     'berita_id' => $record->id,
                     'title' => $data['title'],
@@ -122,6 +145,7 @@ class EditBerita extends EditRecord
                     'canonical_url' => $lastVersion['canonical_url'],
                 ]);
 
+                // set the current version of berita to the updated version
                 $record->current_version_id = $newVersion->id;
                 $record->save();
 

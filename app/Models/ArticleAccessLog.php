@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Str;
 
 class ArticleAccessLog extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUuids;
 
     /**
      * Indicates if the IDs are auto-incrementing.
@@ -89,7 +90,7 @@ class ArticleAccessLog extends Model
     /**
      * Get the article this access log belongs to.
      */
-    public function article()
+    public function berita()
     {
         return $this->belongsTo(Berita::class);
     }
