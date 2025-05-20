@@ -108,8 +108,8 @@ class BeritaResource extends Resource
                                 ])
                         ])->columnSpanFull(),
                     DateTimePicker::make('published_at')
-                        ->label('Publication Date')
-                        ->helperText('Leave empty to use the current time when publishing'),
+                        ->label('Scheduled Publish Date')
+                        ->helperText('Leave empty to schedule publish later'),
 
                 ]),
             ]);
@@ -158,7 +158,7 @@ class BeritaResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\ViewAction::make()->url(fn($record) => route('berita.show', $record->slug)),
+                Tables\Actions\ViewAction::make()->url(fn($record) => route('berita.show', $record->currentSlug->slug)),
             ])
             ->recordUrl(fn($record) => static::getUrl('edit', ['record' => $record]))
             ->bulkActions([
