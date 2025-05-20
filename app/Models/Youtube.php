@@ -42,6 +42,18 @@ class Youtube extends Model
                 'show_on_news' => in_array($video->news_priority, [1, 2]),
             ]);
 
+            // Enforce only 1 record with show_on_home = true
+            if ($video->show_on_home) {
+                static::where('id', '!=', $video->id)
+                    ->where('show_on_home', true)
+                    ->get()
+                    ->each(function ($other) {
+                        if ($other->show_on_home) {
+                            $other->updateQuietly(['show_on_home' => false]);
+                        }
+                    });
+            }
+
             // If set to priority 1
             if ($video->news_priority === 1) {
                 $existingPriority1 = static::where('news_priority', 1)
