@@ -6,26 +6,31 @@ import Footer from "@/Components/Footer/CallFooter";
 const baganSegedeGedeAnjing1 = "/images/bagan-segede-gede-anjing-1.png";
 const tentangKamiImage = "/images/gambar1.jpg";
 
-const milestoneImages = [
+// Alur Booking: Tanpa gradasi, pakai warna solid biru
+const milestoneSteps = [
     {
-        text: "Meningkatkan Kualitas Infrastruktur Transportasi: Mengembangkan dan memelihara infrastruktur transportasi darat, laut, dan udara yang memadai untuk menunjang mobilitas masyarakat dan pertumbuhan ekonomi.",
-        gradient: "from-purple-500 to-teal-500",
+        text: "Pemohon masuk ke halaman Website: http://bookir.tangerangselatankota.go.id/",
+        bgColor: "bg-[#0C4474]",
     },
     {
-        text: "Menyediakan Layanan Transportasi yang Aman dan Nyaman: Menerapkan standar keselamatan dan kenyamanan dalam seluruh moda transportasi untuk menciptakan pengalaman perjalanan yang positif bagi masyarakat.",
-        gradient: "from-pink-500 to-yellow-500",
+        text: "Pemohon menginputkan nomor uji kendaraan, rencana tanggal pengujian dan sesi pengujian",
+        bgColor: "bg-[#0C4474]",
     },
     {
-        text: "Mengoptimalkan Penggunaan Teknologi dalam Transportasi: Mendorong inovasi teknologi dalam pengelolaan transportasi untuk meningkatkan efisiensi dan aksesibilitas layanan.",
-        gradient: "from-green-400 to-blue-500",
+        text: "Pemohon melakukan pembayaran biaya uji melalui QRIS atau Virtual Account yang muncul pada aplikasi",
+        bgColor: "bg-[#0C4474]",
     },
     {
-        text: "Meningkatkan Kesadaran Keselamatan Berlalu Lintas: Melaksanakan program edukasi dan kampanye keselamatan transportasi untuk mengurangi kecelakaan dan meningkatkan kepatuhan terhadap peraturan lalu lintas.",
-        gradient: "from-red-400 to-orange-500",
+        text: "Setelah pembayaran diterima, aplikasi akan mengeluarkan kode booking dalam bentuk QRCODE",
+        bgColor: "bg-[#0C4474]",
     },
     {
-        text: "Mengembangkan Kerja Sama dengan Stakeholder: Menjalin kemitraan strategis dengan instansi pemerintah, swasta, dan masyarakat dalam rangka memperkuat sistem transportasi yang terpadu dan berkelanjutan.",
-        gradient: "from-indigo-400 to-cyan-400",
+        text: "Pada tanggal pengujian yang sudah ditentukan pemohon datang ke gedung pengujian UPTD PKB Dishub Tangsel dan melakukan check in dengan scan QRCODE booking online",
+        bgColor: "bg-[#0C4474]",
+    },
+    {
+        text: "Pemohon masuk ke gedung pengujian untuk melakukan uji kendaraan",
+        bgColor: "bg-[#0C4474]",
     },
 ];
 
@@ -44,14 +49,14 @@ const TentangKamiFixed = () => {
             } else {
                 el.scrollBy({ left: 300, behavior: "smooth" });
             }
-        }, 3000);
+        }, 4000);
 
         return () => clearInterval(scrollInterval);
     }, []);
 
     return (
-        <div className="bg-gray-100 overflow-hidden ">
-            <Navbar/>
+        <div className="bg-gray-100 overflow-hidden">
+            <Navbar />
 
             {/* Section: Tentang Kami */}
             <motion.div
@@ -87,29 +92,26 @@ const TentangKamiFixed = () => {
                 </motion.div>
             </motion.div>
 
-            {/* Milestone Section */}
-            <div className="mx-auto w-full max-w-6xl mt-24 px-6 py-16 rounded-3xl bg-gradient-to-br from-blue-50 to-purple-100 shadow-2xl border border-blue-200">
+            {/* Alur Booking Section */}
+            <div className="mx-auto w-full max-w-6xl mt-24 px-6 py-16 rounded-3xl bg-white shadow-xl border border-gray-200">
                 <h2 className="text-4xl font-bold mb-10 text-center text-gray-900">
-                    Misi Kami
+                    Alur Booking Pengujian Kendaraan
                 </h2>
                 <div
                     ref={milestoneRef}
-                    className="overflow-x-auto grid grid-flow-col gap-8 auto-cols-[320px] px-2 no-scrollbar white-space-nowrap"
+                    className="overflow-x-auto grid grid-flow-col gap-6 auto-cols-[300px] px-2 no-scrollbar"
                 >
-                    {milestoneImages.map((item, index) => (
+                    {milestoneSteps.map((item, index) => (
                         <motion.div
                             key={index}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.5,
-                                delay: index * 0.2,
-                            }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
                             viewport={{ once: true }}
-                            className={`bg-gradient-to-br ${item.gradient} text-white text-center p-6 rounded-2xl shadow-2xl border-2 border-white hover:scale-105 transform transition-all duration-300`}
+                            className={`${item.bgColor} text-white text-left p-6 rounded-xl shadow-lg hover:scale-105 transform transition-all duration-300`}
                         >
-                            <h4 className="text-xl font-bold mb-4">
-                                Tahap {index + 1}
+                            <h4 className="text-3xl font-bold mb-4">
+                                {index + 1}
                             </h4>
                             <p className="text-sm leading-relaxed">
                                 {item.text}
