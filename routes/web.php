@@ -56,13 +56,13 @@ Route::get('/visimisi', function () {
     ]);
 });
 Route::get('/dokumentasi', function () {
-    return Inertia::render('Dokumentasi/Index', [
+    return Inertia::render('Dokumentasi/index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
 });
 Route::get('/tentangkami', function () {
-    return Inertia::render('TentangKami/index', [
+    return Inertia::render('TentangKami/Index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
