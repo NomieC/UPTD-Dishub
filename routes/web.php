@@ -44,44 +44,38 @@ Route::get('/', function () {
     ]);
 });
 Route::get('/dokumentasi', function () {
-    return Inertia::render('Dokumentasi/Index', [
+    return Inertia::render('Dokumentasi/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+Route::get('/tentangkami', function () {
+    return Inertia::render('TentangKami/Index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
 });
 
-// Route::get('/visimisi', function () {
-//     return Inertia::render('VisiMisi/Index', [
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//     ]);
-// });
-// Route::get('/bookir', function () {
-//     return Inertia::render('Bookir/Index', [
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//     ]);
-// });
-// Route::get('/tentangkami', function () {
-//     return Inertia::render('TentangKami/index', [
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//     ]);
-// });
+Route::get('/sop', function () {
+    return Inertia::render('Pelayanan/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 
-// Route::get('/sop', function () {
-//     return Inertia::render('Pelayanan/index', [
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//     ]);
-// });
-// Route::get('/ppid', function () {
-//     return Inertia::render('PpidSop/index', [
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//     ]);
-// });
+Route::get('/', function () {
+    $beritas = \App\Models\Berita::published()
+        ->with('currentVersion')
+        ->latest('published_at')
+        ->get();
 
+    return Inertia::render('Main_Page/Index', [
+        'latestBerita' => $beritas->take(10),
+        'featuredBerita' => $beritas->where('is_featured', true)->take(5),
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 
 Route::prefix('berita')->group(function () {
     Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
