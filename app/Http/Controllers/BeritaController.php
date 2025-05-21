@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+
+use Illuminate\Foundation\Application;
 use Exception;
 use Inertia\Inertia;
 use App\Models\Berita;
@@ -13,14 +15,13 @@ use App\Models\ArticleAccessLog;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redis;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class BeritaController extends Controller
 {
-    public function index()
+public function index()
     {
         $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
             $beritas = Berita::published()
