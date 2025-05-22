@@ -1,11 +1,39 @@
 <?php
 
+use Inertia\Inertia;
+use App\Models\Berita;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Foundation\Application;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
+Route::get('/', function () {
+    $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
+        $beritas = Berita::published()
+            ->with(['currentVersion', 'currentSlug'])
+            ->latest('published_at')
+            ->withoutTrashed()
+            ->get();
+
+        return [
+            'latest' => $beritas->take(10),
+        ];
+    });
+
+    $featuredBerita = Berita::published()
+        ->with(['currentVersion', 'currentSlug'])
+        ->where('is_featured', true)
+        ->latest('published_at')
+        ->get();
+
+    return Inertia::render('Main_Page/Index', [
+        'latestBerita' => $data['latest'],
+        'featuredBerita' => $featuredBerita,
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 Route::get('/visimisi', function () {
     return Inertia::render('VisiMisi/Index', [
         'laravelVersion' => Application::VERSION,
