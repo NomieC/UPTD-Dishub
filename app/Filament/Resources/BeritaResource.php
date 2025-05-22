@@ -34,7 +34,7 @@ class BeritaResource extends Resource
                         ->maxLength(150)
                         ->helperText("Maximum of 250 characters.")
                         ->live(onBlur: true),
-                    Seo::make(),
+                    // Seo::make(),
                     TagsInput::make('tags')
                         ->label('Tags'),
 
