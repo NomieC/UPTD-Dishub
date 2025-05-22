@@ -6,12 +6,6 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Main_Page/Index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
 Route::get('/visimisi', function () {
     return Inertia::render('VisiMisi/Index', [
         'laravelVersion' => Application::VERSION,
