@@ -15,6 +15,7 @@ use App\Filament\Resources\BeritaResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\BeritaResource\RelationManagers;
 use Filament\Forms\Components\{Builder as ComponentsBuilder, TextInput, TagsInput, Textarea, KeyValue, Toggle, FileUpload, DateTimePicker, RichEditor, Grid, SpatieTagsInput, Select};
+use RalphJSmit\Filament\SEO\SEO;
 
 class BeritaResource extends Resource
 {
@@ -30,17 +31,17 @@ class BeritaResource extends Resource
                     TextInput::make('title')
                         ->required()
                         ->autocomplete(false)
-                        ->maxLength(100)
-                        ->helperText("Maximum of 100 characters.")
+                        ->maxLength(150)
+                        ->helperText("Maximum of 250 characters.")
                         ->live(onBlur: true),
-
+                    Seo::make(),
                     TagsInput::make('tags')
                         ->label('Tags'),
 
                     TextArea::make('excerpt')
                         ->label('Subheadline')
                         ->rows(3)
-                        ->maxLength(200)
+                        ->maxLength(160)
                         ->helperText("Brief summary of the article (maximum of 200 characters)")
                         ->columnSpanFull(),
 

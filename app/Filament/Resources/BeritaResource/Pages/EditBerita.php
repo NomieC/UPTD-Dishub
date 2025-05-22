@@ -75,7 +75,7 @@ class EditBerita extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $data['slug'] = Str::slug(Str::limit($data['title'], 100));
+        $data['slug'] = Str::slug($data['title'], 100);
         $data['content'] = collect($data['content'])->map(function ($block) {
             if ($block['type'] === 'paragraph') {
                 $block['data']['content'] = Purifier::clean($block['data']['content'], [
@@ -136,13 +136,7 @@ class EditBerita extends EditRecord
                     'content' => json_encode($data['content']),
                     'thumbnail' => $data['thumbnail'],
                     'thumbnail_alt' => $data['thumbnail_alt'],
-                    'meta_title' => Str::limit($data['title'], 100),
-                    'meta_description' => Str::limit($data['excerpt'], 160),
                     'version_number' => $lastVersion->version_number + 1,
-                    'og_title' => $lastVersion['og_title'],
-                    'og_description' => $lastVersion['og_description'],
-                    'og_image' => $lastVersion['og_image'],
-                    'canonical_url' => $lastVersion['canonical_url'],
                 ]);
 
                 // set the current version of berita to the updated version
