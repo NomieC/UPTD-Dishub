@@ -25,7 +25,7 @@ public function index()
     {
         $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
             $beritas = Berita::published()
-                ->with('currentVersion')
+                ->with(['currentVersion', 'currentSlug'])
                 ->latest('published_at')
                 ->withoutTrashed()
                 ->get();
@@ -36,7 +36,7 @@ public function index()
         });
 
         $featuredBerita = Berita::published()
-            ->with('currentVersion')
+            ->with(['currentVersion', 'currentSlug'])
             ->where('is_featured', true)
             ->latest('published_at')
             ->get();

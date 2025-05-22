@@ -2,20 +2,20 @@
 
 namespace App\Filament\Resources\BeritaResource\Pages;
 
-use App\Filament\Resources\BeritaResource;
-use App\Models\ArticleVersion;
+use Exception;
+use Throwable;
 use Filament\Actions;
-use Filament\Resources\Pages\CreateRecord;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Log;
-use Filament\Notifications\Notification;
 use App\Models\Berita;
 use App\Models\BeritaSlug;
-use Exception;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use App\Models\ArticleVersion;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Mews\Purifier\Facades\Purifier;
+use Illuminate\Database\Eloquent\Model;
+use Filament\Notifications\Notification;
+use App\Filament\Resources\BeritaResource;
+use Filament\Resources\Pages\CreateRecord;
 
 class CreateBerita extends CreateRecord
 {
@@ -25,7 +25,7 @@ class CreateBerita extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         // Generate slug from title
-        $data['slug'] = Str::slug(Str::limit($data['title'], 100));
+        $data['slug'] = Str::slug($data['title']);
         $data['content'] = collect($data['content'])->map(function ($block) {
             if ($block['type'] === 'paragraph') {
                 $block['data']['content'] = Purifier::clean($block['data']['content'], [
@@ -58,12 +58,6 @@ class CreateBerita extends CreateRecord
                     'thumbnail' => $data['thumbnail'],
                     'thumbnail_alt' => $data['thumbnail_alt'],
                     'version_number' => 1,
-                    'meta_title' => Str::limit($data['title'], 100),
-                    'meta_description' => Str::limit($data['excerpt'], 160),
-                    'og_title' => Str::limit($data['title'], 100),
-                    'og_description' => Str::limit($data['excerpt'], 250),
-                    'og_image' => $data['thumbnail'],
-                    'canonical_url' => url('/berita/' . $data['slug']),
                 ]);
 
                 $berita->current_version_id = $version->id;
@@ -79,12 +73,16 @@ class CreateBerita extends CreateRecord
                 // dd($berita, $version);
                 return $berita;
             });
-        } catch (Exception $e) {
-            // Log the exception
-            Log::error('Failed to create berita: ' . $e->getMessage());
+        } catch (Throwable $e) {
+            // Log full error for developers
+            Log::error('Article creation failed', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'data' => $data,
+            ]);
 
-            // Re-throw a more specific exception
-            throw new Exception('Error creating article: ' . $e->getMessage());
+            // Rethrow a clean error (can also use custom exceptions)
+            throw new \RuntimeException('Gagal menyimpan artikel. Silakan coba lagi atau hubungi admin.');
         }
     }
 

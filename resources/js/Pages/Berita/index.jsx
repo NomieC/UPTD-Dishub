@@ -83,7 +83,7 @@ const Index = () => {
                             excerpt={item.current_version.excerpt}
                             date={item.publish_at}
                             views={item.views}
-                            href={`/berita/${item.slug}`}
+                            href={`/berita/${item.current_slug.slug}`}
                         />
                     ))}
                 </motion.div>
@@ -115,7 +115,7 @@ const Index = () => {
                             excerpt={item.current_version.excerpt}
                             date={item.publish_at}
                             views={item.views}
-                            href={`/${item.slug}`}
+                            href={`/${item.current_slug.slug}`}
                         />
                     ))}
                 </motion.div>
