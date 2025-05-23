@@ -1,9 +1,8 @@
 <x-dynamic-component
     :component="$getFieldWrapperView()"
-    :field="$field"
->
+    :field="$field">
     <div
-    x-data="{
+        x-data="{
         url: $wire.entangle('{{ $getStatePath('video_url') }}'),
         videoId: null,
         updateVideoId() {
@@ -26,25 +25,23 @@
             }
         }
     }"
-    x-init="updateVideoId()"
-    x-effect="updateVideoId()"
-    class="w-full"
-    >
-    <template x-if="videoId">
-        <div class="w-full aspect-video mt-2">
-            <iframe
-                class="w-full h-[100%] rounded-lg"
-                :src="`https://www.youtube.com/embed/${videoId}`"
-                frameborder="0"
-                allowfullscreen
-            ></iframe>
-        </div>
-    </template>
+        x-init="updateVideoId()"
+        x-effect="updateVideoId()"
+        class="w-full">
+        <template x-if="videoId">
+            <div class="relative w-full" style="padding-bottom: 56.25%; height: 0;">
+                <iframe
+                    :src="`https://www.youtube.com/embed/${videoId}`"
+                    class="absolute top-0 left-0 w-full h-full rounded-lg"
+                    allowfullscreen
+                    frameborder="0"></iframe>
+            </div>
+        </template>
 
-    <template x-if="!videoId">
-        <p class="text-sm text-gray-500 mt-2">
-            Enter a valid YouTube URL above to preview the video.
-        </p>
-    </template>
+        <template x-if="!videoId">
+            <p class="text-sm text-gray-500 mt-2">
+                Enter a valid YouTube URL above to preview the video.
+            </p>
+        </template>
     </div>
 </x-dynamic-component>
