@@ -34,7 +34,7 @@ const Discover = () => {
                     whileInView="show"
                     viewport={{ once: true, amount: 0.2 }}
                 >
-                    <Carousel items={latestBerita} />
+                    <Carousel items={featuredBerita} />
                 </motion.div>
 
                 {/* Sub News (Latest Berita) */}

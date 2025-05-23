@@ -23,7 +23,7 @@ class BeritaController extends Controller
 {
 public function index()
     {
-        $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
+        $data = Cache::remember('berita_lists', now()->addMinutes(1), function () {
             $beritas = Berita::published()
                 ->with(['currentVersion', 'currentSlug'])
                 ->latest('published_at')

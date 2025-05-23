@@ -27,7 +27,13 @@ Route::get('/', function () {
         ->latest('published_at')
         ->get();
 
-    return Inertia::render('Main_Page/Index', [
+    // return Inertia::render('Main_Page/Index', [
+    //     'latestBerita' => $data['latest'],
+    //     'featuredBerita' => $featuredBerita,
+    //     'laravelVersion' => Application::VERSION,
+    //     'phpVersion' => PHP_VERSION,
+    // ]);
+    return Inertia::render('Main_Page/Main_CMS', [
         'latestBerita' => $data['latest'],
         'featuredBerita' => $featuredBerita,
         'laravelVersion' => Application::VERSION,
@@ -55,20 +61,6 @@ Route::get('/tentangkami', function () {
 
 Route::get('/sop', function () {
     return Inertia::render('Pelayanan/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-
-Route::get('/', function () {
-    $beritas = \App\Models\Berita::published()
-        ->with('currentVersion')
-        ->latest('published_at')
-        ->get();
-
-    return Inertia::render('Main_Page/Index', [
-        'latestBerita' => $beritas->take(10),
-        'featuredBerita' => $beritas->where('is_featured', true)->take(5),
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
