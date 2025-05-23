@@ -9,11 +9,11 @@ const dokumentasiData = [
     },
     {
         title: "Anggota Dinas Perhubungan Tangerang Selatan",
-        image: "/images/walid.png",
+        image: "/images/bg.png",
     },
     {
         title: "Pelayanan Uji KIR Kendaraan",
-        image: "/images/logo.png",
+        image: "/images/gambar1.jpg",
     },
     {
         title: "Pemasangan Rambu Lalu Lintas",
@@ -21,7 +21,7 @@ const dokumentasiData = [
     },
     {
         title: "Sosialisasi Keselamatan Berkendara",
-        image: "/images/logo.png",
+        image: "/images/tes.jpg",
     },
     {
         title: "Pemantauan CCTV Lalu Lintas",
@@ -29,7 +29,35 @@ const dokumentasiData = [
     },
     {
         title: "Kegiatan Operasi Lalu Lintas",
-        image: "/images/walid.png",
+        image: "/images/tes.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/gambar1.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/tes.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/gambar1.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/Tes.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/gambar1.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/tes.jpg",
+    },
+    {
+        title: "Apel Pagi Dinas Perhubungan",
+        image: "/images/tes.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
@@ -42,27 +70,27 @@ const Dokumentasi = () => {
         <div className="bg-gray-100 min-h-screen">
             <Navbar />
 
-            <div className="max-w-7xl mx-auto px-6 pt-32 pb-20">
+            <div className="max-w-7xl mx-auto pt-32 pb-20">
                 <h1 className="text-3xl font-bold text-gray-900 text-center mb-12">
                     Dokumentasi Kegiatan Dinas Perhubungan
                 </h1>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                {/* Masonry-like layout */}
+                <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
                     {dokumentasiData.map((item, index) => (
                         <div
                             key={index}
-                            className="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                            className="break-inside-avoid overflow-hidden rounded-lg shadow-md bg-white"
                         >
                             <img
                                 src={item.image}
                                 alt={item.title}
-                                className="w-full h-48 object-cover"
+                                className="w-full object-cover rounded-t-lg"
                             />
-                            <div className="p-4">
-                                <h3 className="text-sm font-semibold text-gray-800">
-                                    {item.title}
-                                </h3>
-                            </div>
+                            {/* Optional caption */}
+                            {/* <div className="p-2">
+                <p className="text-xs text-gray-700">{item.title}</p>
+              </div> */}
                         </div>
                     ))}
                 </div>
