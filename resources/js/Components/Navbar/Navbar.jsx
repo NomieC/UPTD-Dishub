@@ -85,7 +85,7 @@ const Navbar = () => {
                     title: "Dokumentasi",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/dokumentasi",
                 },
                 {
                     title: "Profil PPID",
