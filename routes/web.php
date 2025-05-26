@@ -27,18 +27,19 @@ Route::get('/', function () {
         ->latest('published_at')
         ->get();
 
-    // return Inertia::render('Main_Page/Index', [
-    //     'latestBerita' => $data['latest'],
-    //     'featuredBerita' => $featuredBerita,
-    //     'laravelVersion' => Application::VERSION,
-    //     'phpVersion' => PHP_VERSION,
-    // ]);
-    return Inertia::render('Main_Page/Main_CMS', [
+    return Inertia::render('Main_Page/Index', [
         'latestBerita' => $data['latest'],
         'featuredBerita' => $featuredBerita,
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
+
+//     return Inertia::render('Main_Page/Main_CMS', [
+//         'latestBerita' => $data['latest'],
+//         'featuredBerita' => $featuredBerita,
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
 });
 Route::get('/visimisi', function () {
     return Inertia::render('VisiMisi/Index', [
@@ -78,6 +79,12 @@ Route::get('/ppid', function () {
     ]);
 });
 
+Route::get('/sejarah', function () {
+    return Inertia::render('Sejarah/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 
 // Route::get('/beritapage', function () {
 //     return Inertia::render('Berita/Berita', [
