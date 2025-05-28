@@ -64,10 +64,10 @@ const Navbar = () => {
                     link: "#",
                 },
                 {
-                    title: "Regulasi",
+                    title: "Sejarah",
                     description: "Lihat lebih lanjut",
                     image: "/images/debug.jpg",
-                    link: "#",
+                    link: "/sejarah",
                 },
             ],
         },
