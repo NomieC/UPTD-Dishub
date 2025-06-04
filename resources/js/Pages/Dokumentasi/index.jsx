@@ -5,75 +5,63 @@ import Footer from "@/Components/Footer/CallFooter";
 const dokumentasiData = [
     {
         title: "Kegiatan Lapangan Dinas Perhubungan",
-        image: "/images/Dishub 1.webp",
+        image: "/images/Dishub 1.jpg",
     },
     {
         title: "Anggota Dinas Perhubungan Tangerang Selatan",
-        image: "/images/Dishub 2.webp",
+        image: "/images/Dishub 2.jpg",
     },
     {
         title: "Pelayanan Uji KIR Kendaraan",
-        image: "/images/Dishub 3.webp",
+        image: "/images/Dishub 3.jpg",
     },
     {
         title: "Pemasangan Rambu Lalu Lintas",
-        image: "/images/Dishub 4.webp",
+        image: "/images/Dishub 4.jpg",
     },
     {
         title: "Sosialisasi Keselamatan Berkendara",
-        image: "/images/Dishub 5.webp",
+        image: "/images/Dishub 5.jpg",
     },
     {
         title: "Pemantauan CCTV Lalu Lintas",
-        image: "/images/Dishub 6.webp",
+        image: "/images/Dishub 6.jpg",
     },
     {
         title: "Kegiatan Operasi Lalu Lintas",
-        image: "/images/Dishub 7.webp",
+        image: "/images/Dishub 7.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 8.webp",
+        image: "/images/Dishub 8.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 9.webp",
+        image: "/images/Dishub 9.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 10.webp",
+        image: "/images/Dishub 10.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 11.webp",
+        image: "/images/Dishub 11.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 12.webp",
+        image: "/images/Dishub 12.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 13.webp",
+        image: "/images/Dishub 13.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 14.webp",
+        image: "/images/Dishub 14.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 15.webp",
-    },
-    {
-        title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 16.webp",
-    },
-    {
-        title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 17.webp",
-    },
-    {
-        title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Dishub 18.webp",
+        image: "/images/Dishub 15.jpg",
     },
 ];
 
