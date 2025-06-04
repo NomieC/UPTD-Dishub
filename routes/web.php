@@ -61,6 +61,7 @@ Route::get('/dokumentasi', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+
 Route::get('/tentangkami', function () {
     return Inertia::render('TentangKami/Index', [
         'laravelVersion' => Application::VERSION,
