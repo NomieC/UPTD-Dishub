@@ -5,63 +5,63 @@ import Footer from "@/Components/Footer/CallFooter";
 const dokumentasiData = [
     {
         title: "Kegiatan Lapangan Dinas Perhubungan",
-        image: "/images/gambar1.jpg",
+        image: "/images/Dishub 1.jpg",
     },
     {
         title: "Anggota Dinas Perhubungan Tangerang Selatan",
-        image: "/images/bg.png",
+        image: "/images/Dishub 2.jpg",
     },
     {
         title: "Pelayanan Uji KIR Kendaraan",
-        image: "/images/gambar1.jpg",
+        image: "/images/Dishub 3.jpg",
     },
     {
         title: "Pemasangan Rambu Lalu Lintas",
-        image: "/images/bg.png",
+        image: "/images/Dishub 4.jpg",
     },
     {
         title: "Sosialisasi Keselamatan Berkendara",
-        image: "/images/tes.jpg",
+        image: "/images/Dishub 5.jpg",
     },
     {
         title: "Pemantauan CCTV Lalu Lintas",
-        image: "/images/bg.png",
+        image: "/images/Dishub 6.jpg",
     },
     {
         title: "Kegiatan Operasi Lalu Lintas",
-        image: "/images/tes.jpg",
+        image: "/images/Dishub 7.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/gambar1.jpg",
+        image: "/images/Dishub 8.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/tes.jpg",
+        image: "/images/Dishub 9.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/gambar1.jpg",
+        image: "/images/Dishub 10.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/Tes.jpg",
+        image: "/images/Dishub 11.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/gambar1.jpg",
+        image: "/images/Dishub 12.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/tes.jpg",
+        image: "/images/Dishub 13.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/tes.jpg",
+        image: "/images/Dishub 14.jpg",
     },
     {
         title: "Apel Pagi Dinas Perhubungan",
-        image: "/images/gambar1.jpg",
+        image: "/images/Dishub 15.jpg",
     },
 ];
 
