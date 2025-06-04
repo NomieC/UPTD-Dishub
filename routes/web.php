@@ -44,6 +44,13 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/bookir', function () {
+    return Inertia::render('Bookir/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
 // Route::get('/visimisi', function () {
 //     return Inertia::render('VisiMisi/Index', [
 //         'laravelVersion' => Application::VERSION,
