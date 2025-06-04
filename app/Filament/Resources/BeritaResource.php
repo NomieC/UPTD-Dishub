@@ -38,9 +38,7 @@ class BeritaResource extends Resource
         $plainTextParts = [];
         $blocksToProcess = null;
 
-        // Check if $contentData is an associative array where values are blocks
-        // This is a common structure for Filament Builder fields.
-        // We also check if the first value looks like a block structure.
+        // Check if $contentData is an associative array where values are blocks.
         if (!empty($contentData) && is_array(current($contentData)) && isset(current($contentData)['type'])) {
             $blocksToProcess = array_values($contentData); // Extract only the block objects (the values)
         }
@@ -168,6 +166,7 @@ class BeritaResource extends Resource
 
                 ]),
                 Section::make('SEO Configuration')
+
                     ->collapsible()
                     ->description('Manage SEO settings. Click "Generate with AI" to get suggestions based on the content above.')
                     ->schema([
@@ -209,13 +208,12 @@ class BeritaResource extends Resource
                                             ->danger()->send();
                                     }
                                 }),
-                            // your background button
                         ])->alignCenter()->columnSpanFull()->extraAttributes(['class' => 'mb-4']),
 
-                        // 👇 Wrap in a group with statePath('seo') to enable nested state
-                        SEO::make() // Populates from form state 'seo.*' or model's seo relationship
+                        SEO::make()
                             ->columnSpanFull(),
-                    ])
+                    ]),
+
 
             ]);
     }
@@ -227,6 +225,17 @@ class BeritaResource extends Resource
                 Tables\Columns\TextColumn::make('currentVersion.title')
                     ->label('Title')
                     ->sortable()
+                    ->limit(50)
+                    ->tooltip(function (Tables\Columns\TextColumn $column): ?string {
+                        $state = $column->getState();
+
+                        if (strlen($state) <= $column->getCharacterLimit()) {
+                            return null;
+                        }
+
+                        // Only render the tooltip if the column content exceeds the length limit.
+                        return $state;
+                    })
                     ->searchable(),
                 Tables\Columns\SelectColumn::make('status')
                     ->options([
@@ -259,6 +268,11 @@ class BeritaResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->modifyQueryUsing(function (Builder $query) {
+                return $query
+                    ->orderBy('is_featured', 'desc')
+                    ->orderBy('published_at', 'desc');
+            })
             ->filters([
                 Tables\Filters\TrashedFilter::make(),
             ])
