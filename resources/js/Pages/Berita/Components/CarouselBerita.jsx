@@ -19,7 +19,7 @@ const slideVariants = {
 
 export default function CarouselBerita() {
     const { featuredBerita, latestBerita } = usePage().props;
-    console.log("Featured berita:", featuredBerita);
+    // console.log("Featured berita:", featuredBerita);
 
     // Kalau featured kosong, fallback ke latest
     const items =
