@@ -46,8 +46,6 @@ import { usePage } from "@inertiajs/react"; // <= ini penting
 const Index = () => {
     const { latestBerita, featuredBerita, videos } = usePage().props;
 
-    console.log(videos);
-
     return (
         <div className="bg-gray-100 overflow-hidden ">
             <Navbar />

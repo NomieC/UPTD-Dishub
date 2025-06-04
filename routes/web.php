@@ -75,6 +75,7 @@ Route::get('/sop', function () {
     ]);
 });
 
+
 Route::prefix('berita')->group(function () {
     Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
     Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
