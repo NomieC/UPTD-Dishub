@@ -1,35 +1,54 @@
 import { useEffect, useState } from "react";
 
 export default function HeaderB({ content }) {
-
   const [current, setCurrent] = useState(0);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+
   const total = content.length;
+
+  const preloadImages = () => {
+    let loaded = 0;
+    content.forEach((slide) => {
+      const img = new Image();
+      img.src = slide.image;
+      img.onload = () => {
+        loaded++;
+        if (loaded === content.length) setImagesLoaded(true);
+      };
+    });
+  };
 
   const nextSlide = () => setCurrent((prev) => (prev + 1) % total);
   const prevSlide = () => setCurrent((prev) => (prev - 1 + total) % total);
 
   useEffect(() => {
-    const interval = setInterval(nextSlide, 5000);
-    return () => clearInterval(interval);
+    preloadImages();
   }, []);
 
+  useEffect(() => {
+    if (!imagesLoaded) return;
+    const interval = setInterval(nextSlide, 10000);
+    return () => clearInterval(interval);
+  }, [imagesLoaded]);
+
+  if (!imagesLoaded) return null;
   if (content.length === 0) return null;
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative w-full h-screen overflow-hidden bg-black">
       {content.map((slide, index) => (
         <div
           key={index}
           className={`absolute inset-0 transition-opacity duration-1000 ease-in-out will-change-opacity ${
             index === current ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
+          style={{
+            backgroundImage: `url(${slide.image})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         >
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${slide.image})` }}
-          >
-            <div className="absolute inset-0 bg-black bg-opacity-60" />
-          </div>
+          <div className="absolute inset-0 bg-black bg-opacity-60" />
           <div className="relative z-10 flex h-full items-center justify-center text-white text-center px-4">
             <div className="max-w-2xl">
               <p className="text-sm mb-2">{slide.subtitle}</p>
@@ -46,7 +65,7 @@ export default function HeaderB({ content }) {
         </div>
       ))}
 
-      {/* Navigation Buttons */}
+      {/* Navigation */}
       <button
         onClick={prevSlide}
         className="absolute top-1/2 left-4 transform -translate-y-1/2 text-white text-2xl z-20"
