@@ -4,30 +4,113 @@ import GuestLayout from "@/Layouts/GuestLayout";
 
 const Main_CMS = () => {
     const sections = [
-        { type: 'header', variant: 'b', content: [
-            {
-                image: "/images/debug.jpg",
-                subtitle: "Save up to 30% on early bookings!",
-                title: "Explore Exotic Destinations",
-                description:
-                    "Embark on an adventure to the world's most beautiful and exotic locations...",
-                buttonText: "PLAN YOUR TRIP",
-                buttonUrl: "#plan",
+        {
+            type: "header",
+            variant: "a",
+            content: [
+                {
+                    image: "/images/debug.jpg",
+                    subtitle: "Unit Pelaksana Teknis Daerah",
+                    title: "Dinas Perhubungan Kota Tangerang Selatan",
+                    description:
+                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
+                    buttonText: "Bookir",
+                    buttonUrl: "#plan",
+                },
+                {
+                    image: "/images/bg.png",
+                    subtitle: "Unit Pelaksana Teknis Daerah",
+                    title: "Dinas Perhubungan Kota Tangerang Selatan",
+                    description:
+                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
+                    buttonText: "Bookir",
+                    buttonUrl: "#plan",
+                },
+            ],
+        },
+        {
+            type: "header",
+            variant: "b",
+            content: [
+                {
+                    image: "/images/debug.jpg",
+                    subtitle: "Unit Pelaksana Teknis Daerah",
+                    title: "Dinas Perhubungan Kota Tangerang Selatan",
+                    description:
+                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
+                    buttonText: "Bookir",
+                    buttonUrl: "#plan",
+                },
+                {
+                    image: "/images/bg.png",
+                    subtitle: "Unit Pelaksana Teknis Daerah",
+                    title: "Dinas Perhubungan Kota Tangerang Selatan",
+                    description:
+                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
+                    buttonText: "Bookir",
+                    buttonUrl: "#plan",
+                },
+            ],
+        },
+        {
+            type: "feature",
+            variant: "a",
+            content: [
+                {
+                    title: "Discover the World",
+                    description:
+                        "Join us on a journey to explore the most breathtaking destinations...",
+                    image: "/images/debug.jpg",
+                },
+            ],
+        },
+        {
+            type: "content",
+            variant: "a",
+            content: {
+                heading: "Solusi Transportasi Masa Kini",
+                subheading: "Dinas Perhubungan Kota Tangsel",
+                features: [
+                    {
+                        title: "Pelayanan Digital",
+                        description:
+                            "Kami menyediakan sistem layanan berbasis aplikasi untuk kemudahan masyarakat dalam mengakses informasi transportasi.",
+                        image: "/images/debug.jpg",
+                    },
+                    {
+                        title: "Sarana Parkir Modern",
+                        description:
+                            "Fasilitas parkir cerdas dengan sistem pembayaran nontunai dan pemantauan real-time.",
+                        image: "/images/debug.jpg",
+                    },
+                    {
+                        title: "Pengawasan Lalu Lintas",
+                        description:
+                            "Penggunaan kamera dan teknologi pemantauan untuk menjaga ketertiban lalu lintas kota.",
+                        image: "/images/debug.jpg",
+                    },
+                    {
+                        title: "Transportasi Ramah Lingkungan",
+                        description:
+                            "Mendukung penggunaan kendaraan listrik dan jalur sepeda demi kota yang lebih hijau.",
+                        image: "/images/debug.jpg",
+                    },
+                    {
+                        title: "Transportasi Ramah Lingkungan",
+                        description:
+                            "Mendukung penggunaan kendaraan listrik dan jalur sepeda demi kota yang lebih hijau.",
+                        image: "/images/debug.jpg",
+                    },
+                    {
+                        title: "Transportasi Ramah Lingkungan",
+                        description:
+                            "Mendukung penggunaan kendaraan listrik dan jalur sepeda demi kota yang lebih hijau.",
+                        image: "/images/debug.jpg",
+                    },
+                ],
             },
-            {
-                image: "/images/bg.png",
-                subtitle: "Save up to 30% on early bookings!",
-                title: "Explore Exotic Destinations",
-                description:
-                    "Embark on an adventure to the world's most beautiful and exotic locations...",
-                buttonText: "PLAN YOUR TRIP",
-                buttonUrl: "#plan",
-            },
-        ],  },
-        // { type: 'feature', variant: 'b', content: { ... } },
-        // { type: 'content', variant: 'c', content: { ... } },
-      ]
-
+        },
+    ];
 
     return (
         <GuestLayout>
