@@ -24,4 +24,4 @@ createInertiaApp({
     },
 });
 
-console.log("app.jsx ran successfully!");
+// console.log("app.jsx ran successfully!");
