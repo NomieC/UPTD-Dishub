@@ -12,8 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('related_articles', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->uuid('article_id');
+            $table->uuid('related_article_id');
+            $table->float('score')->nullable();
+            $table->primary(['article_id', 'related_article_id']);
+
+            $table->foreign('article_id')->references('id')->on('berita')->cascadeOnDelete();
+            $table->foreign('related_article_id')->references('id')->on('berita')->cascadeOnDelete();
         });
     }
 
