@@ -4,24 +4,21 @@ namespace App\Http\Controllers;
 
 
 use Illuminate\Foundation\Application;
-use Exception;
 use Inertia\Inertia;
 use App\Models\Berita;
 use App\Models\Youtube;
 use App\Models\BeritaSlug;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use App\Models\ArticleAccessLog;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Redis;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Throwable;
 
 class BeritaController extends Controller
 {
-public function index()
+    public function index()
     {
         $data = Cache::remember('berita_lists', now()->addMinutes(1), function () {
             $beritas = Berita::published()
@@ -71,6 +68,8 @@ public function index()
             // Fetch the article with the current version
             $berita = Berita::with('currentVersion')->findOrFail($slugRecord->berita_id);
 
+            $seo = $berita->getDynamicSEOData();
+            // dump($seo);
             // Fetch featured articles
             $featuredBerita = Berita::published()
                 ->with('currentVersion')
@@ -81,6 +80,7 @@ public function index()
 
             return Inertia::render('Berita/Berita', [
                 'berita' => $berita,
+                'seo' => $seo,
                 'featuredBerita' => $featuredBerita,
                 'beritaSchema' => generateBeritaSchema($berita),
                 'slug' => $slug,
@@ -108,6 +108,11 @@ public function index()
 
             $berita = $slugRecord->berita;
 
+            if (!$berita) {
+                Log::error('Berita relation not found for slug: ' . $slug);
+                return response()->json(['message' => 'Berita tidak ditemukan.'], 404);
+            }
+
             $ip = $request->ip();
             $userAgent = substr($request->userAgent() ?? '', 0, 1024);
             $referer = $request->headers->get('referer');
@@ -121,25 +126,13 @@ public function index()
 
 
             if (!$recentView) {
-                // Increment view count atomically
-                $berita->increment('views');
-
-                // Log the detailed access info
-                ArticleAccessLog::create([
-                    'berita_id' => $berita->id,
-                    'ip_address' => $ip,
-                    'user_agent' => $userAgent,
-                    'referer' => $referer,
-                    'user_id' => null,  // anonymous
-                    'session_id' => null,
-                    'accessed_at' => now(),
-                ]);
+                $berita->recordView($request);
             }
 
             return response()->json(['message' => 'View tracked successfully']);
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'Article not found'], 404);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             Log::error('Failed to track article view: ' . $e->getMessage());
             return response()->json(['message' => 'Internal server error'], 500);
         }

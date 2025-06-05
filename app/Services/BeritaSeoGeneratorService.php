@@ -197,8 +197,8 @@ PROMPT;
             $seoUpdateData = [
                 'title' => $generatedSeoData['title'],
                 'description' => $generatedSeoData['description'],
-                'og_title' => $generatedSeoData['og_title'],
-                'og_description' => $generatedSeoData['og_description'],
+                'og_title' => $generatedSeoData['_title'],
+                'og_description' => $generatedSeoData['description'],
             ];
 
             if (!empty($generatedSeoData['keywords'])) {
