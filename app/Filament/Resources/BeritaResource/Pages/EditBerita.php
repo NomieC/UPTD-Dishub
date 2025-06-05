@@ -179,7 +179,10 @@ class EditBerita extends EditRecord
 
     protected function afterSave(): void
     {
+        Log::info('afterSave triggered for berita ID: ' . $this->record->id);
+
         UpdateArticleSEOJob::dispatch($this->record);
+
         if (isset($data['published_at']) && $data['published_at'] > now()) {
             PublishScheduledArticleJob::dispatch($this->record->id)->delay($data['published_at']);
         }
