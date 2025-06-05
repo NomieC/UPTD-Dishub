@@ -4,28 +4,36 @@ namespace App\Filament\Resources\BeritaResource\Pages;
 
 use Exception;
 use Throwable;
+use Carbon\Carbon;
 use Filament\Actions;
 use App\Models\Berita;
 use App\Models\BeritaSlug;
 use Illuminate\Support\Str;
 use App\Models\ArticleVersion;
+use App\Jobs\UpdateArticleSEOJob;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Mews\Purifier\Facades\Purifier;
+use Filament\Support\Exceptions\Halt;
 use Illuminate\Database\Eloquent\Model;
+use App\Jobs\PublishScheduledArticleJob;
 use Filament\Notifications\Notification;
 use App\Filament\Resources\BeritaResource;
 use Filament\Resources\Pages\CreateRecord;
+use App\Console\Commands\PublishScheduledBerita;
 
 class CreateBerita extends CreateRecord
 {
     protected static string $resource = BeritaResource::class;
 
+    protected array $submittedData = [];
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         // Generate slug from title
         $data['slug'] = Str::slug($data['title']);
+        $$data['published_at'] = Carbon::parse($data['published_at'], 'Asia/Jakarta')->timezone('UTC');
+
         $data['content'] = collect($data['content'])->map(function ($block) {
             if ($block['type'] === 'paragraph') {
                 $block['data']['content'] = Purifier::clean($block['data']['content'], [
@@ -35,6 +43,7 @@ class CreateBerita extends CreateRecord
             return $block;
         })->toArray();
 
+        $this->submittedData = $data;
         return $data;
     }
 
@@ -49,11 +58,11 @@ class CreateBerita extends CreateRecord
                     'published_at' => $data['published_at']
                 ]);
 
+                // $berita->addSEO()->save();
 
                 $version = ArticleVersion::create([
                     'berita_id' => $berita->id,
                     'title' => $data['title'],
-                    'excerpt' => $data['excerpt'],
                     'content' => json_encode($data['content']),
                     'thumbnail' => $data['thumbnail'],
                     'thumbnail_alt' => $data['thumbnail_alt'],
@@ -70,7 +79,6 @@ class CreateBerita extends CreateRecord
                     'created_at' => now(),
                 ]);
 
-                // dd($berita, $version);
                 return $berita;
             });
         } catch (Throwable $e) {
@@ -81,8 +89,17 @@ class CreateBerita extends CreateRecord
                 'data' => $data,
             ]);
 
+
             // Rethrow a clean error (can also use custom exceptions)
-            throw new \RuntimeException('Gagal menyimpan artikel. Silakan coba lagi atau hubungi admin.');
+            throw new Halt(); // ← this cleanly halts the process
+        }
+    }
+
+    protected function afterCreate(): void
+    {
+        UpdateArticleSEOJob::dispatch($this->record);
+        if (isset($data['published_at']) && $data['published_at'] > now()) {
+            PublishScheduledArticleJob::dispatch($this->record->id)->delay($data['published_at']);
         }
     }
 

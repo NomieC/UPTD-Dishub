@@ -29,4 +29,9 @@ return Application::configure(basePath: dirname(__DIR__))
             ->dailyAt('01:00')
             ->withoutOverlapping()
             ->runInBackground();
+
+        $schedule->command('publish:berita')
+            ->everyMinute()
+            ->withoutOverlapping()
+            ->runInBackground();
     })->create();
