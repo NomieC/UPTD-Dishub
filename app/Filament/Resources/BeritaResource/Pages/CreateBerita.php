@@ -97,10 +97,14 @@ class CreateBerita extends CreateRecord
 
     protected function afterCreate(): void
     {
+
         UpdateArticleSEOJob::dispatch($this->record);
+
         if (isset($data['published_at']) && $data['published_at'] > now()) {
             PublishScheduledArticleJob::dispatch($this->record->id)->delay($data['published_at']);
         }
+
+        dd('afterCreate triggered for berita ID: ' . $this->record->id);
     }
 
     protected function getRedirectUrl(): string
