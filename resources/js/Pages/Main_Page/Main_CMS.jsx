@@ -1,129 +1,41 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SectionRouter from "@/Components/CMS/SectionRouter";
 import GuestLayout from "@/Layouts/GuestLayout";
+import { router } from "@inertiajs/react";
 
-const Main_CMS = () => {
-    const sections = [
-        {
-            type: "header",
-            variant: "a",
-            content: [
-                {
-                    image: "/images/debug.jpg",
-                    subtitle: "Unit Pelaksana Teknis Daerah",
-                    title: "Dinas Perhubungan Kota Tangerang Selatan",
-                    description:
-                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
-                    buttonText: "Bookir",
-                    buttonUrl: "#plan",
-                },
-                {
-                    image: "/images/bg.png",
-                    subtitle: "Unit Pelaksana Teknis Daerah",
-                    title: "Dinas Perhubungan Kota Tangerang Selatan",
-                    description:
-                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
-                    buttonText: "Bookir",
-                    buttonUrl: "#plan",
-                },
-            ],
-        },
-        {
-            type: "header",
-            variant: "b",
-            content: [
-                {
-                    image: "/images/debug.jpg",
-                    subtitle: "Unit Pelaksana Teknis Daerah",
-                    title: "Dinas Perhubungan Kota Tangerang Selatan",
-                    description:
-                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
-                    buttonText: "Bookir",
-                    buttonUrl: "#plan",
-                },
-                {
-                    image: "/images/bg.png",
-                    subtitle: "Unit Pelaksana Teknis Daerah",
-                    title: "Dinas Perhubungan Kota Tangerang Selatan",
-                    description:
-                        "Selamat datang di Dinas Perhubungan Kota Tangerang Selatan...",
-                    buttonText: "Bookir",
-                    buttonUrl: "#plan",
-                },
-            ],
-        },
-        {
-            type: "feature",
-            variant: "a",
-            content: [
-                {
-                    title: "Discover the World",
-                    description:
-                        "Join us on a journey to explore the most breathtaking destinations...",
-                    image: "/images/debug.jpg",
-                },
-            ],
-        },
-        {
-            type: "content",
-            variant: "a",
-            content: {
-                heading: "Solusi Transportasi Masa Kini",
-                subheading: "Dinas Perhubungan Kota Tangsel",
-                features: [
-                    {
-                        title: "Pelayanan Digital",
-                        description:
-                            "Kami menyediakan sistem layanan berbasis aplikasi untuk kemudahan masyarakat dalam mengakses informasi transportasi.",
-                        image: "/images/debug.jpg",
-                    },
-                    {
-                        title: "Sarana Parkir Modern",
-                        description:
-                            "Fasilitas parkir cerdas dengan sistem pembayaran nontunai dan pemantauan real-time.",
-                        image: "/images/debug.jpg",
-                    },
-                    {
-                        title: "Pengawasan Lalu Lintas",
-                        description:
-                            "Penggunaan kamera dan teknologi pemantauan untuk menjaga ketertiban lalu lintas kota.",
-                        image: "/images/debug.jpg",
-                    },
-                    {
-                        title: "Transportasi Ramah Lingkungan",
-                        description:
-                            "Mendukung penggunaan kendaraan listrik dan jalur sepeda demi kota yang lebih hijau.",
-                        image: "/images/debug.jpg",
-                    },
-                    {
-                        title: "Transportasi Ramah Lingkungan",
-                        description:
-                            "Mendukung penggunaan kendaraan listrik dan jalur sepeda demi kota yang lebih hijau.",
-                        image: "/images/debug.jpg",
-                    },
-                    {
-                        title: "Transportasi Ramah Lingkungan",
-                        description:
-                            "Mendukung penggunaan kendaraan listrik dan jalur sepeda demi kota yang lebih hijau.",
-                        image: "/images/debug.jpg",
-                    },
-                ],
-            },
-        },
-    ];
+const Main_CMS = ({ slug }) => {
+    const [sections, setSections] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [notFound, setNotFound] = useState(false);
+
+    useEffect(() => {
+        fetch(`/api/pages/${slug}`)
+            .then((res) => {
+                if (res.status === 404) {
+                    setNotFound(true);
+                    return null;
+                }
+                return res.json();
+            })
+            .then((data) => {
+                if (data) setSections(data.sections);
+            })
+            .finally(() => setLoading(false));
+    }, [slug]);
+
+    if (loading) return <div className="text-center p-8">Loading...</div>;
+    if (notFound) return <div className="text-center p-8">404 - Halaman tidak ditemukan</div>;
 
     return (
         <GuestLayout>
-            <>
-                {sections.map((section, i) => (
-                    <SectionRouter
-                        key={i}
-                        type={section.type}
-                        variant={section.variant}
-                        content={section.content}
-                    />
-                ))}
-            </>
+            {sections.map((section, index) => (
+                <SectionRouter
+                    key={index}
+                    type={section.type}
+                    variant={section.variant}
+                    content={section.content}
+                />
+            ))}
         </GuestLayout>
     );
 };

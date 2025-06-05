@@ -21,7 +21,7 @@ export default function ContentA({ content }) {
                         >
                             <div className="relative h-full w-full aspect-[16/9] overflow-hidden">
                                 <img
-                                    src={feature.image}
+                                      src={`/storage/${feature.image}`}
                                     alt={feature.title}
                                     className="w-full h-full object-cover rounded-2xl"
                                 />

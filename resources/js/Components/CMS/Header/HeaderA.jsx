@@ -8,7 +8,7 @@ export default function HeaderA({ content }) {
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${slide.image})` }}
+        style={{ backgroundImage: `url(/storage/${slide.image})` }}
       >
         <div className="absolute inset-0 bg-black/70" />
       </div>
