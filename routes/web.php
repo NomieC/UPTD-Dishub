@@ -9,13 +9,6 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
 
-Route::get('/{slug}', [PublicPageController::class, 'show']);
-
-Route::get('/{slug}', function ($slug) {
-    return Inertia::render('Main_Page/Main_CMS', [
-        'slug' => $slug,
-    ]);
-})->where('slug', '.*');
 
 Route::get('/', function () {
     $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
@@ -36,56 +29,59 @@ Route::get('/', function () {
         ->latest('published_at')
         ->get();
 
-    // return Inertia::render('Main_Page/Index', [
-    //     'latestBerita' => $data['latest'],
-    //     'featuredBerita' => $featuredBerita,
-    //     'laravelVersion' => Application::VERSION,
-    //     'phpVersion' => PHP_VERSION,
-    // ]);
+    return Inertia::render('Main_Page/Index', [
+        'latestBerita' => $data['latest'],
+        'featuredBerita' => $featuredBerita,
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+
     return Inertia::render('Main_Page/Main_CMS', [
         'latestBerita' => $data['latest'],
         'featuredBerita' => $featuredBerita,
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-});
-Route::get('/visimisi', function () {
-    return Inertia::render('VisiMisi/Index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-Route::get('/bookir', function () {
-    return Inertia::render('Bookir/Index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-Route::get('/tentangkami', function () {
-    return Inertia::render('TentangKami/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+
 });
 
-Route::get('/sop', function () {
-    return Inertia::render('Pelayanan/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+// Route::get('/visimisi', function () {
+//     return Inertia::render('VisiMisi/Index', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
+// Route::get('/bookir', function () {
+//     return Inertia::render('Bookir/Index', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
+// Route::get('/tentangkami', function () {
+//     return Inertia::render('TentangKami/index', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
+
+// Route::get('/sop', function () {
+//     return Inertia::render('Pelayanan/index', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
+// Route::get('/ppid', function () {
+//     return Inertia::render('PpidSop/index', [
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
 
 Route::prefix('berita')->group(function () {
     Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
     Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
 });
 
-Route::get('/ppid', function () {
-    return Inertia::render('PpidSop/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
 
 
 // Route::get('/beritapage', function () {
@@ -115,3 +111,35 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+use App\Models\Page;
+
+Route::get('/{slug}', function ($slug) {
+    // 1. Jika ada halaman buatan user (CMS)
+    $page = Page::where('slug', $slug)->where('is_published', true)->first();
+
+    if ($page) {
+        return Inertia::render('Main_Page/Main_CMS', [
+            'slug' => $slug,
+        ]);
+    }
+
+    // 2. Kalau tidak ada, baru cek halaman statis
+    $staticPages = [
+        'visimisi' => 'VisiMisi/Index',
+        'bookir' => 'Bookir/Index',
+        'tentangkami' => 'TentangKami/index',
+        'sop' => 'Pelayanan/index',
+        'ppid' => 'PpidSop/index',
+    ];
+
+    if (array_key_exists($slug, $staticPages)) {
+        return Inertia::render($staticPages[$slug], [
+            'laravelVersion' => Application::VERSION,
+            'phpVersion' => PHP_VERSION,
+        ]);
+    }
+
+    // 3. Kalau tidak ditemukan sama sekali
+    abort(404);
+});

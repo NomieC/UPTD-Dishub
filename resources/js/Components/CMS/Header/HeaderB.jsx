@@ -10,7 +10,7 @@ export default function HeaderB({ content }) {
     let loaded = 0;
     content.forEach((slide) => {
       const img = new Image();
-      img.src = slide.image;
+      img.src = `/storage/${slide.image}`;
       img.onload = () => {
         loaded++;
         if (loaded === content.length) setImagesLoaded(true);
@@ -43,7 +43,7 @@ export default function HeaderB({ content }) {
             index === current ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
           style={{
-            backgroundImage: `url(${slide.image})`,
+            backgroundImage: `url(/storage/${slide.image})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
