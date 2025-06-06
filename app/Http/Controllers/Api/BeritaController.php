@@ -15,23 +15,6 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 class BeritaController extends Controller
 {
 
-    private function resolveExcludedArticleId(Request $request): ?int
-    {
-        if ($request->filled('exceptId')) {
-            return (int) $request->query('exceptId');
-        }
-
-        if ($request->filled('exceptSlug')) {
-            $slug = BeritaSlug::where('slug', $request->query('exceptSlug'))
-                ->where('is_current', true)
-                ->first();
-
-            return $slug?->berita_id;
-        }
-
-        return null;
-    }
-
     public function recent(Request $request)
     {
         $berita = Berita::published()

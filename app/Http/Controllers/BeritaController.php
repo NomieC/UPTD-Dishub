@@ -19,30 +19,30 @@ class BeritaController extends Controller
 {
     public function index()
     {
-        $data = Cache::remember('berita_lists', now()->addMinutes(1), function () {
-            $beritas = Berita::published()
-                ->with(['currentVersion', 'currentSlug'])
-                ->latest('published_at')
-                ->withoutTrashed()
-                ->get();
+        // $data = Cache::remember('berita_lists', now()->addMinutes(1), function () {
+        //     $beritas = Berita::published()
+        //         ->with(['currentVersion', 'currentSlug'])
+        //         ->latest('published_at')
+        //         ->withoutTrashed()
+        //         ->get();
 
-            return [
-                'latest' => $beritas->take(10),
-            ];
-        });
+        //     return [
+        //         'latest' => $beritas->take(10),
+        //     ];
+        // });
 
-        $featuredBerita = Berita::published()
-            ->with(['currentVersion', 'currentSlug'])
-            ->where('is_featured', true)
-            ->latest('published_at')
-            ->get();
+        // $featuredBerita = Berita::published()
+        //     ->with(['currentVersion', 'currentSlug'])
+        //     ->where('is_featured', true)
+        //     ->latest('published_at')
+        //     ->get();
 
-        $newsVideos = Youtube::getNewsVideos();     // Returns videos with show_on_news = true
+        // $newsVideos = Youtube::getNewsVideos();     // Returns videos with show_on_news = true
 
         return Inertia::render('Berita/index', [
-            'latestBerita' => $data['latest'],
-            'featuredBerita' => $featuredBerita,
-            'videos' => $newsVideos,
+            // 'latestBerita' => $data['latest'],
+            // 'featuredBerita' => $featuredBerita,
+            // 'videos' => $newsVideos,
             'laravelVersion' => Application::VERSION,
             'phpVersion' => PHP_VERSION,
         ]);

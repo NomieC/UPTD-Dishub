@@ -34,7 +34,5 @@ export const fetchFeaturedBerita = async (options = {}) => {
 export const fetchRelatedBerita = async ({ articleId }) => {
     const response = await axios.get(`/api/berita/${articleId}/related`);
 
-    console.log("article ID:", articleId);
-    console.log("Related Berita Response:", response.data);
     return response.data;
 };

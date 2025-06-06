@@ -16,6 +16,7 @@ Route::prefix('berita')->controller(BeritaController::class)->group(function () 
     Route::get('/recent', 'recent');
     Route::get('/featured', 'featured');
     Route::get('/{id}/related', 'related'); // existing
+    Route::get('/videos', 'videos');
     Route::post('/{slug}/track-view', 'track');  // existing
 });
 Route::get('/ping', function () {
