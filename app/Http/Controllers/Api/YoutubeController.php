@@ -25,6 +25,7 @@ class YoutubeController extends Controller
                 'title' => $video->title,
                 'description' => $video->description,
                 'thumbnail' => $video->thumbnail_url,
+                'news_priority' => $video->news_priority,
             ];
         });
 
