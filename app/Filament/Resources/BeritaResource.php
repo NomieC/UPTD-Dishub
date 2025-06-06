@@ -293,7 +293,7 @@ class BeritaResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\RelatedArticlesRelationManager::class,
         ];
     }
 

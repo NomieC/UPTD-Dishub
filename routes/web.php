@@ -9,13 +9,13 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
 
-Route::get('/{slug}', [PublicPageController::class, 'show']);
+// Route::get('/{slug}', [PublicPageController::class, 'show']);
 
-Route::get('/{slug}', function ($slug) {
-    return Inertia::render('Main_Page/Main_CMS', [
-        'slug' => $slug,
-    ]);
-})->where('slug', '.*');
+// Route::get('/{slug}', function ($slug) {
+//     return Inertia::render('Main_Page/Main_CMS', [
+//         'slug' => $slug,
+//     ]);
+// })->where('slug', '.*');
 
 Route::get('/', function () {
     $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {

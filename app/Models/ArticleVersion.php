@@ -3,16 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Support\Str;
-use App\Observers\ArticleObserver;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Model;
-use RalphJSmit\Laravel\SEO\Support\HasSEO;
-use RalphJSmit\Laravel\SEO\Support\SEOData;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
-#[ObservedBy([ArticleObserver::class])]
 class ArticleVersion extends Model
 {
     use HasFactory, HasUuids;
