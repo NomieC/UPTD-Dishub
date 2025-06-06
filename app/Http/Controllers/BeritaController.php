@@ -9,7 +9,6 @@ use App\Models\Berita;
 use App\Models\Youtube;
 use App\Models\BeritaSlug;
 use Illuminate\Http\Request;
-use App\Models\ArticleAccessLog;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -66,23 +65,26 @@ class BeritaController extends Controller
             }
 
             // Fetch the article with the current version
-            $berita = Berita::with('currentVersion')->findOrFail($slugRecord->berita_id);
+            $berita = Berita::published()->with('currentVersion')->findOrFail($slugRecord->berita_id);
 
             $seo = $berita->getDynamicSEOData();
             // dump($seo);
             // Fetch featured articles
-            $featuredBerita = Berita::published()
-                ->with('currentVersion')
-                ->where('is_featured', true)
-                ->latest('published_at')
-                ->take(5)
-                ->get();
 
             return Inertia::render('Berita/Berita', [
-                'berita' => $berita,
+                'berita' => [
+                    'id' => $berita->id,
+                    'title' => $berita->currentVersion->title,
+                    'content' => $berita->currentVersion->content,
+                    'thumbnail' => $berita->currentVersion->thumbnail,
+                    'thumbnail_alt' => $berita->currentVersion->thumbnail_alt,
+                    'published_at' => $berita->published_at,
+                    'tags' => $berita->tags,
+                    'slug' => $slugRecord->slug,
+                ],
                 'seo' => $seo,
-                'featuredBerita' => $featuredBerita,
-                'beritaSchema' => generateBeritaSchema($berita),
+                // 'featuredBerita' => $featuredBerita,
+                // 'beritaSchema' => generateBeritaSchema($berita),
                 'slug' => $slug,
                 'laravelVersion' => Application::VERSION,
                 'phpVersion' => PHP_VERSION,
@@ -93,48 +95,6 @@ class BeritaController extends Controller
             // Log unexpected errors and respond with 500 Internal Server Error
             Log::error('Error showing berita: ' . $e->getMessage());
             throw new HttpException(500, 'Terjadi kesalahan saat memuat berita.');
-        }
-    }
-
-    public function track(Request $request, $slug)
-    {
-        try {
-            // Resolve slug
-            $slugRecord = BeritaSlug::where('slug', $slug)->firstOrFail();
-
-            if (!$slugRecord->is_current) {
-                return response()->json(['message' => 'Berita tidak ditemukan.'], 404);
-            }
-
-            $berita = $slugRecord->berita;
-
-            if (!$berita) {
-                Log::error('Berita relation not found for slug: ' . $slug);
-                return response()->json(['message' => 'Berita tidak ditemukan.'], 404);
-            }
-
-            $ip = $request->ip();
-            $userAgent = substr($request->userAgent() ?? '', 0, 1024);
-            $referer = $request->headers->get('referer');
-
-            // Check recent view (30 mins cooldown)
-            $recentView = ArticleAccessLog::where('berita_id', $berita->id)
-                ->where('ip_address', $ip)
-                ->where('user_agent', $userAgent)
-                ->where('accessed_at', '>=', now()->subMinutes(30))
-                ->exists();
-
-
-            if (!$recentView) {
-                $berita->recordView($request);
-            }
-
-            return response()->json(['message' => 'View tracked successfully']);
-        } catch (ModelNotFoundException $e) {
-            return response()->json(['message' => 'Article not found'], 404);
-        } catch (Throwable $e) {
-            Log::error('Failed to track article view: ' . $e->getMessage());
-            return response()->json(['message' => 'Internal server error'], 500);
         }
     }
 }

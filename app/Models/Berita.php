@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Model;
 use RalphJSmit\Laravel\SEO\Support\HasSEO;
 use RalphJSmit\Laravel\SEO\Support\SEOData;
+use RalphJSmit\Laravel\SEO\SchemaCollection;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -216,6 +217,7 @@ class Berita extends Model
     public function relatedArticles()
     {
         return $this->belongsToMany(Berita::class, 'related_articles', 'article_id', 'related_article_id')
+            ->with(['currentVersion']) // Eager load here
             ->withPivot('score')
             ->published();
     }
@@ -230,6 +232,13 @@ class Berita extends Model
     {
         $seo = $this->seo;
 
+        $schema = $seo?->schema;
+        if (!$schema) {
+            $schemaArray = $this->generateSchema();
+            // Wrap array in SchemaCollection
+            $schema = new SchemaCollection($schemaArray);
+        }
+
         return new SEOData(
             title: $seo?->title ? $seo->title : $this->currentVersion->title,
             description: $seo?->description ? $seo->description : $this->currentVersion->excerpt,
@@ -239,7 +248,8 @@ class Berita extends Model
             type: 'article',
             author: $seo?->author ?? $this->currentVersion->author ?? null,
             robots: $seo?->robots ?? 'index,follow',
-            published_time: $this->published_at?->toIso8601String(),
+            published_time: $this->published_at,
+            schema: $schema,
         );
     }
 

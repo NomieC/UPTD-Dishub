@@ -31,7 +31,6 @@ class UpdateArticleSEOJob implements ShouldQueue
             $existingSeo = $this->berita->seo ?? null;
 
             $defaultOgTitle = $existingSeo?->title ?? $this->berita->currentVersion->title ?? '';
-            $defaultOgDescription = $existingSeo?->description ?? '';
             $imagePath = $this->berita->currentVersion->thumbnail ?? null;
 
             $updatedSeoData = [
@@ -40,7 +39,7 @@ class UpdateArticleSEOJob implements ShouldQueue
                 'description'      => $existingSeo?->description,
                 'author'           => $existingSeo?->author,
                 'robots'           => $existingSeo?->robots,
-                'image'            => $imagePath ? url('/storage/' . $imagePath) : null,
+                'image'            => $imagePath ? url($imagePath) : null,
                 'canonical_url'    => url('/berita/' . $this->berita->currentSlug->slug ?? ''),
                 'openGraphTitle'   => $defaultOgTitle, // ✅ renamed to match column
                 'twitter_card'     => 'summary_large_image',
