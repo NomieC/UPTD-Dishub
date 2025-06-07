@@ -28,6 +28,7 @@ const Main_CMS = ({ slug }) => {
 
     return (
         <GuestLayout>
+            
             {sections.map((section, index) => (
                 <SectionRouter
                     key={index}
