@@ -16,94 +16,108 @@ class SectionsRelationManager extends RelationManager
 
     public function form(Form $form): Form
     {
-        return $form
-            ->schema([
-                Forms\Components\Select::make('type')
-                    ->label('Tipe')
-                    ->options([
-                        'header' => 'Header',
-                        'feature' => 'Feature',
-                        'content' => 'Content',
-                    ])
-                    ->required()
-                    ->reactive(),
+        return $form->schema([
+            Forms\Components\Select::make('type')
+                ->label('Tipe')
+                ->options([
+                    'hero' => 'Hero Section',
+                    'feature' => 'Feature Section',
+                    'content' => 'Content Section',
+                ])
+                ->required()
+                ->reactive(),
 
-                Forms\Components\Select::make('variant')
-                    ->label('Varian')
-                    ->options([
-                        'a' => 'A',
-                        'b' => 'B',
-                        'c' => 'C',
-                    ])
-                    ->required()
-                    ->reactive(),
+            Forms\Components\Select::make('variant')
+                ->label('Varian')
+                ->options(function (callable $get) {
+                    return match ($get('type')) {
+                        'hero' => [
+                            'default' => 'Hero Default',
+                            'a' => 'Header A (Background Image)',
+                            'b' => 'Header B (Slider Background)',
+                            'c' => 'Header C (Blank)',
+                        ],
+                        'feature' => [
+                            'default' => 'Feature Default',
+                            'a' => 'Feature A',
+                            'b' => 'Feature B',
+                            'c' => 'Feature C',
+                        ],
+                        'content' => [
+                            'default' => 'Content Default',
+                            'a' => 'Grid Content A',
+                            'b' => 'Content B',
+                            'c' => 'Content C',
+                        ],
+                        default => [],
+                    };
+                })
+                ->required()
+                ->reactive(),
 
-                Forms\Components\Group::make()
-                    ->label('Konten')
-                    ->schema(function (callable $get) {
-                        $type = $get('type');
-                        $variant = $get('variant');
+            Forms\Components\Group::make()
+                ->label('Konten')
+                ->schema(function (callable $get) {
+                    $type = $get('type');
+                    $variant = $get('variant');
 
-                        if ($type === 'header') {
-                            return [
-                                Forms\Components\Repeater::make('content')
-                                    ->label('Header Items')
-                                    ->schema([
-                                        Forms\Components\FileUpload::make('image'),
-                                        Forms\Components\TextInput::make('subtitle'),
-                                        Forms\Components\TextInput::make('title'),
-                                        Forms\Components\Textarea::make('description'),
-                                        Forms\Components\TextInput::make('buttonText'),
-                                        Forms\Components\TextInput::make('buttonUrl'),
-                                    ])
-                                    ->collapsible()
-                                    ->defaultItems(1),
-                            ];
-                        }
-
-                        if ($type === 'feature') {
-                            return [
-                                Forms\Components\Repeater::make('content')
-                                    ->label('Feature Items')
-                                    ->schema([
-                                        Forms\Components\TextInput::make('title'),
-                                        Forms\Components\Textarea::make('description'),
-                                        Forms\Components\FileUpload::make('image'),
-                                    ])
-                                    ->collapsible()
-                                    ->defaultItems(1),
-                            ];
-                        }
-
-                        if ($type === 'content' && $variant === 'a') {
-                            return [
-                                Forms\Components\TextInput::make('content.heading')->label('Heading'),
-                                Forms\Components\TextInput::make('content.subheading')->label('Subheading'),
-                                Forms\Components\Repeater::make('content.features')
-                                    ->label('Feature List')
-                                    ->schema([
-                                        Forms\Components\TextInput::make('title'),
-                                        Forms\Components\Textarea::make('description'),
-                                        Forms\Components\FileUpload::make('image'),
-                                    ])
-                                    ->collapsible()
-                                    ->defaultItems(3),
-                            ];
-                        }
-
+                    if ($type === 'hero') {
                         return [
-                            Forms\Components\Textarea::make('content')
-                                ->label('Raw JSON (Fallback)')
-                                ->json()
-                                ->rows(6),
+                            Forms\Components\Repeater::make('content')
+                                ->schema([
+                                    Forms\Components\FileUpload::make('image'),
+                                    Forms\Components\TextInput::make('subtitle'),
+                                    Forms\Components\TextInput::make('title'),
+                                    Forms\Components\Textarea::make('description'),
+                                    Forms\Components\TextInput::make('buttonText'),
+                                    Forms\Components\TextInput::make('buttonUrl'),
+                                ])
+                                ->collapsible()
+                                ->defaultItems(1),
                         ];
-                    }),
+                    }
 
-                Forms\Components\TextInput::make('order')
-                    ->label('Urutan')
-                    ->numeric()
-                    ->default(0),
-            ]);
+                    if ($type === 'feature') {
+                        return [
+                            Forms\Components\Repeater::make('content')
+                                ->schema([
+                                    Forms\Components\TextInput::make('title'),
+                                    Forms\Components\Textarea::make('description'),
+                                    Forms\Components\FileUpload::make('image'),
+                                ])
+                                ->collapsible()
+                                ->defaultItems(1),
+                        ];
+                    }
+
+                    if ($type === 'content' && $variant === 'a') {
+                        return [
+                            Forms\Components\TextInput::make('content.heading'),
+                            Forms\Components\TextInput::make('content.subheading'),
+                            Forms\Components\Repeater::make('content.features')
+                                ->schema([
+                                    Forms\Components\TextInput::make('title'),
+                                    Forms\Components\Textarea::make('description'),
+                                    Forms\Components\FileUpload::make('image'),
+                                ])
+                                ->collapsible()
+                                ->defaultItems(3),
+                        ];
+                    }
+
+                    return [
+                        Forms\Components\Textarea::make('content')
+                            ->label('Raw JSON (Fallback)')
+                            ->json()
+                            ->rows(6),
+                    ];
+                }),
+
+            Forms\Components\TextInput::make('order')
+                ->label('Urutan')
+                ->numeric()
+                ->default(0),
+        ]);
     }
 
     public function table(Table $table): Table
@@ -111,9 +125,9 @@ class SectionsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('type')
             ->columns([
-                Tables\Columns\TextColumn::make('type'),
-                Tables\Columns\TextColumn::make('variant'),
-                Tables\Columns\TextColumn::make('order'),
+                Tables\Columns\TextColumn::make('type')->label('Type'),
+                Tables\Columns\TextColumn::make('variant')->label('Variant'),
+                Tables\Columns\TextColumn::make('order')->label('Order'),
             ])
             ->defaultSort('order')
             ->headerActions([
