@@ -18,10 +18,10 @@ const CardBooking = ({ title, content, gradient }) => {
 
     return (
         <motion.div
-        variants={fadeIn(0.2, "spring", 0.5, 0.75)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
+            variants={fadeIn(0.2, "spring", 0.5, 0.75)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
             className={`
                 p-6 rounded-2xl text-white 
                 bg-gradient-to-br ${gradient} 
@@ -36,7 +36,7 @@ const CardBooking = ({ title, content, gradient }) => {
         >
             <h3 className="text-2xl font-bold mb-2">{title}</h3>
             <div className="text-sm leading-relaxed">{content}</div>
-            </motion.div>
+        </motion.div>
     );
 };
 

@@ -6,8 +6,8 @@ import { fadeIn, textVariant } from "@/motion";
 const CardVideoSection = ({ videos }) => {
     if (videos.length === 0) return null;
 
-    const mainVideo = videos[0];
-    const sideVideos = videos.slice(1);
+    const mainVideo = videos.find((video) => video.news_priority === 1);
+    const sideVideos = videos.filter((video) => video.news_priority === 2);
 
     return (
         <div className="w-full px-4 md:px-12 my-12 px-32 mx-auto">
@@ -22,7 +22,7 @@ const CardVideoSection = ({ videos }) => {
                     className="flex-1 rounded-xl overflow-hidden shadow-lg"
                 >
                     <iframe
-                        src={`https://www.youtube.com/embed/${mainVideo.youtubeId}`}
+                        src={`https://www.youtube.com/embed/${mainVideo.video_id}`}
                         title={mainVideo.title}
                         className="w-full h-64 sm:h-80 md:h-full"
                         allowFullScreen
@@ -42,12 +42,12 @@ const CardVideoSection = ({ videos }) => {
                     {sideVideos.map((video) => (
                         <CardVideo
                             key={video.id}
-                            thumbnail={video.thumbnail}
+                            thumbnail={video.thumbnail_url}
                             title={video.title}
                             description={video.description}
                             onClick={() =>
                                 window.open(
-                                    `https://www.youtube.com/watch?v=${video.youtubeId}`,
+                                    `https://www.youtube.com/watch?v=${video.video_id}`,
                                     "_blank"
                                 )
                             }

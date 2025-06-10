@@ -42,6 +42,18 @@ class Youtube extends Model
                 'show_on_news' => in_array($video->news_priority, [1, 2]),
             ]);
 
+            // Enforce only 1 record with show_on_home = true
+            if ($video->show_on_home) {
+                static::where('id', '!=', $video->id)
+                    ->where('show_on_home', true)
+                    ->get()
+                    ->each(function ($other) {
+                        if ($other->show_on_home) {
+                            $other->updateQuietly(['show_on_home' => false]);
+                        }
+                    });
+            }
+
             // If set to priority 1
             if ($video->news_priority === 1) {
                 $existingPriority1 = static::where('news_priority', 1)
@@ -101,10 +113,6 @@ class Youtube extends Model
         });
     }
 
-
-
-
-
     /**
      * Accessor to embed YouTube iframe.
      */
@@ -147,5 +155,40 @@ class Youtube extends Model
     public function scopeRecent($query, $days = 30)
     {
         return $query->where('published_at', '>=', now()->subDays($days));
+    }
+
+    /**
+     * Scope to get the one video shown on home.
+     */
+    public function scopeHomeVideo($query)
+    {
+        return $query->where('show_on_home', true)->latest('published_at')->limit(1);
+    }
+
+    /**
+     * Scope to get videos shown on news.
+     */
+    public function scopeNewsVideos($query)
+    {
+        return $query->where('show_on_news', true)
+            ->where('news_priority', '!=', 0)
+            ->orderBy('news_priority')
+            ->orderByDesc('published_at');
+    }
+
+    /**
+     * Static method to get the video for home directly.
+     */
+    public static function getHomeVideo()
+    {
+        return static::homeVideo()->first();
+    }
+
+    /**
+     * Static method to get news videos directly.
+     */
+    public static function getNewsVideos()
+    {
+        return static::newsVideos()->get();
     }
 }

@@ -1,13 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { usePage } from "@inertiajs/react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/CallFooter";
 import CardBerita from "./Components/CardBerita";
 import { motion } from "framer-motion";
 import { textVariant } from "@/motion";
+import { TrackView } from "./Components/TrackView";
 
 const Berita = () => {
-    const { berita, featuredBerita, articleSchema } = usePage().props;
+    const { berita, featuredBerita, articleSchema, slug } = usePage().props;
     const content = JSON.parse(berita.current_version.content || "[]");
 
     return (
@@ -194,6 +195,7 @@ const Berita = () => {
             </section>
 
             <Footer />
+            <TrackView slug={slug} />
         </div>
     );
 };

@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use RalphJSmit\Laravel\SEO\Support\HasSEO;
+use RalphJSmit\Laravel\SEO\Support\SEOData;
 
 class ArticleVersion extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, HasSEO;
 
     protected $table = 'berita_versions';
 
@@ -49,16 +51,6 @@ class ArticleVersion extends Model
         'version_number',
         'is_published',
         'created_by_id',
-        'change_summary',
-        'content_format',
-        'estimated_read_minutes',
-        'content_metadata',
-        'meta_title',
-        'meta_description',
-        'og_title',
-        'og_description',
-        'og_image',
-        'canonical_url',
     ];
 
     protected $casts = [
@@ -66,10 +58,8 @@ class ArticleVersion extends Model
         'berita_id' => 'string',
         'is_published' => 'boolean',
         'version_number' => 'integer',
-        'content_metadata' => 'array',
         'created_at' => 'datetime',
         'content' => 'array',
-        // 'estimated_read_minutes' => 'integer',
     ];
 
     /**

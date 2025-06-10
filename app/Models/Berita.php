@@ -42,7 +42,6 @@ class Berita extends Model
      * @var array
      */
     protected $fillable = [
-        'slug',
         'status',
         'is_featured',
         'published_at',
@@ -113,9 +112,14 @@ class Berita extends Model
     /**
      * Get the slug history for the article.
      */
-    public function slugHistory()
+    public function slugs()
     {
-        return $this->hasMany(BeritaSlugHistory::class);
+        return $this->hasMany(BeritaSlug::class);
+    }
+
+    public function currentSlug()
+    {
+        return $this->hasOne(BeritaSlug::class)->where('is_current', true);
     }
 
     /**
