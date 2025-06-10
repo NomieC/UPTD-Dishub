@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import Navbar from "@/Components/Navbar/Navbar";
-import Footer from "@/Components/Footer/CallFooter";
+import GuestLayout from "@/Layouts/GuestLayout";
 
 const baganSegedeGedeAnjing1 = "/images/bagan-segede-gede-anjing-1.png";
 const tentangKamiImage = "/images/gambar1.jpg";
@@ -50,9 +49,8 @@ const TentangKamiFixed = () => {
     }, []);
 
     return (
+        <GuestLayout>
         <div className="bg-gray-100 overflow-hidden ">
-            <Navbar/>
-
             {/* Section: Tentang Kami */}
             <motion.div
                 initial={{ opacity: 0, y: 50 }}
@@ -152,9 +150,8 @@ const TentangKamiFixed = () => {
                     />
                 </div>
             </div>
-
-            <Footer />
         </div>
+        </GuestLayout>
     );
 };
 
