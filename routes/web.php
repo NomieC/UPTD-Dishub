@@ -76,20 +76,20 @@ Route::get('/', function () {
 //         'phpVersion' => PHP_VERSION,
 //     ]);
 // });
-
-Route::prefix('berita')->group(function () {
-    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
-    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
-});
-
-
-
 // Route::get('/beritapage', function () {
 //     return Inertia::render('Berita/Berita', [
 //         'laravelVersion' => Application::VERSION,
 //         'phpVersion' => PHP_VERSION,
 //     ]);
 // });
+
+
+
+
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'Index'])->name('berita.Index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+});
 
 Route::get('/logindulubang', function () {
     return Inertia::render('Welcome', [
@@ -129,11 +129,11 @@ Route::get('/{slug}', function ($slug) {
 
     // 2. Kalau tidak ada di CMS, cek ke halaman statis
     $staticPages = [
-        'visimisi' => 'VisiMisi/Index',
+        'visi-misi' => 'VisiMisi/Index',
         'bookir' => 'Bookir/Index',
-        'tentangkami' => 'TentangKami/index',
-        'sop' => 'Pelayanan/index',
-        'ppid' => 'PpidSop/index',
+        'about-us' => 'TentangKami/Index',
+        'sop' => 'Pelayanan/Index',
+        'ppid' => 'PpidSop/Index',
     ];
 
     if (array_key_exists($slug, $staticPages)) {
