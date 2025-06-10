@@ -115,8 +115,11 @@ require __DIR__ . '/auth.php';
 use App\Models\Page;
 
 Route::get('/{slug}', function ($slug) {
-    // 1. Jika ada halaman buatan user (CMS)
-    $page = Page::where('slug', $slug)->where('is_published', true)->first();
+    // 1. Cek apakah slug ada di halaman CMS (prioritaskan CMS)
+    $page = Page::where('slug', $slug)
+        ->where('is_published', true)
+        ->where('status', 'published')
+        ->first();
 
     if ($page) {
         return Inertia::render('Main_Page/Main_CMS', [
@@ -124,7 +127,7 @@ Route::get('/{slug}', function ($slug) {
         ]);
     }
 
-    // 2. Kalau tidak ada, baru cek halaman statis
+    // 2. Kalau tidak ada di CMS, cek ke halaman statis
     $staticPages = [
         'visimisi' => 'VisiMisi/Index',
         'bookir' => 'Bookir/Index',
@@ -141,5 +144,6 @@ Route::get('/{slug}', function ($slug) {
     }
 
     // 3. Kalau tidak ditemukan sama sekali
-    abort(404);
+    abort(404, 'Halaman tidak ditemukan');
+
 });
