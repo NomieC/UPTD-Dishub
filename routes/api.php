@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\BeritaController;
 use App\Http\Controllers\Api\YoutubeController;
 use App\Http\Controllers\PublicPageController;
+use App\Services\NavService;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -21,6 +22,10 @@ Route::prefix('berita')->controller(BeritaController::class)->group(function () 
 });
 Route::get('/ping', function () {
     return response()->json(['status' => 'ok']);
+});
+
+Route::get('/navlinks', function () {
+    return response()->json(NavService::getNavLinks());
 });
 
 Route::middleware('api')->get('/pages/{slug}', [PublicPageController::class, 'show']);

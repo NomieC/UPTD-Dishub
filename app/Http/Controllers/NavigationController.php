@@ -1,48 +1,60 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Filament\Resources\NavigationResource\RelationManagers;
 
-use App\Models\Navigation;
+use Filament\Forms;
+use Filament\Tables;
+use Filament\Resources\RelationManagers\RelationManager;
+use App\Models\NavigationItem;
 
-class NavigationController extends Controller
+class NavigationItemRelationManager extends RelationManager
 {
-    public function index()
+    protected static string $relationship = 'items';
+    protected static ?string $title = 'Menu Items';
+
+    public function form(Forms\Form $form): Forms\Form
     {
-        $defaultNavs = collect([
-            ['name' => 'Beranda', 'link' => '/'],
-            ['name' => 'Berita', 'link' => '/berita'],
-            ['name' => 'Tentang Kami', 'link' => '/aboutus'],
+        return $form->schema([
+            Forms\Components\TextInput::make('label')->label('Nama Menu')->required(),
+            Forms\Components\TextInput::make('url')->label('URL')->required(),
+            Forms\Components\TextInput::make('order')->label('Urutan')->numeric()->default(0),
+            Forms\Components\Textarea::make('description')->label('Deskripsi'),
+            Forms\Components\FileUpload::make('image')->label('Gambar'),
+            // Tambahkan form untuk children seperti ini
+            Forms\Components\Repeater::make('children')
+                ->schema([
+                    Forms\Components\TextInput::make('label')->label('Child Label')->required(),
+                    Forms\Components\TextInput::make('url')->label('Child URL')->required(),
+                    Forms\Components\TextInput::make('order')->label('Child Order')->numeric()->default(0),
+                ])
+                ->collapsible()
+                ->defaultItems(0),
+        ]);
+    }
+
+    public function save()
+    {
+        // Memastikan bahwa data disimpan dengan benar
+        $data = $this->form->getState();
+        
+        // Membuat atau memperbarui NavigationItem
+        $navigationItem = NavigationItem::create([
+            'label' => $data['label'],
+            'url' => $data['url'],
+            'order' => $data['order'],
+            'description' => $data['description'],
+            'image' => $data['image'] ?? null, // Opsional jika ada gambar
         ]);
 
-        $navigation = Navigation::first();
+        // Simpan children
+        foreach ($data['children'] as $child) {
+            $navigationItem->children()->create([
+                'label' => $child['label'],
+                'url' => $child['url'],
+                'order' => $child['order'],
+            ]);
+        }
 
-        $topLevelItems = $navigation->items()
-            ->whereNull('parent_id')
-            ->with('children')
-            ->orderBy('order')
-            ->get();
-
-        return response()->json(
-            $topLevelItems->map(function ($item) {
-                return [
-                    'name' => $item->label,
-                    'link' => $item->url,
-                    'megaMenu' => $item->children->map(fn($child) => [
-                        'title' => $child->label,
-                        'link' => $child->url,
-                        'description' => $child->description ?? '',
-                        'image' => $child->image ?? '',
-                    ]),
-                ];
-            })
-        );
-
-        $merged = $defaultNavs
-            ->keyBy('name')
-            ->merge($cmsNavs->keyBy('name'))
-            ->union($cmsNavs->keyBy('name'))
-            ->values();
-
-        return response()->json($merged);
+        // Setelah berhasil disimpan, lakukan redirect atau aksi lain sesuai kebutuhan
     }
 }

@@ -24,27 +24,44 @@ class NavigationResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            TextInput::make('name')->required(),
+            Forms\Components\TextInput::make('label')
+                    ->required()
+                    ->label('Navigation Label'),
+                Forms\Components\TextInput::make('url')
+                    ->nullable()
+                    ->label('Navigation URL'),
+                Forms\Components\TextInput::make('order')
+                    ->numeric()
+                    ->default(0)
+                    ->label('Order'),
+                Forms\Components\FileUpload::make('image')
+                ->disk('public') // Specify the disk where images will be stored
+                ->directory('navigations')
+                    ->nullable()
+                    ->label('Image'),
+                Forms\Components\Textarea::make('description')
+                    ->nullable()
+                    ->label('Description'),
 
-            Repeater::make('items')
-                ->relationship('items')
-                ->schema([
-                    TextInput::make('label')->required(),
-                    TextInput::make('url')->required(),
-                    TextInput::make('order')->numeric()->default(0),
-                    Repeater::make('children')
-                        ->relationship('children')
-                        ->schema([
-                            TextInput::make('label')->required(),
-                            TextInput::make('url')->required(),
-                            TextInput::make('order')->numeric()->default(0),
-                        ])
-                        ->maxItems(4)
-                        ->defaultItems(0)
-                        ->collapsible()
-                ])
-                ->collapsible()
-                ->defaultItems(1),
+    //         Repeater::make('items')
+    //             ->relationship('items')
+    //             ->schema([
+    //                 TextInput::make('label')->required(),
+    //                 TextInput::make('url')->required(),
+    //                 TextInput::make('order')->numeric()->default(0),
+    //                 Repeater::make('children')
+    //                     ->relationship('children')
+    //                     ->schema([
+    //                         TextInput::make('label')->required(),
+    //                         TextInput::make('url')->required(),
+    //                         TextInput::make('order')->numeric()->default(0),
+    //                     ])
+    //                     ->maxItems(4)
+    //                     ->defaultItems(0)
+    //                     ->collapsible()
+    //             ])
+    //             ->collapsible()
+    //             ->defaultItems(1),
         ]);
     }
 
@@ -52,7 +69,8 @@ class NavigationResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('label')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('url')->sortable()->searchable()->label('URL'),
                 Tables\Columns\TextColumn::make('created_at')->dateTime()->label('Dibuat'),
                 Tables\Columns\TextColumn::make('updated_at')->dateTime()->label('Terakhir Diubah'),
             ])
@@ -66,7 +84,11 @@ class NavigationResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->modifyQueryUsing(function (Builder $query) {
+                // Optionally modify the query here
+                $query->whereNull('parent_id'); // Eager load parent_id to avoid N+1 query problem
+            });
     }
 
 
