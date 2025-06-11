@@ -8,7 +8,6 @@ use Illuminate\Foundation\Application;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
-use App\Services\NavService;
 
 Route::get('/{slug}', [PublicPageController::class, 'show']);
 
@@ -17,6 +16,11 @@ Route::get('/{slug}', function ($slug) {
         'slug' => $slug,
     ]);
 })->where('slug', '.*');
+
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+});
 
 Route::get('/', function () {
     $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
@@ -49,11 +53,6 @@ Route::get('/', function () {
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-});
-
-
-Route::get('/api/navlinks', function () {
-    return response()->json(NavService::getNavLinks());
 });
 
 

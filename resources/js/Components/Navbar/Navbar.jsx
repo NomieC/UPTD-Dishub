@@ -62,9 +62,10 @@ const Navbar = () => {
                     {menuItems.map((item, index) => (
                         <li key={index} className="relative group">
                             <a href={item.link} className="text-gray-700 hover:text-blue-500">
-                                {item.name}
+                                {item.label}
                             </a>
-                            {item.megaMenu && item.megaMenu.length > 0 && (
+                            {/* Handle sub-navigations (Mega Menu) */}
+                            {item.sub_navigations && item.sub_navigations.length > 0 && (
                                 <div
                                     className="absolute top-full bg-white/35 backdrop-blur-lg shadow-lg p-4 rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 w-[600px] max-w-[90vw]"
                                     style={{
@@ -74,14 +75,14 @@ const Navbar = () => {
                                     }}
                                 >
                                     <div className="grid grid-cols-4 gap-2">
-                                        {item.megaMenu.map((submenu, subIndex) => (
+                                        {item.sub_navigations.map((submenu, subIndex) => (
                                             <a
                                                 key={subIndex}
                                                 href={submenu.link}
                                                 className="flex flex-col items-center text-center bg-gray-100/95 backdrop-blur-lg p-2 rounded-md hover:scale-105 hover:shadow-lg transition-all"
                                             >
                                                 <img
-                                                    src={submenu.image || "/images/debug.jpg"}
+                                                    src={`/storage/` + submenu.image || "/images/debug.jpg"}
                                                     alt={submenu.title}
                                                     className="w-full h-[80px] object-cover rounded-md"
                                                 />
@@ -136,18 +137,19 @@ const Navbar = () => {
                     <ul className="flex flex-col gap-2 bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-xl text-sm font-medium">
                         {menuItems.map((item, index) => (
                             <li key={index}>
-                                {!item.megaMenu || item.megaMenu.length === 0 ? (
+                                {/* Handle regular menu items and sub-navigation (dropdown) */}
+                                {!item.sub_navigations || item.sub_navigations.length === 0 ? (
                                     <a href={item.link} className="text-gray-800 block">
-                                        {item.name}
+                                        {item.label}
                                     </a>
                                 ) : (
                                     <details className="group">
                                         <summary className="text-gray-800 cursor-pointer list-none flex justify-between items-center">
-                                            {item.name}
+                                            {item.label}
                                             <span className="text-xs">▼</span>
                                         </summary>
                                         <div className="pl-4 mt-1 flex flex-col gap-1">
-                                            {item.megaMenu.map((submenu, subIndex) => (
+                                            {item.sub_navigations.map((submenu, subIndex) => (
                                                 <a
                                                     key={subIndex}
                                                     href={submenu.link}

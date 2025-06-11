@@ -6,10 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Navigation extends Model
 {
-    protected $fillable = ['name'];
+    protected $fillable = ['label', 'url', 'order', 'parent_id', 'image', 'description'];
 
-    public function items()
+    public function subNavigations()
     {
-        return $this->hasMany(NavigationItem::class)->whereNull('parent_id')->orderBy('order');
+        return $this->hasMany(Navigation::class, 'parent_id')->orderBy('order');
+    }
+
+    public function parent()
+    {
+        return $this->belongsTo(Navigation::class, 'parent_id');
     }
 }
