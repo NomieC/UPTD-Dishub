@@ -1,14 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/CallFooter";
 
 const dokumentasiData = [
     {
-        title: "Kegiatan Lapangan Dinas Perhubungan",
+        title: "Kantor Dinas Perhubungan",
         image: "/images/Dishub 1.webp",
     },
     {
-        title: "Anggota Dinas Perhubungan Tangerang Selatan",
+        title: "Gedung Dinas Perhubungan Tangsel",
         image: "/images/Dishub 2.webp",
     },
     {
@@ -16,97 +16,134 @@ const dokumentasiData = [
         image: "/images/Dishub 3.webp",
     },
     {
-        title: "Pemasangan Rambu Lalu Lintas",
+        title: "Pemeriksaan Kendaraan ",
         image: "/images/Dishub 4.webp",
     },
     {
-        title: "Sosialisasi Keselamatan Berkendara",
+        title: "Proses Pengecekan Kendaraan",
         image: "/images/Dishub 5.webp",
     },
     {
-        title: "Pemantauan CCTV Lalu Lintas",
+        title: "Pengecekan Kondisi Ban",
         image: "/images/Dishub 6.webp",
     },
     {
-        title: "Kegiatan Operasi Lalu Lintas",
+        title: "Pemeriksaan Ban Kendaraan",
         image: "/images/Dishub 7.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Inspeksi Kendaraan ",
         image: "/images/Dishub 8.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Mesin Pemeriksaan Kendaraan",
         image: "/images/Dishub 9.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Area Pemeriksaan Kendaraan",
         image: "/images/Dishub 10.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Lokasi Pemeriksaan Kendaraan",
         image: "/images/Dishub 11.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Kendaraan Masuk Area Uji KIR",
         image: "/images/Dishub 12.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Lapangan Antrian Kendaraan",
         image: "/images/Dishub 13.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Kantor Pendaftaran Uji KIR",
         image: "/images/Dishub 14.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Area Parkir Bus",
         image: "/images/Dishub 15.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Parkiran Bus Uji KIR",
         image: "/images/Dishub 16.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Antrian Masuk Pemeriksaan Kendaraan",
         image: "/images/Dishub 17.webp",
     },
     {
-        title: "Apel Pagi Dinas Perhubungan",
+        title: "Lapangan Antrian Kendaraan",
         image: "/images/Dishub 18.webp",
     },
 ];
 
 const Dokumentasi = () => {
+    const [selectedItem, setSelectedItem] = useState(null);
+
+    const openImage = (item) => setSelectedItem(item);
+    const closeModal = () => setSelectedItem(null);
+
     return (
         <div className="bg-gray-100 min-h-screen">
             <Navbar />
 
-            <div className="max-w-7xl mx-auto pt-32 pb-20">
+            <div className="max-w-7xl mx-auto pt-28 pb-16 px-4 sm:px-6 lg:px-8">
                 <h1 className="text-3xl font-bold text-gray-900 text-center mb-12">
                     Dokumentasi Kegiatan Dinas Perhubungan
                 </h1>
 
-                {/* Masonry-like layout */}
-                <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                {/* Masonry layout */}
+                <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
                     {dokumentasiData.map((item, index) => (
                         <div
                             key={index}
-                            className="break-inside-avoid overflow-hidden rounded-lg shadow-md bg-white"
+                            className="break-inside-avoid overflow-hidden rounded-lg shadow-md bg-white cursor-pointer"
+                            onClick={() => openImage(item)}
                         >
                             <img
                                 src={item.image}
                                 alt={item.title}
-                                className="w-full object-cover rounded-t-lg"
+                                className="w-full h-auto object-cover"
                             />
-                            {/* Optional caption */}
-                            {/* <div className="p-2">
-                <p className="text-xs text-gray-700">{item.title}</p>
-              </div> */}
+                            <div className="p-2">
+                                <p className="text-sm text-gray-700 font-medium text-center">
+                                    {item.title}
+                                </p>
+                            </div>
                         </div>
                     ))}
                 </div>
             </div>
+
+            {/* Modal */}
+            {selectedItem && (
+                <div
+                    className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center px-4"
+                    onClick={closeModal}
+                >
+                    <div
+                        className="relative bg-white rounded-lg w-full max-w-md sm:max-w-2xl mx-auto overflow-y-auto max-h-[90vh]"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            className="absolute top-4 right-4 text-gray-700 text-3xl font-bold"
+                            onClick={closeModal}
+                        >
+                            &times;
+                        </button>
+                        <img
+                            src={selectedItem.image}
+                            alt={selectedItem.title}
+                            className="w-full h-auto object-contain max-h-[60vh] rounded-t-lg"
+                        />
+                        <div className="p-4 border-t border-gray-200">
+                            <h2 className="text-lg font-semibold text-gray-800">
+                                {selectedItem.title}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             <Footer />
         </div>

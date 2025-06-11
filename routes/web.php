@@ -134,6 +134,7 @@ Route::get('/{slug}', function ($slug) {
         'about-us' => 'TentangKami/Index',
         'sop' => 'Pelayanan/Index',
         'ppid' => 'PpidSop/Index',
+        'dokumentasi' => 'Dokumentasi/index',
     ];
 
     if (array_key_exists($slug, $staticPages)) {

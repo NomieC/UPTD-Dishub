@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/CallFooter";
 
-const baganSegedeGedeAnjing1 = "/images/bagan-segede-gede-anjing-1.png";
+const baganSegedeGedeAnjing1 = "/images/Bagan dishub.png";
 const tentangKamiImage = "/images/gambar1.jpg";
 
 // Alur Booking: Tanpa gradasi, pakai warna solid biru
