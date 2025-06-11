@@ -3,24 +3,30 @@
 namespace App\Filament\Resources\BeritaResource\Pages;
 
 use Exception;
+use Throwable;
 use Filament\Actions;
+use App\Models\BeritaSlug;
 use Illuminate\Support\Str;
+use App\Models\ArticleVersion;
+use App\Jobs\UpdateArticleSEOJob;
+use App\Models\BeritaSlugHistory;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Mews\Purifier\Facades\Purifier;
+use Filament\Support\Exceptions\Halt;
 use Illuminate\Database\Eloquent\Model;
+use App\Jobs\PublishScheduledArticleJob;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use App\Filament\Resources\BeritaResource;
-use App\Models\ArticleVersion;
-use App\Models\BeritaSlug;
-use App\Models\BeritaSlugHistory;
-use Filament\Notifications\Notification;
-use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class EditBerita extends EditRecord
 {
     protected static string $resource = BeritaResource::class;
 
-    public string $originalDataHash = '';
+    protected string $originalDataHash = '';
+    protected array $submittedData = [];
 
     protected function getHeaderActions(): array
     {
@@ -36,13 +42,20 @@ class EditBerita extends EditRecord
     {
         $berita = $this->record;
         $version = $berita->currentVersion; // assuming berita->currentVersion is defined
-
+        $seo = $berita->seo;
+        $publishedAt = $berita->published_at
+            ? $berita->published_at->copy()->timezone('Asia/Jakarta')->format('Y-m-d H:i')
+            : null;
         return array_merge($data, [
             'title' => $version->title,
-            'excerpt' => $version->excerpt,
             'content' => json_decode($version->content ?? '[]', true),
             'thumbnail' => $version->thumbnail,
             'thumbnail_alt' => $version->thumbnail_alt,
+            'seo.title' => $seo->title ?? '',
+            'seo.description' => $seo->description ?? '',
+            'seo.author' => $seo->author ?? '',
+            'seo.robots' => $seo->robots ?? '',
+            'published_at' => $publishedAt,
         ]);
     }
 
@@ -61,7 +74,6 @@ class EditBerita extends EditRecord
         ksort($newState);
         $newHash = md5(json_encode($newState));
 
-
         if ($newHash === $this->originalDataHash) {
             Notification::make()
                 ->title('No Changes Detected')
@@ -75,7 +87,9 @@ class EditBerita extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $data['slug'] = Str::slug($data['title'], 100);
+        $data['slug'] = Str::slug($data['title']);
+        // $$data['published_at'] = Carbon::parse($data['published_at'], 'Asia/Jakarta')->timezone('UTC');
+
         $data['content'] = collect($data['content'])->map(function ($block) {
             if ($block['type'] === 'paragraph') {
                 $block['data']['content'] = Purifier::clean($block['data']['content'], [
@@ -84,6 +98,8 @@ class EditBerita extends EditRecord
             }
             return $block;
         })->toArray();
+
+        $this->submittedData = $data;
 
         return $data;
     }
@@ -122,8 +138,11 @@ class EditBerita extends EditRecord
 
                 // update the tags, and if the article wants to be featured
                 $record->update([
-                    'tags' => $data['tags'],
+                    'status' => $data['status'] ?? 'draft',
                     'is_featured' => $data['is_featured'],
+                    'tags' => $data['tags'],
+                    'published_at' => $data['published_at'],
+                    'updated_at' => now(),
                 ]);
 
                 $lastVersion = $record->currentVersion;
@@ -132,7 +151,6 @@ class EditBerita extends EditRecord
                 $newVersion = ArticleVersion::create([
                     'berita_id' => $record->id,
                     'title' => $data['title'],
-                    'excerpt' => $data['excerpt'],
                     'content' => json_encode($data['content']),
                     'thumbnail' => $data['thumbnail'],
                     'thumbnail_alt' => $data['thumbnail_alt'],
@@ -145,14 +163,31 @@ class EditBerita extends EditRecord
 
                 return $record;
             });
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             Log::error('Failed to update berita: ' . $e->getMessage());
 
-            Notification::make()->danger()->title("Failed to update")->body("An error occured when saving the article.");
+            Notification::make()
+                ->danger()
+                ->title("Failed to update")
+                ->body("An error occured when saving the article.")
+                ->send();
 
             // Re-throw a more specific exception
-            throw new Exception('Error updating article: ' . $e->getMessage());
+            throw new Halt(); // ← this cleanly halts the process
         }
+    }
+
+    protected function afterSave(): void
+    {
+        Log::info('afterSave triggered for berita ID: ' . $this->record->id);
+
+        UpdateArticleSEOJob::dispatch($this->record);
+
+        if (isset($data['published_at']) && $data['published_at'] > now()) {
+            PublishScheduledArticleJob::dispatch($this->record->id)->delay($data['published_at']);
+        }
+
+        // dd('afterSave triggered for berita ID: ' . $this->record->id);
     }
 
     protected function getSavedNotification(): ?Notification

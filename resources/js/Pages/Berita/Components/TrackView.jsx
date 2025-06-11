@@ -8,6 +8,7 @@ export const TrackView = ({ slug }) => {
         if (!slug) {
             return;
         }
+        console.log(url);
 
         axios
             .post(url)

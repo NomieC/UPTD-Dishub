@@ -1,5 +1,6 @@
-import React, { useRef } from "react";
 import GuestLayout from "@/Layouts/GuestLayout";
+import React, { useEffect, useRef, useState } from "react";
+
 import CardBerita from "./Components/CardBerita";
 import CardVideo from "./Components/CardVideoSection";
 import CarouselBerita from "./Components/CarouselBerita";
@@ -7,11 +8,37 @@ import CarouselBerita from "./Components/CarouselBerita";
 import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
 import { usePage } from "@inertiajs/react"; // <= ini penting
+import { fetchFeaturedBerita, fetchRecentBerita } from "@/api/berita";
 
 const Index = () => {
-    const { latestBerita, featuredBerita, videos } = usePage().props;
+    // const { latestBerita, featuredBerita, videos } = usePage().props;
+    const [latestBerita, setLatestBerita] = useState([]);
+    const [featuredBerita, setFeaturedBerita] = useState([]);
+    const [videos, setVideos] = useState([]);
+    const [loading, setLoading] = useState(false);
 
-    console.log(videos);
+    useEffect(() => {
+        setLoading(true);
+        const loadData = async () => {
+            try {
+                const [latestRes, featuredRes, videosRes] = await Promise.all([
+                    fetchRecentBerita(),
+                    fetchFeaturedBerita(),
+                    axios.get("/api/youtube-videos"),
+                ]);
+
+                setLatestBerita(latestRes.data);
+                setFeaturedBerita(featuredRes.data);
+                setVideos(videosRes.data.data);
+            } catch (error) {
+                console.error("Failed to fetch index data:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadData();
+    }, []);
 
     return (
         <GuestLayout>
@@ -32,7 +59,10 @@ const Index = () => {
 
                     {/* Content */}
 
-                    <CarouselBerita />
+                    <CarouselBerita
+                        featuredBerita={featuredBerita}
+                        latestBerita={latestBerita}
+                    />
                     <motion.div
                         variants={textVariant(0.2)}
                         initial="hidden"
@@ -40,17 +70,14 @@ const Index = () => {
                         viewport={{ once: true, amount: 0.25 }}
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto justify-items-center"
                     >
-                        {latestBerita.slice(0, 3).map((item) => (
+                        {latestBerita.map((item) => (
                             <CardBerita
                                 key={item.id}
-                                title={item.current_version.title}
-                                image={
-                                    "storage/" + item.current_version.thumbnail
-                                }
-                                excerpt={item.current_version.excerpt}
+                                title={item.title}
+                                image={`/storage/${item.thumbnail}`}
                                 date={item.publish_at}
                                 views={item.views}
-                                href={`/berita/${item.current_slug.slug}`}
+                                href={`/berita/${item.slug}`}
                             />
                         ))}
                     </motion.div>
@@ -77,14 +104,12 @@ const Index = () => {
                         {latestBerita.slice(3, 12).map((item) => (
                             <CardBerita
                                 key={item.id}
-                                title={item.current_version.title}
-                                image={
-                                    "storage/" + item.current_version.thumbnail
-                                }
-                                excerpt={item.current_version.excerpt}
+                                title={item.title}
+                                image={"storage/" + item.thumbnail}
+                                // excerpt={item.current_version.excerpt}
                                 date={item.publish_at}
                                 views={item.views}
-                                href={`/${item.current_slug.slug}`}
+                                href={`/berita/${item.slug}`}
                             />
                         ))}
                     </motion.div>

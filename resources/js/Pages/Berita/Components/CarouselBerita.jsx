@@ -17,10 +17,10 @@ const slideVariants = {
     }),
 };
 
-export default function CarouselBerita() {
-    const { featuredBerita, latestBerita } = usePage().props;
-    console.log("Featured berita:", featuredBerita);
-
+export default function CarouselBerita({
+    featuredBerita = null,
+    latestBerita = null,
+}) {
     // Kalau featured kosong, fallback ke latest
     const items =
         Array.isArray(featuredBerita) && featuredBerita.length > 0
@@ -71,8 +71,8 @@ export default function CarouselBerita() {
                 >
                     {/* Background Image */}
                     <img
-                        src={`/storage/${current.current_version.thumbnail}`}
-                        alt={current.current_version.title}
+                        src={`/storage/${current.thumbnail}`}
+                        alt={current.thumbnail_alt}
                         className="w-full h-full object-cover rounded-2xl"
                     />
 
@@ -80,13 +80,13 @@ export default function CarouselBerita() {
                     <div className="absolute inset-0 bg-black/50 flex items-center p-6 md:p-10 rounded-2xl">
                         <div className="max-w-xl text-white">
                             <h2 className="text-2xl md:text-4xl font-bold mb-3">
-                                {current.current_version.title}
+                                {current.title}
                             </h2>
-                            <p className="line-clamp-3 mb-5">
-                                {truncate(current.current_version.excerpt, 12)}
-                            </p>
+                            {/* <p className="line-clamp-3 mb-5">
+                                {truncate(current.excerpt, 12)}
+                            </p> */}
                             <a
-                                href={`/berita/${current.current_slug.slug}`}
+                                href={`/berita/${current.slug}`}
                                 className="inline-block bg-white text-black px-5 py-2 rounded-full font-semibold hover:bg-gray-200 transition"
                             >
                                 Selengkapnya
