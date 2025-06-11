@@ -11,15 +11,14 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('navigation_items', function (Blueprint $table) {
+        Schema::create('navigations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('navigation_id')->constrained()->onDelete('cascade');
             $table->string('label');
             $table->string('url')->nullable();
+            $table->unsignedSmallInteger('order')->default(0);
+            $table->foreignId('parent_id')->nullable()->constrained('navigations')->onDelete('cascade');
             $table->string('image')->nullable();
             $table->text('description')->nullable();
-            $table->unsignedBigInteger('parent_id')->nullable();
-            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }

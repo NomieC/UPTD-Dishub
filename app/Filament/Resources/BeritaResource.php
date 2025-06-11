@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use Carbon\Carbon;
 use Filament\Forms;
 use Filament\Tables;
 use App\Models\Berita;
@@ -254,7 +255,10 @@ class BeritaResource extends Resource
                 Tables\Columns\TextColumn::make('published_at')
                     ->dateTime()
                     ->sortable()
-                    ->timezone('Asia/Jakarta'),
+                    ->searchable()
+                    ->formatStateUsing(function ($state) {
+                        return Carbon::parse($state)->format('d M Y H:i') ?? 'Not Published';
+                    }),
                 Tables\Columns\TextColumn::make('deleted_at')
                     ->dateTime()
                     ->sortable()

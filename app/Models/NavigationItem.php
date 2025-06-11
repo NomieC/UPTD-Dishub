@@ -7,35 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class NavigationItem extends Model
 {
     protected $fillable = [
-        'label',
-        'url',
-        'image',
-        'description',
-        'order',
-        'navigation_id',
-        'parent_id',
+        'label', 'url', 'order', 'parent_id', 'image', 'description'
     ];
 
-    public function children()
-    {
-        return $this->hasMany(NavigationItem::class, 'parent_id')->orderBy('order');
-    }
 
     public function parent()
     {
-        return $this->belongsTo(NavigationItem::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
-
-    public function navigation()
-    {
-        return $this->belongsTo(Navigation::class);
-    }
-    protected static function booted()
-{
-    static::saving(function ($item) {
-        if ($item->parent_id && !$item->navigation_id) {
-            $item->navigation_id = optional($item->parent)->navigation_id;
-        }
-    });
-}
 }
