@@ -6,10 +6,10 @@ import { Link } from "@inertiajs/react";
 
 export default function GuestLayout({ children }) {
     return (
-        <div className="">
+        <div className="bg-gray-100 min-h-screen">
             <Navbar />
-            <main>{children}</main>
             <Whatsapp />
+            <main>{children}</main>
             <Footer />
         </div>
     );

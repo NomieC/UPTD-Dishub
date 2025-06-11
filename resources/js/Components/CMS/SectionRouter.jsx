@@ -1,18 +1,25 @@
-import HeaderA from './Header/HeaderA'
-import HeaderB from './Header/HeaderB'
-import HeaderC from './Header/HeaderC'
+//Hero imports
+import HeroDefault from './Hero/Default'
+import HeaderA from './Hero/HeaderA'
+import HeaderB from './Hero/HeaderB'
+import HeaderC from './Hero/HeaderC'
 
+//Feature imports
+import FeatureDefault from './Hero/Default'
 import FeatureA from './Feature/FeatureA'
 import FeatureB from './Feature/FeatureB'
 import FeatureC from './Feature/FeatureC'
 
+//Content imports
+import ContentDefault from './Hero/Default'
 import ContentA from './Content/ContentA'
 import ContentB from './Content/ContentB'
 import ContentC from './Content/ContentC'
 
 export default function SectionRouter({ type, variant, content }) {
-  if (type === 'header') {
+  if (type === 'hero') {
     switch (variant) {
+      case 'default': return <HeroDefault content={content} />
       case 'a': return <HeaderA content={content} />
       case 'b': return <HeaderB content={content} />
       case 'c': return <HeaderC content={content} />
@@ -22,6 +29,7 @@ export default function SectionRouter({ type, variant, content }) {
 
   if (type === 'feature') {
     switch (variant) {
+      case 'default': return <FeatureDefault content={content} />
       case 'a': return <FeatureA content={content} />
       case 'b': return <FeatureB content={content} />
       case 'c': return <FeatureC content={content} />
@@ -31,6 +39,7 @@ export default function SectionRouter({ type, variant, content }) {
 
   if (type === 'content') {
     switch (variant) {
+      case 'default': return <ContentDefault content={content} />
       case 'a': return <ContentA content={content} />
       case 'b': return <ContentB content={content} />
       case 'c': return <ContentC content={content} />
