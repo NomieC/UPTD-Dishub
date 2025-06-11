@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import GuestLayout from "@/Layouts/GuestLayout";
 
-const baganSegedeGedeAnjing1 = "/images/bagan-segede-gede-anjing-1.png";
+const baganSegedeGedeAnjing1 = "/images/Bagan dishub.png";
 const tentangKamiImage = "/images/gambar1.jpg";
 
 const milestoneImages = [
