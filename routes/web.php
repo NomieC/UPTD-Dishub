@@ -119,3 +119,8 @@ Route::get('/{slug}', function ($slug) {
     // 3. Kalau tidak ditemukan sama sekali
     abort(404, 'Halaman tidak ditemukan');
 });
+
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+});
