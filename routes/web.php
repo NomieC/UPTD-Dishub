@@ -8,14 +8,15 @@ use Illuminate\Foundation\Application;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
+use App\Services\NavService;
 
-// Route::get('/{slug}', [PublicPageController::class, 'show']);
+Route::get('/{slug}', [PublicPageController::class, 'show']);
 
-// Route::get('/{slug}', function ($slug) {
-//     return Inertia::render('Main_Page/Main_CMS', [
-//         'slug' => $slug,
-//     ]);
-// })->where('slug', '.*');
+Route::get('/{slug}', function ($slug) {
+    return Inertia::render('Main_Page/Main_CMS', [
+        'slug' => $slug,
+    ]);
+})->where('slug', '.*');
 
 Route::get('/', function () {
     $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
@@ -36,12 +37,12 @@ Route::get('/', function () {
         ->latest('published_at')
         ->get();
 
-    // return Inertia::render('Main_Page/Index', [
-    //     'latestBerita' => $data['latest'],
-    //     'featuredBerita' => $featuredBerita,
-    //     'laravelVersion' => Application::VERSION,
-    //     'phpVersion' => PHP_VERSION,
-    // ]);
+    return Inertia::render('Main_Page/Index', [
+        'latestBerita' => $data['latest'],
+        'featuredBerita' => $featuredBerita,
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
     return Inertia::render('Main_Page/Main_CMS', [
         'latestBerita' => $data['latest'],
         'featuredBerita' => $featuredBerita,
@@ -49,51 +50,10 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
-Route::get('/visimisi', function () {
-    return Inertia::render('VisiMisi/Index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-Route::get('/dokumentasi', function () {
-    return Inertia::render('Dokumentasi/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-
-Route::get('/tentangkami', function () {
-    return Inertia::render('TentangKami/Index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-
-Route::get('/bookir', function () {
-    return Inertia::render('Bookir/Index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-
-Route::get('/sop', function () {
-    return Inertia::render('Pelayanan/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
 
 
-Route::prefix('berita')->group(function () {
-    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
-    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
-});
-
-Route::get('/ppid', function () {
-    return Inertia::render('PpidSop/index', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+Route::get('/api/navlinks', function () {
+    return response()->json(NavService::getNavLinks());
 });
 
 
@@ -124,3 +84,39 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+use App\Models\Page;
+
+Route::get('/{slug}', function ($slug) {
+    // 1. Cek apakah slug ada di halaman CMS (prioritaskan CMS)
+    $page = Page::where('slug', $slug)
+        ->where('is_published', true)
+        ->where('status', 'published')
+        ->first();
+
+    if ($page) {
+        return Inertia::render('Main_Page/Main_CMS', [
+            'slug' => $slug,
+        ]);
+    }
+
+    // 2. Kalau tidak ada di CMS, cek ke halaman statis
+    $staticPages = [
+        'visi-misi' => 'VisiMisi/Index',
+        'bookir' => 'Bookir/Index',
+        'about-us' => 'TentangKami/Index',
+        'sop' => 'Pelayanan/Index',
+        'ppid' => 'PpidSop/Index',
+        'dokumentasi' => 'Dokumentasi/Index',
+    ];
+
+    if (array_key_exists($slug, $staticPages)) {
+        return Inertia::render($staticPages[$slug], [
+            'laravelVersion' => Application::VERSION,
+            'phpVersion' => PHP_VERSION,
+        ]);
+    }
+
+    // 3. Kalau tidak ditemukan sama sekali
+    abort(404, 'Halaman tidak ditemukan');
+});
