@@ -2,10 +2,6 @@
 
 namespace App\Providers;
 
-use App\Models\ArticleVersion;
-use App\Models\Berita;             // <-- Import your Berita model
-use App\Observers\ArticleObserver;
-use App\Observers\BeritaObserver;  // <-- Import your BeritaObserver
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Support\ServiceProvider;
@@ -29,9 +25,7 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array
      */
-    protected $observers = [
-        ArticleVersion::class => [ArticleObserver::class],
-    ];
+    protected $observers = [];
 
     /**
      * Register services.

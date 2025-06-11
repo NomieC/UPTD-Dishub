@@ -12,6 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Spatie\Permission\Models\Role;
 
 class UserResource extends Resource
 {
@@ -45,6 +46,16 @@ class UserResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
                     ->searchable(),
+                Tables\Columns\SelectColumn::make('role')
+                    ->label('Role')
+                    ->selectablePlaceholder(false)
+                    ->options(Role::pluck('name', 'name')->toArray()) // ['admin' => 'admin', 'editor' => 'editor']
+                    ->getStateUsing(function ($record) {
+                        return $record->roles->pluck('name')->first(); // get current role
+                    })
+                    ->afterStateUpdated(function ($state, $record) {
+                        $record->syncRoles([$state]); // assign selected role
+                    }),
                 Tables\Columns\TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),
