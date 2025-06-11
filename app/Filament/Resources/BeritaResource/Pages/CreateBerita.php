@@ -32,7 +32,6 @@ class CreateBerita extends CreateRecord
     {
         // Generate slug from title
         $data['slug'] = Str::slug($data['title']);
-        $$data['published_at'] = Carbon::parse($data['published_at'], 'Asia/Jakarta')->timezone('UTC');
 
         $data['content'] = collect($data['content'])->map(function ($block) {
             if ($block['type'] === 'paragraph') {
@@ -55,7 +54,10 @@ class CreateBerita extends CreateRecord
                     'slug' => $data['slug'],
                     'tags' => $data['tags'],
                     'is_featured' => $data['is_featured'] ?? false,
-                    'published_at' => $data['published_at']
+                    'published_at' => $data['published_at'],
+                    'status' => $data['published_at'] && now()->greaterThanOrEqualTo($data['published_at'])
+                        ? 'published'
+                        : 'draft',
                 ]);
 
                 // $berita->addSEO()->save();
@@ -100,18 +102,19 @@ class CreateBerita extends CreateRecord
 
         UpdateArticleSEOJob::dispatch($this->record);
 
-        if (isset($data['published_at']) && $data['published_at'] > now()) {
-            PublishScheduledArticleJob::dispatch($this->record->id)->delay($data['published_at']);
-        }
+        $title = $this->record->currentVersion->title;
+        $schedule = $this->submittedData['published_at'] ?? null;
 
-        dd('afterCreate triggered for berita ID: ' . $this->record->id);
+        Notification::make()
+            ->success()
+            ->title('Article has been scheduled to publish.')
+            ->body(`The article $title will be published on $schedule.`)
+            ->send();
+        // if (isset($schedule) && now()->greaterThan($schedule)) {
+        //     PublishScheduledArticleJob::dispatch($this->record->id)->delay($schedule);
+
+        // }
     }
-
-    protected function getRedirectUrl(): string
-    {
-        return static::getResource()::getUrl('index');
-    }
-
 
     protected function getSavedNotification(): ?Notification
     {
@@ -119,5 +122,10 @@ class CreateBerita extends CreateRecord
             ->success()
             ->title('Article created')
             ->body('The article has been created successfully.');
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return static::getResource()::getUrl('index');
     }
 }

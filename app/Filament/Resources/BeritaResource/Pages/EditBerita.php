@@ -43,9 +43,6 @@ class EditBerita extends EditRecord
         $berita = $this->record;
         $version = $berita->currentVersion; // assuming berita->currentVersion is defined
         $seo = $berita->seo;
-        $publishedAt = $berita->published_at
-            ? $berita->published_at->copy()->timezone('Asia/Jakarta')->format('Y-m-d H:i')
-            : null;
         return array_merge($data, [
             'title' => $version->title,
             'content' => json_decode($version->content ?? '[]', true),
@@ -55,7 +52,6 @@ class EditBerita extends EditRecord
             'seo.description' => $seo->description ?? '',
             'seo.author' => $seo->author ?? '',
             'seo.robots' => $seo->robots ?? '',
-            'published_at' => $publishedAt,
         ]);
     }
 
