@@ -1,4 +1,13 @@
+import { useState } from "react";
+import QRBookingPage from "./QRBookingPage"; // pastikan path-nya benar
+
 export default function PembayaranSuksesPage({ onBack }) {
+    const [showQR, setShowQR] = useState(false);
+
+    if (showQR) {
+        return <QRBookingPage onBack={() => setShowQR(false)} />;
+    }
+
     return (
         <div
             className="relative min-h-screen bg-cover bg-center flex items-center justify-center"
@@ -6,7 +15,6 @@ export default function PembayaranSuksesPage({ onBack }) {
         >
             <div className="absolute inset-0 bg-grey bg-opacity-50"></div>
 
-            {/* Tombol Back */}
             <button
                 onClick={onBack}
                 className="absolute top-4 left-4 bg-white bg-opacity-70 hover:bg-opacity-100 text-black px-4 py-2 rounded-md shadow-md"
@@ -23,7 +31,10 @@ export default function PembayaranSuksesPage({ onBack }) {
                     alt="Success"
                     className="w-48 h-48 mb-6"
                 />
-                <button className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-6 rounded-md">
+                <button
+                    onClick={() => setShowQR(true)}
+                    className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-6 rounded-md"
+                >
                     Tampilkan QR
                 </button>
             </div>
