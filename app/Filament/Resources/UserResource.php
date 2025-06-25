@@ -18,7 +18,7 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-user';
 
     public static function form(Form $form): Form
     {
@@ -35,6 +35,15 @@ class UserResource extends Resource
                     ->password()
                     ->required()
                     ->maxLength(255),
+                Forms\Components\Select::make('roles')
+                    ->multiple()
+                    ->relationship('roles', 'name')
+                    ->preload(),
+                // Forms\Components\Repeater::make('permissions')
+                //     ->label('Permissions (Inherited)')
+                //     ->disabled()
+                //     ->columns(2)
+                //     ->default(fn($record) => $record->getAllPermissions()->pluck('name'))
             ]);
     }
 
@@ -46,16 +55,16 @@ class UserResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
                     ->searchable(),
-                Tables\Columns\SelectColumn::make('role')
-                    ->label('Role')
-                    ->selectablePlaceholder(false)
-                    ->options(Role::pluck('name', 'name')->toArray()) // ['admin' => 'admin', 'editor' => 'editor']
-                    ->getStateUsing(function ($record) {
-                        return $record->roles->pluck('name')->first(); // get current role
-                    })
-                    ->afterStateUpdated(function ($state, $record) {
-                        $record->syncRoles([$state]); // assign selected role
-                    }),
+                // Tables\Columns\SelectColumn::make('role')
+                //     ->label('Role')
+                //     ->selectablePlaceholder(false)
+                //     ->options(Role::pluck('name', 'name')->toArray()) // ['admin' => 'admin', 'editor' => 'editor']
+                //     ->getStateUsing(function ($record) {
+                //         return $record->roles->pluck('name')->first(); // get current role
+                //     })
+                //     ->afterStateUpdated(function ($state, $record) {
+                //         $record->syncRoles([$state]); // assign selected role
+                //     }),
                 Tables\Columns\TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),

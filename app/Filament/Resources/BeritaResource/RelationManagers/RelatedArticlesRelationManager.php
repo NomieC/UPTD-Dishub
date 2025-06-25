@@ -70,8 +70,13 @@ class RelatedArticlesRelationManager extends RelationManager
                                 return Berita::with('currentVersion')
                                     ->published()
                                     ->where('id', '!=', $this->getOwnerRecord()->id)
-                                    ->whereHas('currentVersion', function ($q) use ($search) {
-                                        $q->where('title', 'ILIKE', "%{$search}%");
+                                    ->where(function ($query) use ($search) {
+                                        $query->whereHas('currentVersion', function ($q) use ($search) {
+                                            $q->where('title', 'ILIKE', "%{$search}%");
+                                        });
+
+                                        // Search in tags array if exists
+                                        $query->orWhereRaw("tags::text ILIKE ?", ["%{$search}%"]);
                                     })
                                     ->limit(20)
                                     ->get()

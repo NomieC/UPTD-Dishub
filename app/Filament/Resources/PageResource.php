@@ -16,7 +16,8 @@ class PageResource extends Resource
 {
     protected static ?string $model = Page::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-window';
+    protected static ?string $navigationGroup = 'Website';
     protected static ?string $navigationLabel = 'Pages';
     protected static ?string $pluralModelLabel = 'Pages';
     protected static ?string $modelLabel = 'Page';

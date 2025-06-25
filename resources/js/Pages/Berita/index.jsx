@@ -9,37 +9,8 @@ import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
 import { usePage } from "@inertiajs/react"; // <= ini penting
 import { fetchFeaturedBerita, fetchRecentBerita } from "@/api/berita";
-import { fetchFeaturedBerita, fetchRecentBerita } from "@/api/berita";
 
 const Index = () => {
-    // const { latestBerita, featuredBerita, videos } = usePage().props;
-    const [latestBerita, setLatestBerita] = useState([]);
-    const [featuredBerita, setFeaturedBerita] = useState([]);
-    const [videos, setVideos] = useState([]);
-    const [loading, setLoading] = useState(false);
-
-    useEffect(() => {
-        setLoading(true);
-        const loadData = async () => {
-            try {
-                const [latestRes, featuredRes, videosRes] = await Promise.all([
-                    fetchRecentBerita(),
-                    fetchFeaturedBerita(),
-                    axios.get("/api/youtube-videos"),
-                ]);
-
-                setLatestBerita(latestRes.data);
-                setFeaturedBerita(featuredRes.data);
-                setVideos(videosRes.data.data);
-            } catch (error) {
-                console.error("Failed to fetch index data:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        loadData();
-    }, []);
     // const { latestBerita, featuredBerita, videos } = usePage().props;
     const [latestBerita, setLatestBerita] = useState([]);
     const [featuredBerita, setFeaturedBerita] = useState([]);

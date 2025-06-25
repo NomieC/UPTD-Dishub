@@ -34,4 +34,14 @@ class Visit extends Model
             ->distinct('ip_address')
             ->count('ip_address');
     }
+
+    public function getGeoCityAttribute(): string
+    {
+        return geoip($this->ip_address)->city ?? '—';
+    }
+
+    public function getGeoCountryAttribute(): string
+    {
+        return geoip($this->ip_address)->country ?? '—';
+    }
 }

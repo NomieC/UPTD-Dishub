@@ -8,6 +8,15 @@ use Illuminate\Foundation\Application;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
+use Illuminate\Support\Facades\Artisan;
+
+Route::get('/test-backup', function () {
+    $pathToLaravel = 'C:\application\dishub\UPTD-Dishub';
+    $command = "cd \"$pathToLaravel\" && php artisan backup:run";
+    exec($command, $output, $exitCode);
+
+    return "<pre>Exit code: $exitCode\n" . implode("\n", $output) . "</pre>";
+});
 
 Route::get('/{slug}', [PublicPageController::class, 'show']);
 
@@ -103,9 +112,9 @@ Route::get('/{slug}', function ($slug) {
     $staticPages = [
         'visi-misi' => 'VisiMisi/Index',
         'bookir' => 'Bookir/Index',
-        'about-us' => 'TentangKami/Index',
-        'sop' => 'Pelayanan/Index',
-        'ppid' => 'PpidSop/Index',
+        'about-us' => 'TentangKami/index',
+        'sop' => 'Pelayanan/index',
+        'ppid' => 'PpidSop/index',
         'dokumentasi' => 'Dokumentasi/index',
     ];
 

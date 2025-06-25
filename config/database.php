@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'pgsql'),
 
     /*
     |--------------------------------------------------------------------------
@@ -95,6 +95,19 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => 'prefer',
+            'dump' => [
+                'dump_binary_path' => env('DB_DUMP_PATH', ''), // Leave empty to use system PATH
+                'use_single_transaction' => true,
+                'timeout' => 60, // 5 minutes
+                // 'exclude_tables' => [],
+                'add_extra_option' => '--verbose',
+                // 'socket' => '',
+                'port' => env('DB_PORT', '5432'),
+                'host' => env('DB_HOST', '127.0.0.1'),
+                'username' => env('DB_USERNAME', 'postgres'),
+                'password' => env('DB_PASSWORD', ''),
+                'database' => env('DB_DATABASE', 'laravel'),
+            ],
         ],
 
         'sqlsrv' => [

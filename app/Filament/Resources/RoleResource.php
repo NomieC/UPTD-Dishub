@@ -9,59 +9,63 @@ use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource as BaseRoleResource;
+use Illuminate\Support\Facades\Gate;
 
-class RoleResource extends Resource
+class RoleResource extends BaseRoleResource
 {
-    protected static ?string $model = Role::class;
-
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
-    public static function form(Form $form): Form
+    public static function canViewAny(): bool
     {
-        return $form
-            ->schema([
-                //
-            ]);
+        // Only allow users with a permission or role
+        return Gate::allows('manage roles');
     }
+    // protected static ?string $model = Role::class;
 
-    public static function table(Table $table): Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('name')->searchable(),
-                TextColumn::make('guard_name')
-                    ->label('Guard Name'),
-            ])
-            ->filters([
-                //
-            ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
-    }
+    // protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
-    }
+    // public static function form(Form $form): Form
+    // {
+    //     return $form
+    //         ->schema([
+    //             //
+    //         ]);
+    // }
 
-    public static function getPages(): array
-    {
-        return [
-            'index' => Pages\ListRoles::route('/'),
-            'create' => Pages\CreateRole::route('/create'),
-            'edit' => Pages\EditRole::route('/{record}/edit'),
-        ];
-    }
+    // public static function table(Table $table): Table
+    // {
+    //     return $table
+    //         ->columns([
+    //             //
+    //         ])
+    //         ->filters([
+    //             //
+    //         ])
+    //         ->actions([
+    //             Tables\Actions\EditAction::make(),
+    //         ])
+    //         ->bulkActions([
+    //             Tables\Actions\BulkActionGroup::make([
+    //                 Tables\Actions\DeleteBulkAction::make(),
+    //             ]),
+    //         ]);
+    // }
+
+    // public static function getRelations(): array
+    // {
+    //     return [
+    //         //
+    //     ];
+    // }
+
+    // public static function getPages(): array
+    // {
+    //     return [
+    //         'index' => Pages\ListRoles::route('/'),
+    //         'create' => Pages\CreateRole::route('/create'),
+    //         'edit' => Pages\EditRole::route('/{record}/edit'),
+    //     ];
+    // }
 }

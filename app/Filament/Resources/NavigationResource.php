@@ -19,49 +19,52 @@ class NavigationResource extends Resource
 {
     protected static ?string $model = Navigation::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Website';
+    protected static ?string $navigationLabel = 'Routings';
+
+    protected static ?string $navigationIcon = 'heroicon-m-square-3-stack-3d';
 
     public static function form(Form $form): Form
     {
         return $form->schema([
             Forms\Components\TextInput::make('label')
-                    ->required()
-                    ->label('Navigation Label'),
-                Forms\Components\TextInput::make('url')
-                    ->nullable()
-                    ->label('Navigation URL'),
-                Forms\Components\TextInput::make('order')
-                    ->numeric()
-                    ->default(0)
-                    ->label('Order'),
-                Forms\Components\FileUpload::make('image')
+                ->required()
+                ->label('Navigation Label'),
+            Forms\Components\TextInput::make('url')
+                ->nullable()
+                ->label('Navigation URL'),
+            Forms\Components\TextInput::make('order')
+                ->numeric()
+                ->default(0)
+                ->label('Order'),
+            Forms\Components\FileUpload::make('image')
                 ->disk('public') // Specify the disk where images will be stored
                 ->directory('navigations')
-                    ->nullable()
-                    ->label('Image'),
-                Forms\Components\Textarea::make('description')
-                    ->nullable()
-                    ->label('Description'),
+                ->nullable()
+                ->label('Image'),
+            Forms\Components\Textarea::make('description')
+                ->nullable()
+                ->label('Description'),
 
-    //         Repeater::make('items')
-    //             ->relationship('items')
-    //             ->schema([
-    //                 TextInput::make('label')->required(),
-    //                 TextInput::make('url')->required(),
-    //                 TextInput::make('order')->numeric()->default(0),
-    //                 Repeater::make('children')
-    //                     ->relationship('children')
-    //                     ->schema([
-    //                         TextInput::make('label')->required(),
-    //                         TextInput::make('url')->required(),
-    //                         TextInput::make('order')->numeric()->default(0),
-    //                     ])
-    //                     ->maxItems(4)
-    //                     ->defaultItems(0)
-    //                     ->collapsible()
-    //             ])
-    //             ->collapsible()
-    //             ->defaultItems(1),
+            //         Repeater::make('items')
+            //             ->relationship('items')
+            //             ->schema([
+            //                 TextInput::make('label')->required(),
+            //                 TextInput::make('url')->required(),
+            //                 TextInput::make('order')->numeric()->default(0),
+            //                 Repeater::make('children')
+            //                     ->relationship('children')
+            //                     ->schema([
+            //                         TextInput::make('label')->required(),
+            //                         TextInput::make('url')->required(),
+            //                         TextInput::make('order')->numeric()->default(0),
+            //                     ])
+            //                     ->maxItems(4)
+            //                     ->defaultItems(0)
+            //                     ->collapsible()
+            //             ])
+            //             ->collapsible()
+            //             ->defaultItems(1),
         ]);
     }
 

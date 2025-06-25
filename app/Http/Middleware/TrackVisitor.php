@@ -34,12 +34,15 @@ class TrackVisitor
                     // Check if we should log this visit for analytics
                     // (Log if no previous time, or if TTL has expired)
                     if (!$lastLoggedVisitTime || Carbon::parse($lastLoggedVisitTime)->addMinutes($visitSessionTTL)->isPast()) {
+                        $location = geoip()->getLocation($request->ip());
+
                         Visit::create([
                             'ip_address' => $this->anonymizeIp($request->ip()),
                             'url' => $request->fullUrl(),
                             'referrer' => $request->header('referer'),
                             'user_agent' => $userAgent,
                             'device' => $this->getDevice($agent),
+                            'location' => $location ? $location->city . ', ' . $location->country . ' ' . $location->postal_code : null,
                         ]);
                         Session::put($visitSessionKey, now()); // Update the session with current time
                     }
