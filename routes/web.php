@@ -18,13 +18,13 @@ Route::get('/test-backup', function () {
     return "<pre>Exit code: $exitCode\n" . implode("\n", $output) . "</pre>";
 });
 
-Route::get('/{slug}', [PublicPageController::class, 'show']);
+// Route::get('/{slug}', [PublicPageController::class, 'show']);
 
-Route::get('/{slug}', function ($slug) {
-    return Inertia::render('Main_Page/Main_CMS', [
-        'slug' => $slug,
-    ]);
-})->where('slug', '.*');
+// Route::get('/{slug}', function ($slug) {
+//     return Inertia::render('Main_Page/Main_CMS', [
+//         'slug' => $slug,
+//     ]);
+// })->where('slug', '.*');
 
 Route::prefix('berita')->group(function () {
     Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
@@ -118,13 +118,6 @@ Route::get('/sejarah', function () {
     ]);
 });
 
-// Route::get('/beritapage', function () {
-//     return Inertia::render('Berita/Berita', [
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//     ]);
-// });
-
 Route::get('/logindulubang', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
@@ -181,9 +174,4 @@ Route::get('/{slug}', function ($slug) {
 
     // 3. Kalau tidak ditemukan sama sekali
     abort(404, 'Halaman tidak ditemukan');
-});
-
-Route::prefix('berita')->group(function () {
-    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
-    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
 });

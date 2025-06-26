@@ -34,6 +34,7 @@ const Index = () => {
                 console.error("Failed to fetch index data:", error);
             } finally {
                 setLoading(false);
+                console.log(latestBerita, featuredBerita, videos);
             }
         };
 
