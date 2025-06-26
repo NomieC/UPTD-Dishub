@@ -17,8 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
-            \App\Http\Middleware\TrackVisitor::class
-        ]);
+            \App\Http\Middleware\TrackVisitor::class,
+            \App\Http\Middleware\TrustProxies::class,
+
+        ])
+            ->alias([
+                'GeoIP' => \Torann\GeoIP\Facades\GeoIP::class,
+            ]);
 
         //
     })
@@ -27,6 +32,11 @@ return Application::configure(basePath: dirname(__DIR__))
     })->withSchedule(function (Schedule $schedule) {
         $schedule->command('security:purge')
             ->dailyAt('01:00')
+            ->withoutOverlapping()
+            ->runInBackground();
+
+        $schedule->command('publish:berita')
+            ->everyMinute()
             ->withoutOverlapping()
             ->runInBackground();
     })->create();

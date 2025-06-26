@@ -8,50 +8,60 @@ use Jenssegers\Agent\Agent;
 use Symfony\Component\HttpFoundation\Response;
 use App\Models\Visit;
 use App\Models\SecurityLog;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Log; // Keep for security logging
+use Illuminate\Support\Facades\Session; // Import Session facade
+use Carbon\Carbon; // Import Carbon for easy date/time manipulation
 
 class TrackVisitor
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
 
         try {
-            // Only track GET requests
             if ($request->isMethod('get')) {
                 $userAgent = $request->header('User-Agent');
                 $agent = new Agent();
                 $agent->setUserAgent($userAgent);
 
-                // Skip bots, crawlers, and automated traffic
                 if (!$this->isBot($agent, $userAgent)) {
-                    // For analytics - store anonymized IP
-                    Visit::create([
-                        'ip_address' => $this->anonymizeIp($request->ip()),
-                        'url' => $request->fullUrl(),
-                        'referrer' => $request->header('referer'),
-                        'user_agent' => $userAgent,
-                        'device' => $this->getDevice($agent),
-                    ]);
+                    // --- Refined Visit Logging ---
+                    $visitSessionKey = 'last_visit_logged_at';
+                    $visitSessionTTL = 30; // Log a new "visit" if last one was more than 30 minutes ago
 
-                    // For security - log full IP with automatic purging
+                    $lastLoggedVisitTime = Session::get($visitSessionKey);
+
+                    // Check if we should log this visit for analytics
+                    // (Log if no previous time, or if TTL has expired)
+                    if (!$lastLoggedVisitTime || Carbon::parse($lastLoggedVisitTime)->addMinutes($visitSessionTTL)->isPast()) {
+                        $location = geoip()->getLocation($request->ip());
+
+                        Visit::create([
+                            'ip_address' => $this->anonymizeIp($request->ip()),
+                            'url' => $request->fullUrl(),
+                            'referrer' => $request->header('referer'),
+                            'user_agent' => $userAgent,
+                            'device' => $this->getDevice($agent),
+                            'location' => $location ? $location->city . ', ' . $location->country . ' ' . $location->postal_code : null,
+                        ]);
+                        Session::put($visitSessionKey, now()); // Update the session with current time
+                    }
+                    // --- End of Refined Visit Logging ---
+
+                    // --- Security Logging (keep as is for now, will be addressed in Phase 2) ---
+                    $isSuspicious = $this->detectSuspiciousActivity($request);
                     SecurityLog::create([
                         'ip_address' => $request->ip(),
                         'url' => $request->fullUrl(),
                         'user_agent' => $userAgent,
                         'method' => $request->method(),
-                        'is_suspicious' => $this->detectSuspiciousActivity($request),
-                        'notes' => $this->detectSuspiciousActivity($request) ? 'Potential suspicious activity detected' : null,
+                        'is_suspicious' => $isSuspicious,
+                        'notes' => $isSuspicious ? 'Potential suspicious activity detected' : null,
                     ]);
+                    // --- End of Security Logging ---
                 }
             }
         } catch (\Exception $e) {
-            // Log error but don't interrupt the user's request
             Log::error('Error in visitor tracking: ' . $e->getMessage(), [
                 'exception' => $e,
                 'url' => $request->fullUrl(),
@@ -61,9 +71,9 @@ class TrackVisitor
         return $response;
     }
 
-
-
-    private function getDevice(Agent $agent)
+    // ... [your existing private methods: getDevice, anonymizeIp, isBot, detectSuspiciousActivity] ...
+    // Ensure these methods are still present and correct.
+    private function getDevice(Agent $agent): string
     {
         if ($agent->isPhone()) {
             return 'phone';
@@ -76,33 +86,29 @@ class TrackVisitor
         }
     }
 
-    private function anonymizeIp($ip)
+    private function anonymizeIp(?string $ip): string
     {
         if (empty($ip)) {
             return '';
         }
-
-        // Check if it's IPv6
         if (strpos($ip, ':') !== false) {
-            // Keep first 4 blocks for IPv6, zero out the rest
             $ipv6Parts = explode(':', $ip);
             $preserved = array_slice($ipv6Parts, 0, 4);
-            $anonymized = array_merge($preserved, array_fill(0, 8 - count($preserved), '0000'));
-            return implode(':', $anonymized);
+            $anonymizedParts = array_pad($preserved, 8, '0000');
+            return implode(':', $anonymizedParts);
         } else {
-            // Keep first 3 octets for IPv4, zero out the last octet
             return preg_replace('/\.\d+$/', '.0', $ip);
         }
     }
 
-    private function isBot(Agent $agent, $userAgent)
+    private function isBot(Agent $agent, ?string $userAgent): bool
     {
-        // Use the Agent package's robot detection
         if ($agent->isRobot()) {
             return true;
         }
-
-        // Additional check for common bot keywords
+        if (empty($userAgent)) {
+            return false;
+        }
         $botKeywords = [
             'bot',
             'crawler',
@@ -111,49 +117,60 @@ class TrackVisitor
             'search',
             'archive',
             'monitoring',
-            'analytics',
             'http',
-            'facebook',
+            'facebookexternalhit',
             'netcraft',
-            'crawl'
+            'crawl',
+            'ahrefsbot',
+            'semrushbot',
+            'googlebot',
+            'bingbot',
+            'yandexbot',
+            'duckduckbot'
         ];
-
         $userAgentLower = strtolower($userAgent);
-
         foreach ($botKeywords as $keyword) {
             if (strpos($userAgentLower, $keyword) !== false) {
                 return true;
             }
         }
-
         return false;
     }
 
-    private function detectSuspiciousActivity(Request $request)
+    private function detectSuspiciousActivity(Request $request): bool
     {
-        // Example checks - customize based on your security needs
-        $suspicious = false;
-
-        // Check for SQL injection attempts
-        $sqlPatterns = ['SELECT ', 'UNION ', 'DROP ', 'OR 1=1', '--', ';--', ';'];
-        foreach ($sqlPatterns as $pattern) {
-            if (strpos(strtoupper($request->fullUrl()), $pattern) !== false) {
-                $suspicious = true;
-                break;
+        $inputStrings = [$request->getQueryString(), $request->getPathInfo()];
+        $sqlPatterns = [
+            'UNION\s+SELECT',
+            'DROP\s+TABLE',
+            'OR\s+1=1',
+            '\-\-',
+            ';--',
+            ';\s*(\w|\s)*\s*--',
+            'SLEEP\(',
+            'BENCHMARK\(',
+            'LOAD_FILE\(',
+            'OUTFILE',
+            'information_schema'
+        ];
+        foreach ($inputStrings as $input) {
+            if (empty($input)) continue;
+            foreach ($sqlPatterns as $pattern) {
+                if (preg_match('/' . $pattern . '/i', $input)) {
+                    return true;
+                }
             }
         }
-
-        // Check for suspicious query parameters
-        $suspiciousParams = ['eval', 'exec', 'system', 'passthru', 'shell'];
-        foreach ($suspiciousParams as $param) {
-            if ($request->has($param)) {
-                $suspicious = true;
-                break;
+        $suspiciousParams = ['eval\(', 'exec\(', 'system\(', 'passthru\(', 'shell_exec\(', 'base64_decode\(', 'phpinfo\('];
+        $allRequestData = $request->all();
+        foreach ($allRequestData as $key => $value) {
+            if (!is_string($value)) continue;
+            foreach ($suspiciousParams as $paramPattern) {
+                if (preg_match('/' . $paramPattern . '/i', $value)) {
+                    return true;
+                }
             }
         }
-
-        // Check for unusual or excessive request patterns (would need rate limiting implementation)
-
-        return $suspicious;
+        return false;
     }
 }

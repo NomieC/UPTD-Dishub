@@ -9,7 +9,7 @@ import {
 
 const Footer = () => {
     return (
-        <footer id="footer" className="bg-gray-200/50 backdrop-blur-lg text-black mt-10">
+        <footer id="footer" className="bg-gray-200/50 backdrop-blur-lg text-black">
             <div className="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-10 border-b border-gray-300">
                 {/* Kiri: Logo dan Kontak */}
                 <div>

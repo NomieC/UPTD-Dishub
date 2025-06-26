@@ -17,19 +17,19 @@ import ContentB from './Content/ContentB'
 import ContentC from './Content/ContentC'
 
 export default function SectionRouter({ type, variant, content }) {
-  if (type === 'Hero') {
+  if (type === 'hero') {
     switch (variant) {
-      case 'default Hero': return <HeroDefault content={content} />
-      case 'Background Image': return <HeaderA content={content} />
-      case 'Slider Background Image': return <HeaderB content={content} />
-      case 'Blank': return <HeaderC content={content} />
+      case 'default': return <HeroDefault content={content} />
+      case 'a': return <HeaderA content={content} />
+      case 'b': return <HeaderB content={content} />
+      case 'c': return <HeaderC content={content} />
       default: return null
     }
   }
 
   if (type === 'feature') {
     switch (variant) {
-      case 'default Feature': return <FeatureDefault content={content} />
+      case 'default': return <FeatureDefault content={content} />
       case 'a': return <FeatureA content={content} />
       case 'b': return <FeatureB content={content} />
       case 'c': return <FeatureC content={content} />
@@ -39,8 +39,8 @@ export default function SectionRouter({ type, variant, content }) {
 
   if (type === 'content') {
     switch (variant) {
-      case 'default Content': return <ContentDefault content={content} />
-      case 'Grid Content': return <ContentA content={content} />
+      case 'default': return <ContentDefault content={content} />
+      case 'a': return <ContentA content={content} />
       case 'b': return <ContentB content={content} />
       case 'c': return <ContentC content={content} />
       default: return null

@@ -3,17 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\YoutubeResource\Pages;
-use App\Filament\Resources\YoutubeResource\RelationManagers;
 use App\Models\Youtube;
-use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\ViewField;
 use App\Forms\Components\YoutubePreview;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\SelectColumn;
@@ -25,6 +20,8 @@ class YoutubeResource extends Resource
     protected static ?string $model = Youtube::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Content';
+    protected static ?string $navigationLabel = 'Video';
 
     public static function form(Form $form): Form
     {
@@ -74,7 +71,7 @@ class YoutubeResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('title'),
+                TextColumn::make('title')->limit(50),
                 ImageColumn::make('thumbnail_url')->label('Thumbnail'),
                 TextColumn::make('published_at')
                     ->sortable()
