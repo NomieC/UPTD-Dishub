@@ -5,30 +5,41 @@ import PembayaranPage from "./PembayaranPage";
 import PembayaranSuksesPage from "./PembayaranSuksesPage";
 
 export default function MainComponent() {
-    const [page, setPage] = useState("bookir"); // halaman awal
+    const [pageStack, setPageStack] = useState(["bookir"]); // menggunakan stack
+
+    const currentPage = pageStack[pageStack.length - 1];
+
+    const goToNext = (nextPage) => {
+        setPageStack([...pageStack, nextPage]);
+    };
+
+    const goBack = () => {
+        if (pageStack.length > 1) {
+            setPageStack(pageStack.slice(0, -1));
+        } else {
+            console.log("Tidak ada halaman sebelumnya");
+        }
+    };
 
     return (
         <>
-            {page === "bookir" && (
-                <BookirPage
-                    onNext={() => setPage("daftar")}
-                    onBack={() => console.log("Tidak ada halaman sebelumnya")}
-                />
+            {currentPage === "bookir" && (
+                <BookirPage onNext={() => goToNext("daftar")} onBack={goBack} />
             )}
-            {page === "daftar" && (
+            {currentPage === "daftar" && (
                 <DaftarPage
-                    onNext={() => setPage("pembayaran")}
-                    onBack={() => setPage("bookir")}
+                    onNext={() => goToNext("pembayaran")}
+                    onBack={goBack}
                 />
             )}
-            {page === "pembayaran" && (
+            {currentPage === "pembayaran" && (
                 <PembayaranPage
-                    onNext={() => setPage("sukses")}
-                    onBack={() => setPage("daftar")}
+                    onNext={() => goToNext("sukses")}
+                    onBack={goBack}
                 />
             )}
-            {page === "sukses" && (
-                <PembayaranSuksesPage onBack={() => setPage("pembayaran")} />
+            {currentPage === "sukses" && (
+                <PembayaranSuksesPage onBack={goBack} />
             )}
         </>
     );

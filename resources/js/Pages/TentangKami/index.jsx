@@ -131,20 +131,22 @@ const TentangKamiFixed = () => {
                     <h2 className="inline-block bg-white text-gray-900 text-2xl font-semibold px-4 py-2 rounded-md shadow-md -mb-4 relative z-10">
                         Komitmen Pelayanan
                     </h2>
-                    <div className="relative bg-white text-black mt-6 py-10 px-8 rounded-2xl shadow-lg text-left leading-relaxed border-2 border-gray-200">
-                        <p>
-                            Dinas Perhubungan Tangerang Selatan berupaya
-                            memberikan pelayanan terbaik kepada masyarakat
-                            dengan mengutamakan transparansi, akuntabilitas, dan
-                            responsivitas.
-                        </p>
-                        <p className="mt-4">
-                            Melalui dedikasi dan kerja keras, Dinas Perhubungan
-                            Tangerang Selatan terus berinovasi untuk
-                            menghadirkan solusi transportasi yang dapat
-                            mendukung perkembangan Tangerang Selatan secara
-                            regional dan nasional.
-                        </p>
+                    <div className="relative group mt-6">
+                        <div className="bg-white text-black py-10 px-8 rounded-2xl shadow-lg text-left leading-relaxed border-2 border-gray-200 transition-all duration-300 transform group-hover:scale-105 group-hover:z-20 group-hover:shadow-2xl">
+                            <p>
+                                Dinas Perhubungan Tangerang Selatan berupaya
+                                memberikan pelayanan terbaik kepada masyarakat
+                                dengan mengutamakan transparansi, akuntabilitas,
+                                dan responsivitas.
+                            </p>
+                            <p className="mt-4">
+                                Melalui dedikasi dan kerja keras, Dinas
+                                Perhubungan Tangerang Selatan terus berinovasi
+                                untuk menghadirkan solusi transportasi yang
+                                dapat mendukung perkembangan Tangerang Selatan
+                                secara regional dan nasional.
+                            </p>
+                        </div>
                     </div>
                 </div>
 

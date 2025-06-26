@@ -13,6 +13,7 @@ export default function DaftarPage({ onNext, onBack }) {
             >
                 ← Back
             </button>
+
             <div className="relative flex items-center justify-center min-h-screen px-6">
                 <div className="bg-white bg-opacity-30 backdrop-blur-md p-8 rounded-xl shadow-lg w-full max-w-md border border-white/20">
                     <h2 className="text-2xl font-bold text-center mb-6 text-white">
