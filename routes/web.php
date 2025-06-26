@@ -9,6 +9,10 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
 
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+});
 Route::get('/{slug}', [PublicPageController::class, 'show']);
 
 Route::get('/{slug}', function ($slug) {
@@ -17,10 +21,6 @@ Route::get('/{slug}', function ($slug) {
     ]);
 })->where('slug', '.*');
 
-Route::prefix('berita')->group(function () {
-    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
-    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
-});
 
 Route::get('/', function () {
     $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
