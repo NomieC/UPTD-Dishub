@@ -2,15 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Database\Eloquent\Model;
+use RalphJSmit\Laravel\SEO\Support\HasSEO;
+use RalphJSmit\Laravel\SEO\Support\SEOData;
+use RalphJSmit\Laravel\SEO\SchemaCollection;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Berita extends Model
 {
-    use HasFactory, SoftDeletes, HasUuids;
+    use HasFactory, SoftDeletes, HasUuids, HasSEO;
 
 
     protected $table = 'berita';
@@ -42,7 +46,6 @@ class Berita extends Model
      * @var array
      */
     protected $fillable = [
-        'slug',
         'status',
         'is_featured',
         'published_at',
@@ -62,7 +65,6 @@ class Berita extends Model
         'published_at' => 'datetime',
         'deleted_at' => 'datetime',
         'tags' => 'array',
-        'views' => 'integer',
     ];
 
     /**
@@ -114,9 +116,14 @@ class Berita extends Model
     /**
      * Get the slug history for the article.
      */
-    public function slugHistory()
+    public function slugs()
     {
-        return $this->hasMany(BeritaSlugHistory::class);
+        return $this->hasMany(BeritaSlug::class);
+    }
+
+    public function currentSlug()
+    {
+        return $this->hasOne(BeritaSlug::class)->where('is_current', true);
     }
 
     /**
@@ -190,15 +197,88 @@ class Berita extends Model
      */
     public function recordView($request)
     {
-        $this->increment('views');
+        Log::info("Inside recordView, berita ID: " . $this->id);
 
-        return ArticleAccessLog::create([
-            'article_id' => $this->id,
+        $articleLog = ArticleAccessLog::create([
+            'berita_id' => $this->id,
             'ip_address' => $request->ip(),
-            'user_agent' => $request->userAgent(),
-            'referrer' => $request->header('referer'),
+            'user_agent' => substr($request->userAgent() ?? '', 0, 1024),
+            'referer' => $request->header('referer'),
             // 'user_id' => auth()->id(),
             'session_id' => session()->getId(),
+            'accessed_at' => now(),
         ]);
+
+        $this->increment('views');
+
+        return $articleLog;
+    }
+
+    public function relatedArticles()
+    {
+        return $this->belongsToMany(Berita::class, 'related_articles', 'article_id', 'related_article_id')
+            ->with(['currentVersion']) // Eager load here
+            ->withPivot('score')
+            ->published();
+    }
+
+    public function relatedToThis()
+    {
+        return $this->belongsToMany(Berita::class, 'related_articles', 'related_article_id', 'article_id')
+            ->withPivot('score');
+    }
+
+    public function getDynamicSEOData(): SEOData
+    {
+        $seo = $this->seo;
+
+        $schema = $seo?->schema;
+        if (!$schema) {
+            $schemaArray = $this->generateSchema();
+            // Wrap array in SchemaCollection
+            $schema = new SchemaCollection($schemaArray);
+        }
+
+        return new SEOData(
+            title: $seo?->title ? $seo->title : $this->currentVersion->title,
+            description: $seo?->description ? $seo->description : $this->currentVersion->excerpt,
+            image: $seo?->image ? $seo->image : url('/storage/' . $this->currentVersion->thumbnail),
+            canonical_url: $seo?->canonical_url ? $seo?->canonical_url : url('/berita/' . $this->currentSlug->slug),
+            openGraphTitle: $seo?->openGraphTitle ?? $seo?->title ?? $this->currentVersion->title,
+            type: 'article',
+            author: $seo?->author ?? $this->currentVersion->author ?? null,
+            robots: $seo?->robots ?? 'index,follow',
+            published_time: $this->published_at,
+            schema: $schema,
+        );
+    }
+
+    public function generateSchema(): array
+    {
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'NewsArticle',
+            'mainEntityOfPage' => [
+                '@type' => 'WebPage',
+                '@id' => url('/berita/' . $this->currentSlug->slug),
+            ],
+            'headline' => $this->currentVersion->title,
+            'description' => $this->seo->description,
+            'image' => url('/storage/' . $this->currentVersion->thumbnail),
+            'author' => [
+                '@type' => 'Person',
+                'name' => $this->currentVersion->author ?? $this->seo->author ?? 'Dinas Perhubungan Kota Tangerang Selatan',
+            ],
+            'datePublished' => $this->published_at?->toIso8601String(),
+            'dateModified' => $this->updated_at?->toIso8601String(),
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => 'Dinas Perhubungan Kota Tangerang Selatan',
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => asset('images/Logo.png'),
+                ],
+            ]
+        ];
     }
 }

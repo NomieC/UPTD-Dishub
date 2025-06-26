@@ -6,9 +6,12 @@ import { fadeIn, textVariant } from "@/motion";
 const CardVideoSection = ({ videos }) => {
     if (videos.length === 0) return null;
 
-    const mainVideo = videos[0];
-    const sideVideos = videos.slice(1);
+    // console.log("CardVideoSection Videos:", videos);
+    const mainVideo = videos.find((video) => video.news_priority === 1);
+    const sideVideos = videos.filter((video) => video.news_priority === 2);
 
+    // console.log("Main Video:", mainVideo);
+    // console.log("Side Videos:", sideVideos);
     return (
         <div className="w-full px-4 md:px-12 my-12 px-32 mx-auto">
             <h2 className="text-xl font-bold mb-4">📺 Latest Videos</h2>
@@ -47,7 +50,7 @@ const CardVideoSection = ({ videos }) => {
                             description={video.description}
                             onClick={() =>
                                 window.open(
-                                    `https://www.youtube.com/watch?v=${video.youtubeId}`,
+                                    `https://www.youtube.com/watch?v=${video.video_id}`,
                                     "_blank"
                                 )
                             }

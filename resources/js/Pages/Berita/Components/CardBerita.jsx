@@ -9,14 +9,17 @@ const formatViews = (num) => {
     return num.toString();
 };
 
-const CardBerita = ({ image, title, excerpt, date, href, views }) => {
+const CardBerita = ({ image, title, date, href, views }) => {
     return (
         <motion.div
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="max-w-sm w-full"
         >
-            <Link href={href} className="block bg-white/70 backdrop-blur-lg rounded-2xl shadow-md hover:shadow-xl overflow-hidden transition-all duration-300">
+            <Link
+                href={href}
+                className="block bg-white/70 backdrop-blur-lg rounded-2xl shadow-md hover:shadow-xl overflow-hidden transition-all duration-300"
+            >
                 <img
                     src={image}
                     alt={title}
@@ -26,9 +29,9 @@ const CardBerita = ({ image, title, excerpt, date, href, views }) => {
                     <h2 className="text-base font-bold mb-1 line-clamp-2 text-gray-800">
                         {title}
                     </h2>
-                    <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+                    {/* <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                         {excerpt}
-                    </p>
+                    </p> */}
                     <div className="flex justify-between items-center mt-auto text-xs text-gray-500">
                         <span>{date}</span>
                         <span>{formatViews(views)} views</span>

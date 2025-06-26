@@ -7,13 +7,29 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "althinect/filament-spatie-roles-permissions": "^2.3",
+        "awcodes/filament-curator": "^3.7",
         "filament/filament": "^3.3",
+        "geoip2/geoip2": "~2.0",
+        "google/apiclient": "^2.18",
         "inertiajs/inertia-laravel": "^2.0",
         "jenssegers/agent": "^2.6",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
-        "tightenco/ziggy": "^2.0"
+        "mews/purifier": "^3.4",
+        "pboivin/filament-peek": "^2.4",
+        "predis/predis": "2.0",
+        "prism-php/prism": "^0.68.0",
+        "ralphjsmit/laravel-filament-seo": "^1.5",
+        "ralphjsmit/laravel-seo": "^1.7",
+        "rappasoft/laravel-authentication-log": "^5.0",
+        "shuvroroy/filament-spatie-laravel-backup": "^2.2",
+        "spatie/laravel-medialibrary": "^11.13",
+        "spatie/laravel-permission": "^6.19",
+        "tapp/filament-authentication-log": "4.0",
+        "tightenco/ziggy": "^2.0",
+        "torann/geoip": "^3.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -31,7 +47,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Helpers/SchemaHelper.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

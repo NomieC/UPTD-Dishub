@@ -2,34 +2,47 @@
 
 namespace App\Filament\Resources\BeritaResource\Pages;
 
-use App\Filament\Resources\BeritaResource;
-use App\Models\ArticleVersion;
-use Filament\Actions;
-use Filament\Resources\Pages\CreateRecord;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Log;
-use Filament\Notifications\Notification;
-use App\Models\Berita;
-use App\Models\SeoMetadata;
 use Exception;
-use Illuminate\Support\Facades\Auth;
+use Throwable;
+use Carbon\Carbon;
+use Filament\Actions;
+use App\Models\Berita;
+use App\Models\BeritaSlug;
 use Illuminate\Support\Str;
+use App\Models\ArticleVersion;
+use App\Jobs\UpdateArticleSEOJob;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Mews\Purifier\Facades\Purifier;
+use Filament\Support\Exceptions\Halt;
+use Illuminate\Database\Eloquent\Model;
+use App\Jobs\PublishScheduledArticleJob;
+use Filament\Notifications\Notification;
+use App\Filament\Resources\BeritaResource;
+use Filament\Resources\Pages\CreateRecord;
+use App\Console\Commands\PublishScheduledBerita;
 
 class CreateBerita extends CreateRecord
 {
     protected static string $resource = BeritaResource::class;
 
+    protected array $submittedData = [];
+
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         // Generate slug from title
-        $data['slug'] = Str::slug(Str::limit($data['title'], 70));
+        $data['slug'] = Str::slug($data['title']);
 
-        if (empty($data['published_at'])) {
-            $data['published_at'] = now();
-        }
+        $data['content'] = collect($data['content'])->map(function ($block) {
+            if ($block['type'] === 'paragraph') {
+                $block['data']['content'] = Purifier::clean($block['data']['content'], [
+                    'HTML.Allowed' => 'p,b,strong,i,em,u,a[href],ul,ol,li,h1,h2,h3,blockquote,br',
+                ]);
+            }
+            return $block;
+        })->toArray();
 
-
+        $this->submittedData = $data;
         return $data;
     }
 
@@ -41,73 +54,66 @@ class CreateBerita extends CreateRecord
                     'slug' => $data['slug'],
                     'tags' => $data['tags'],
                     'is_featured' => $data['is_featured'] ?? false,
-                    'published_at' => $data['published_at']
+                    'published_at' => $data['published_at'],
+                    'status' => $data['published_at'] && now()->greaterThanOrEqualTo($data['published_at'])
+                        ? 'published'
+                        : 'draft',
                 ]);
+
+                // $berita->addSEO()->save();
 
                 $version = ArticleVersion::create([
                     'berita_id' => $berita->id,
                     'title' => $data['title'],
-                    'excerpt' => $data['excerpt'],
-                    'content' => $data['content'],
+                    'content' => json_encode($data['content']),
                     'thumbnail' => $data['thumbnail'],
+                    'thumbnail_alt' => $data['thumbnail_alt'],
                     'version_number' => 1,
                 ]);
 
                 $berita->current_version_id = $version->id;
                 $berita->save();
 
-                $plainTextContent = strip_tags($data['content']);
-
-                $seo_metadata = SeoMetadata::create([
-                    'berita_version_id' => $version->id,
-                    'meta_title' => Str::limit($data['title'], 60),
-                    'meta_description' => Str::limit($data['excerpt'], 150),
-                    'meta_keywords' => $this->generateKeywords($plainTextContent),
-                    'og_title' => Str::limit($data['title'], 70),
-                    'og_description' => Str::limit($data['excerpt'], 160),
-                    'og_image' => $data['thumbnail'],
-                    'canonical_url' => url('/article/' . $berita->slug),
+                BeritaSlug::create([
+                    'berita_id' => $berita->id,
+                    'slug' => $data['slug'],
+                    'is_current' => true,
+                    'created_at' => now(),
                 ]);
-
-                Log::debug('Created Berita:', ['berita' => $berita]);
-
 
                 return $berita;
             });
-        } catch (Exception $e) {
-            // Log the exception
-            Log::error('Failed to create berita: ' . $e->getMessage());
+        } catch (Throwable $e) {
+            // Log full error for developers
+            Log::error('Article creation failed', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'data' => $data,
+            ]);
 
-            // Re-throw a more specific exception
-            throw new \Exception('Error creating article: ' . $e->getMessage());
+
+            // Rethrow a clean error (can also use custom exceptions)
+            throw new Halt(); // ← this cleanly halts the process
         }
     }
 
-    protected function generateKeywords(string $content): string
+    protected function afterCreate(): void
     {
-        // Extract important words from content
-        $words = str_word_count($content, 1);
-        $words = array_filter($words, function ($word) {
-            return strlen($word) > 3; // Filter out short words
-        });
 
-        // Remove common words (this is a simple implementation - could be enhanced)
-        $commonWords = ['this', 'that', 'then', 'than', 'they', 'them', 'their', 'there', 'these', 'those', 'with', 'from', 'have', 'were', 'what', 'when', 'where', 'which'];
-        $words = array_diff($words, $commonWords);
+        UpdateArticleSEOJob::dispatch($this->record);
 
-        // Get most frequent words
-        $wordCounts = array_count_values($words);
-        arsort($wordCounts);
+        $title = $this->record->currentVersion->title;
+        $schedule = $this->submittedData['published_at'] ?? null;
 
-        // Take top 5-7 keywords
-        $keywords = array_slice(array_keys($wordCounts), 0, 6);
+        Notification::make()
+            ->success()
+            ->title('Article has been scheduled to publish.')
+            ->body(`The article $title will be published on $schedule.`)
+            ->send();
+        // if (isset($schedule) && now()->greaterThan($schedule)) {
+        //     PublishScheduledArticleJob::dispatch($this->record->id)->delay($schedule);
 
-        return implode(', ', $keywords);
-    }
-
-    protected function getRedirectUrl(): string
-    {
-        return static::getResource()::getUrl('index');
+        // }
     }
 
     protected function getSavedNotification(): ?Notification
@@ -116,5 +122,10 @@ class CreateBerita extends CreateRecord
             ->success()
             ->title('Article created')
             ->body('The article has been created successfully.');
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return static::getResource()::getUrl('index');
     }
 }
