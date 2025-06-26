@@ -1,8 +1,8 @@
 import { useState } from "react";
-import BookirPage from "./components/BookirPage";
-import DaftarPage from "./components/DaftarPage";
-import PembayaranPage from "./components/PembayaranPage";
-import PembayaranSuksesPage from "./components/PembayaranSuksesPage";
+import BookirPage from "./Components/BookirPage";
+import DaftarPage from "./Components/DaftarPage";
+import PembayaranPage from "./Components/PembayaranPage";
+import PembayaranSuksesPage from "./Components/PembayaranSuksesPage";
 
 export default function Index() {
     const [currentPage, setCurrentPage] = useState("landing");
