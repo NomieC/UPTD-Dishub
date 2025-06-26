@@ -6,9 +6,9 @@ const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
 
     const defaultMenu = [
-        { name: "Beranda", link: "/" },
-        { name: "Berita", link: "/berita" },
-        { name: "Tentang Kami", link: "/tentangkami" },
+        { label: "Beranda", link: "/" },
+        { label: "Berita", link: "/berita" },
+        { label: "Tentang Kami", link: "/tentangkami" },
     ];
 
     useEffect(() => {
@@ -17,27 +17,47 @@ const Navbar = () => {
         };
         window.addEventListener("scroll", handleScroll);
 
+        const defaultMenu = [
+            { label: "Beranda", link: "/", order: 0 },
+            { label: "Berita", link: "/berita", order: 1 },
+            { label: "Tentang Kami", link: "/tentangkami", order: 2 },
+        ];
+
         fetch("/api/navlinks")
             .then((res) => res.json())
             .then((data) => {
+                let dynamicItems = [];
+
                 if (Array.isArray(data) && data.length > 0) {
-                    const merged = [...defaultMenu];
-
-                    data.forEach((item) => {
-                        const index = merged.findIndex(
-                            (d) => d.name === item.name
-                        );
-                        if (index !== -1) {
-                            merged[index] = item;
-                        } else {
-                            merged.push(item);
-                        }
-                    });
-
-                    setMenuItems(merged);
-                } else {
-                    setMenuItems(defaultMenu);
+                    dynamicItems = data.map((item) => ({
+                        label: item.label,
+                        link: item.url || "#",
+                        image: item.image,
+                        description: item.description,
+                        order: item.order ?? 999,
+                        sub_navigations: (item.sub_navigations || [])
+                            .sort((a, b) => a.order - b.order)
+                            .map((sub) => ({
+                                title: sub.label,
+                                link: sub.url || "#",
+                                image: sub.image,
+                                description: sub.description,
+                            })),
+                    }));
                 }
+
+                // Merge default and dynamic by label (dynamic overrides static)
+                const labelMap = new Map();
+                [...defaultMenu, ...dynamicItems].forEach((item) => {
+                    labelMap.set(item.label, item); // later one overrides earlier
+                });
+
+                // Convert map to array and sort by order
+                const merged = Array.from(labelMap.values()).sort(
+                    (a, b) => a.order - b.order
+                );
+
+                setMenuItems(merged);
             })
             .catch(() => {
                 setMenuItems(defaultMenu);
