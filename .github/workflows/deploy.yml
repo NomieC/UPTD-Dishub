@@ -10,22 +10,32 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Get your code
-      - name: Checkout code
+      # 1. Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v3
 
-      # 2. Setup Node.js (for Inertia/Vite)
+      # 2. Set up PHP
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      # 3. Install PHP dependencies (required for Filament, Laravel, etc.)
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      # 4. Set up Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 20 # ← upgrade to match react-router requirements
 
-      # 3. Install and build frontend assets (Vite)
+      # 5. Install and build frontend assets (Vite)
       - name: Build frontend (npm run build)
         run: |
           npm ci
           npm run build
 
-      # 4. Tell Render to deploy
+      # 6. Trigger deployment to Render
       - name: Deploy to Render
         run: curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
