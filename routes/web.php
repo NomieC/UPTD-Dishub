@@ -56,14 +56,67 @@ Route::get('/', function () {
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-    return Inertia::render('Main_Page/Main_CMS', [
-        'latestBerita' => $data['latest'],
-        'featuredBerita' => $featuredBerita,
+
+    //     return Inertia::render('Main_Page/Main_CMS', [
+    //         'latestBerita' => $data['latest'],
+    //         'featuredBerita' => $featuredBerita,
+    //         'laravelVersion' => Application::VERSION,
+    //         'phpVersion' => PHP_VERSION,
+    //     ]);
+});
+Route::get('/visimisi', function () {
+    return Inertia::render('VisiMisi/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+Route::get('/dokumentasi', function () {
+    return Inertia::render('Dokumentasi/index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
 });
 
+Route::get('/tentangkami', function () {
+    return Inertia::render('TentangKami/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+Route::get('/bookir', function () {
+    return Inertia::render('Bookir/Index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+Route::get('/sop', function () {
+    return Inertia::render('Pelayanan/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+
+Route::prefix('berita')->group(function () {
+    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
+    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
+});
+
+Route::get('/ppid', function () {
+    return Inertia::render('PpidSop/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+Route::get('/sejarah', function () {
+    return Inertia::render('Sejarah/index', [
+        'laravelVersion' => Application::VERSION,
+        'phpVersion' => PHP_VERSION,
+    ]);
+});
 
 // Route::get('/beritapage', function () {
 //     return Inertia::render('Berita/Berita', [
