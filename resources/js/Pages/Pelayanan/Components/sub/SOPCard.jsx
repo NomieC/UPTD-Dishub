@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "@/motion";
-import { useScrollDirection } from "@/hooks/useScrollDirection";
+import { useScrollDirection } from "@/Hooks/useScrollDirection";
 
 const SOPCard = ({ title, content, image }) => {
     const scrollDir = useScrollDirection(); // "up" or "down"
