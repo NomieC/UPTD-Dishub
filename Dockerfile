@@ -16,6 +16,8 @@ WORKDIR /var/www/html
 
 # Copy project files
 COPY . .
+ADD vite.config.js /var/www/html/vite.config.js
+ADD resources/js/app.jsx /var/www/html/resources/js/app.jsx
 
 # Install PHP dependencies
 RUN composer install --no-interaction --optimize-autoloader
