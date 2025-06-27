@@ -24,8 +24,17 @@ RUN composer install --no-interaction --optimize-autoloader
 RUN npm install && npm run build
 RUN ls -lah public/build
 
+RUN echo "🔍 Listing build output..." && ls -lah public/build
+RUN echo "📄 Checking for manifest.json..." && cat public/build/manifest.json || echo "❌ No manifest found"
+
+RUN php artisan config:clear
+RUN php artisan route:clear
+RUN php artisan view:clear
+
 # Laravel optimizations
-RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
+# RUN php artisan config:cache
+# RUN php artisan route:cache
+# RUN php artisan view:cache
 
 # Permissions
 RUN chown -R www-data:www-data storage bootstrap/cache
