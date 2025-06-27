@@ -18,6 +18,16 @@ Route::get('/test-backup', function () {
     return "<pre>Exit code: $exitCode\n" . implode("\n", $output) . "</pre>";
 });
 
+Route::get('/debug-manifest', function () {
+    $path = public_path('build/manifest.json');
+
+    if (!file_exists($path)) {
+        return response("Manifest not found at: $path", 500);
+    }
+
+    return response()->file($path);
+});
+
 // Route::get('/{slug}', [PublicPageController::class, 'show']);
 
 // Route::get('/{slug}', function ($slug) {
