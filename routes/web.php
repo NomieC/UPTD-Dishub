@@ -22,7 +22,7 @@ Route::get('/debug-manifest', function () {
     $path = public_path('build/manifest.json');
 
     if (!file_exists($path)) {
-        return response("Manifest not found at: $path", 500);
+        return response("❌ Manifest not found at: $path", 500);
     }
 
     return response()->file($path);
