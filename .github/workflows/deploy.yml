@@ -1,4 +1,4 @@
-name: Deploy Laravel Inertia App to Render
+name: Deploy Laravel App to Railway
 
 on:
   push:
@@ -10,32 +10,39 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout code
-      - name: Checkout repository
+      - name: 📥 Checkout code
         uses: actions/checkout@v3
 
-      # 2. Set up PHP
-      - name: Set up PHP
+      - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.2"
+          extensions: pdo, pdo_pgsql, mbstring, bcmath, zip, fileinfo, tokenizer, xml, curl, gd
+          coverage: none
 
-      # 3. Install PHP dependencies (required for Filament, Laravel, etc.)
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+      - name: 📦 Install Composer dependencies
+        run: composer install --no-dev --optimize-autoloader --prefer-dist
 
-      # 4. Set up Node.js
-      - name: Set up Node.js
+      - name: 🌐 Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 20 # ← upgrade to match react-router requirements
+          node-version: "20"
 
-      # 5. Install and build frontend assets (Vite)
-      - name: Build frontend (npm run build)
+      - name: 📦 Install Node dependencies
+        run: npm install
+
+      - name: 🔨 Build frontend assets (Vite)
+        run: npm run build
+
+      - name: ⚙️ Laravel setup
         run: |
-          npm ci
-          npm run build
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+          php artisan migrate --force
 
-      # 6. Trigger deployment to Render
-      - name: Deploy to Render
-        run: curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
+      - name: 🚀 Deploy to Railway
+        uses: railwayapp/cli-action@v1
+        with:
+          railwayToken: ${{ secrets.RAILWAY_TOKEN }}
+          command: up
