@@ -41,8 +41,8 @@ jobs:
           php artisan view:cache
           php artisan migrate --force
 
-      - name: 🚀 Deploy to Railway
-        uses: railwayapp/cli-action@v1
-        with:
-          railwayToken: ${{ secrets.RAILWAY_TOKEN }}
-          command: up
+      - name: 🚀 Deploy Docker image to Railway
+        run: |
+          railway login --token ${{ secrets.RAILWAY_TOKEN }}
+          railway link --project ${{ secrets.RAILWAY_PROJECT_ID }}
+          railway up --service dishub-laravel --no-cache
