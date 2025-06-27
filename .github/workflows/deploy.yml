@@ -10,39 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Checkout code
+      - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: ⚙️ Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.2"
-          extensions: pdo, pdo_pgsql, mbstring, bcmath, zip, fileinfo, tokenizer, xml, curl, gd
-          coverage: none
-
-      - name: 📦 Install Composer dependencies
-        run: composer install --no-dev --optimize-autoloader --prefer-dist
-
-      - name: 🌐 Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: "20"
-
-      - name: 📦 Install Node dependencies
-        run: npm install
-
-      - name: 🔨 Build frontend assets (Vite)
-        run: npm run build
-
-      - name: ⚙️ Laravel setup
-        run: |
-          php artisan config:cache
-          php artisan route:cache
-          php artisan view:cache
-          php artisan migrate --force
-
-      - name: 🚀 Deploy Docker image to Railway
+      - name: Railway Deploy
         run: |
           railway login --token ${{ secrets.RAILWAY_TOKEN }}
           railway link --project ${{ secrets.RAILWAY_PROJECT_ID }}
-          railway up --service dishub-laravel --no-cache
+          railway up --service web --no-cache
