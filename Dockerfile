@@ -22,6 +22,7 @@ RUN composer install --no-interaction --optimize-autoloader
 
 # Install Node dependencies and build Vite assets
 RUN npm install && npm run build
+RUN ls -lah public/build
 
 # Laravel optimizations
 RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
