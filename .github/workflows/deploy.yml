@@ -21,3 +21,6 @@ jobs:
 
       - name: 🚀 Deploy Docker container
         run: railway up --service UPTD-Dishub --no-cache
+
+      - name: 🛠 Run post-deploy script
+        run: railway run "bash post-deploy.sh"
