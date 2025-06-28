@@ -232,18 +232,24 @@ class Berita extends Model
     {
         $seo = $this->seo;
 
-        $schema = $seo?->schema;
+        // Normalize schema
+        $schema = null;
+        if ($seo?->schema instanceof SchemaCollection) {
+            $schema = $seo->schema;
+        } elseif (is_string($seo?->schema)) {
+            Log::warning('Invalid schema value detected: expected SchemaCollection, got string. Ignoring.');
+            $schema = null;
+        }
+
         if (!$schema) {
-            $schemaArray = $this->generateSchema();
-            // Wrap array in SchemaCollection
-            $schema = new SchemaCollection($schemaArray);
+            $schema = new SchemaCollection($this->generateSchema());
         }
 
         return new SEOData(
-            title: $seo?->title ? $seo->title : $this->currentVersion->title,
-            description: $seo?->description ? $seo->description : $this->currentVersion->excerpt,
-            image: $seo?->image ? $seo->image : url('/storage/' . $this->currentVersion->thumbnail),
-            canonical_url: $seo?->canonical_url ? $seo?->canonical_url : url('/berita/' . $this->currentSlug->slug),
+            title: $seo?->title ?: $this->currentVersion->title,
+            description: $seo?->description ?: $this->currentVersion->excerpt,
+            image: $seo?->image ?: url('/storage/' . $this->currentVersion->thumbnail),
+            canonical_url: $seo?->canonical_url ?: url('/berita/' . $this->currentSlug->slug),
             openGraphTitle: $seo?->openGraphTitle ?? $seo?->title ?? $this->currentVersion->title,
             type: 'article',
             author: $seo?->author ?? $this->currentVersion->author ?? null,
