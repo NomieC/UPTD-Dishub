@@ -1,4 +1,4 @@
-name: Deploy Laravel App to Railway
+name: Deploy to Railway (Docker-based)
 
 on:
   push:
@@ -13,16 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Railway Deploy
-        run: |
+      - name: 🔑 Authenticate with Railway
+        run: railway login --token ${{ secrets.RAILWAY_TOKEN }}
 
-          php artisan config:cache
-          php artisan route:cache
-          php artisan view:cache
-          php artisan migrate --force
+      - name: 🔗 Link to Railway Project
+        run: railway link --project ${{ secrets.RAILWAY_PROJECT_ID }}
 
-      - name: 🚀 Deploy Docker image to Railway
-        run: |
-          railway login --token ${{ secrets.RAILWAY_TOKEN }}
-          railway link --project ${{ secrets.RAILWAY_PROJECT_ID }}
-          railway up --service UPTD-Dishub --no-cache
+      - name: 🚀 Deploy Docker container
+        run: railway up --service UPTD-Dishub --no-cache
