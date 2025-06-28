@@ -170,6 +170,9 @@ Route::get('/{slug}', function ($slug) {
         'ppid' => 'PpidSop/index',
         'dokumentasi' => 'Dokumentasi/index',
         'tentangkami' => 'TentangKami/index',
+        'sejarah' => 'Sejarah/index',
+        'berita' => 'Berita/Berita',
+        
     ];
 
     if (array_key_exists($slug, $staticPages)) {

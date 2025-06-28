@@ -150,22 +150,21 @@ const TentangKamiFixed = () => {
                     </div>
                 </div>
 
-            {/* Struktur Organisasi */}
-            <div className="mx-auto w-full max-w-6xl mt-16 text-center">
-                <h2 className="bg-blue-100 text-2xl font-semibold text-black py-3 rounded-lg shadow-md">
-                    Struktur Organisasi
-                </h2>
-                <div className="flex justify-center mt-4">
-                    <img
-                        className="w-full max-w-5xl object-cover shadow-md rounded-lg"
-                        alt="Bagan Organisasi"
-                        src={baganbesar}
-                    />
+                {/* Struktur Organisasi */}
+                <div className="mx-auto w-full max-w-6xl mt-16 text-center">
+                    <h2 className="bg-blue-100 text-2xl font-semibold text-black py-3 rounded-lg shadow-md">
+                        Struktur Organisasi
+                    </h2>
+                    <div className="flex justify-center mt-4">
+                        <img
+                            className="w-full max-w-5xl object-cover shadow-md rounded-lg"
+                            alt="Bagan Organisasi"
+                            src={baganbesar}
+                        />
+                    </div>
                 </div>
             </div>
-
-            <Footer />
-        </div>
+        </GuestLayout>
     );
 };
 

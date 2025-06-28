@@ -15,7 +15,7 @@ const textVariant = (delay = 0) => ({
     },
 });
 
-// Dummy data review
+// Dummy data review dengan avatar
 const reviews = [
     {
         id: 1,
@@ -26,6 +26,7 @@ const reviews = [
         rating: 5,
         time: "2 minggu lalu",
         comment: "Pelayanan cepat dan memuaskan. Sangat direkomendasikan!",
+        avatar: "https://i.pravatar.cc/150?img=1",
     },
     {
         id: 2,
@@ -36,6 +37,7 @@ const reviews = [
         rating: 4,
         time: "1 bulan lalu",
         comment: "Sangat membantu dalam menyelesaikan masalah saya.",
+        avatar: "https://i.pravatar.cc/150?img=2",
     },
     {
         id: 3,
@@ -46,6 +48,7 @@ const reviews = [
         rating: 5,
         time: "3 minggu lalu",
         comment: "Ramah dan profesional. Akan kembali lagi.",
+        avatar: "https://i.pravatar.cc/150?img=3",
     },
     {
         id: 4,
@@ -56,6 +59,7 @@ const reviews = [
         rating: 4,
         time: "2 hari lalu",
         comment: "Sangat puas dengan hasil kerjanya. Tepat waktu dan detail.",
+        avatar: "https://i.pravatar.cc/150?img=4",
     },
     {
         id: 5,
@@ -66,6 +70,7 @@ const reviews = [
         rating: 3,
         time: "1 minggu lalu",
         comment: "Cukup baik, namun masih bisa ditingkatkan.",
+        avatar: "https://i.pravatar.cc/150?img=5",
     },
     {
         id: 6,
@@ -76,6 +81,7 @@ const reviews = [
         rating: 5,
         time: "4 hari lalu",
         comment: "Sangat menyenangkan bekerja dengan tim ini!",
+        avatar: "https://i.pravatar.cc/150?img=6",
     },
 ];
 
@@ -96,7 +102,7 @@ const Review = () => {
 
     return (
         <div className="flex flex-col items-center px-4 py-16 bg-gray-100 min-h-screen">
-            {/* Judul dengan animasi */}
+            {/* Judul */}
             <motion.h1
                 variants={textVariant(0.1)}
                 initial="hidden"
@@ -107,7 +113,7 @@ const Review = () => {
                 Apa Kata Mereka Tentang Kami?
             </motion.h1>
 
-            {/* Kotak indikator di kiri atas */}
+            {/* Indikator jendela */}
             <div className="w-full max-w-6xl mb-2 flex justify-start">
                 <div className="flex items-center p-2 rounded-xl shadow-inner bg-white/70 backdrop-blur-md">
                     {["#ff605c", "#ffbd44", "#00ca4e"].map((color, i) => (
@@ -121,7 +127,7 @@ const Review = () => {
                 </div>
             </div>
 
-            {/* Kontainer utama review */}
+            {/* Container Review */}
             <div className="relative w-full max-w-6xl p-6 bg-white/90 rounded-3xl shadow-xl backdrop-blur-lg">
                 <div className="relative flex items-center">
                     {/* Tombol Kiri */}
@@ -133,7 +139,7 @@ const Review = () => {
                         <FaChevronLeft />
                     </button>
 
-                    {/* Carousel Grid */}
+                    {/* Konten Carousel */}
                     <motion.div
                         variants={textVariant(0.2)}
                         initial="hidden"
@@ -150,7 +156,11 @@ const Review = () => {
                                     className="bg-white rounded-2xl shadow-lg p-6 flex flex-col transition-all"
                                 >
                                     <div className="flex items-center space-x-4">
-                                        <div className="w-12 h-12 bg-gray-300 rounded-full" />
+                                        <img
+                                            src={review.avatar}
+                                            alt={`Foto dari ${review.name}`}
+                                            className="w-12 h-12 rounded-full object-cover"
+                                        />
                                         <div>
                                             <p className="font-semibold text-gray-800">
                                                 {review.name}
