@@ -67,8 +67,22 @@ class BeritaController extends Controller
             // Fetch the article with the current version
             $berita = Berita::published()->with('currentVersion')->findOrFail($slugRecord->berita_id);
 
-            $seo = $berita->getDynamicSEOData();
-            // dump($seo);
+            $seoData = $berita->getDynamicSEOData();
+            $seo = [
+                'title' => $seoData->title,
+                'description' => $seoData->description,
+                'image' => $seoData->image,
+                'canonical_url' => $seoData->canonical_url,
+                'openGraphTitle' => $seoData->openGraphTitle,
+                'type' => $seoData->type,
+                'author' => $seoData->author,
+                'robots' => $seoData->robots,
+                'published_time' => $seoData->published_time,
+                'twitter_card' => $seoData->twitterCard ?? 'summary_large_image', // default fallback
+                'schema' => $seoData->schema
+                    ? json_encode($seoData->schema->toArray(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+                    : null,
+            ];            // dump($seo);
             // Fetch featured articles
 
             return Inertia::render('Berita/Berita', [
