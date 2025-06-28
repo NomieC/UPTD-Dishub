@@ -79,7 +79,9 @@ class SectionsRelationManager extends RelationManager
 
                     if ($type === 'feature') {
                         return [
-                            Forms\Components\Repeater::make('content')
+                            Forms\Components\TextInput::make('content.heading'),
+                            Forms\Components\TextInput::make('content.subheading'),
+                            Forms\Components\Repeater::make('content.features')
                                 ->schema([
                                     Forms\Components\TextInput::make('title'),
                                     Forms\Components\Textarea::make('description'),
@@ -90,7 +92,7 @@ class SectionsRelationManager extends RelationManager
                         ];
                     }
 
-                    if ($type === 'content' && $variant === 'a') {
+                    if ($type === 'content' ) {
                         return [
                             Forms\Components\TextInput::make('content.heading'),
                             Forms\Components\TextInput::make('content.subheading'),
