@@ -15,7 +15,17 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # 📁 Set working directory
 WORKDIR /var/www/html
 
-# 🧠 Copy minimal Laravel structure first
+# 📦 Copy Composer files first
+COPY composer.json composer.lock ./
+
+# 🛠 Prepare necessary Laravel directories BEFORE composer install
+RUN mkdir -p bootstrap/cache storage/framework/{cache,views,sessions} storage/logs \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# 🚀 Install PHP dependencies
+RUN composer install --no-interaction --optimize-autoloader
+
+# 🧠 Copy Laravel structure
 COPY artisan ./
 COPY app/ app/
 COPY bootstrap/ bootstrap/
@@ -23,32 +33,21 @@ COPY config/ config/
 COPY database/ database/
 COPY routes/ routes/
 
-# 📦 Copy Composer files
-COPY composer.json composer.lock ./
-
-# 🛠 Ensure required Laravel dirs exist BEFORE composer install
-RUN mkdir -p storage/framework/views storage/framework/cache storage/logs \
-    && mkdir -p bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache
-
-# 🚀 Install PHP dependencies
-RUN composer install --no-interaction --optimize-autoloader
-
-# 🎨 Copy frontend & public assets
+# 🎨 Copy frontend + public assets
 COPY package*.json vite.config.js ./
 COPY resources/ resources/
 COPY public/ public/
 
-# 🔨 Build Vite assets
+# 🔨 Install Node deps & build Vite assets
 RUN npm install && npm run build
 
-# ✅ Check manifest
-RUN echo "📄 Checking for manifest.json..." && ls -lah public/build && cat public/build/manifest.json || echo "❌ NO MANIFEST FOUND"
+# ✅ Confirm Vite manifest exists
+RUN echo "📄 Checking for manifest.json..." && ls -lah public/build && cat public/build/manifest.json || (echo "❌ NO MANIFEST FOUND" && exit 1)
 
-# ⚙ Laravel setup (keep this AFTER all files are in place)
+# ⚙ Laravel setup
 RUN php artisan config:clear
 
-# 🔐 Fix permissions
+# 🔐 Set correct permissions
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 # 📜 Supervisor config
