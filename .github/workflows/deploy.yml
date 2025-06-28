@@ -15,6 +15,14 @@ jobs:
 
       - name: Railway Deploy
         run: |
+
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+          php artisan migrate --force
+
+      - name: 🚀 Deploy Docker image to Railway
+        run: |
           railway login --token ${{ secrets.RAILWAY_TOKEN }}
           railway link --project ${{ secrets.RAILWAY_PROJECT_ID }}
           railway up --service UPTD-Dishub --no-cache
