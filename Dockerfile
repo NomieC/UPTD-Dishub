@@ -15,17 +15,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # 📁 Set working directory
 WORKDIR /var/www/html
 
-# 📦 Copy Composer files first
-COPY composer.json composer.lock ./
-
-# 🛠 Prepare necessary Laravel directories BEFORE composer install
-RUN mkdir -p bootstrap/cache storage/framework/{cache,views,sessions} storage/logs \
-    && chown -R www-data:www-data storage bootstrap/cache
-
-# 🚀 Install PHP dependencies
-RUN composer install --no-interaction --optimize-autoloader
-
-# 🧠 Copy Laravel structure
+# 🧠 Copy Laravel structure BEFORE running composer
 COPY artisan ./
 COPY app/ app/
 COPY bootstrap/ bootstrap/
@@ -33,7 +23,17 @@ COPY config/ config/
 COPY database/ database/
 COPY routes/ routes/
 
-# 🎨 Copy frontend + public assets
+# 📦 Copy Composer files
+COPY composer.json composer.lock ./
+
+# 🛠 Prepare required Laravel directories BEFORE composer install
+RUN mkdir -p bootstrap/cache storage/framework/{cache,views,sessions} storage/logs \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# 🚀 Install PHP dependencies (now Laravel structure exists)
+RUN composer install --no-interaction --optimize-autoloader
+
+# 🎨 Copy frontend & public assets
 COPY package*.json vite.config.js ./
 COPY resources/ resources/
 COPY public/ public/
@@ -44,10 +44,10 @@ RUN npm install && npm run build
 # ✅ Confirm Vite manifest exists
 RUN echo "📄 Checking for manifest.json..." && ls -lah public/build && cat public/build/manifest.json || (echo "❌ NO MANIFEST FOUND" && exit 1)
 
-# ⚙ Laravel setup
+# ⚙ Laravel config clear
 RUN php artisan config:clear
 
-# 🔐 Set correct permissions
+# 🔐 Set final permissions
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 # 📜 Supervisor config
@@ -56,5 +56,5 @@ COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 # 🌐 Expose port
 EXPOSE 8000
 
-# 🚀 Start services
+# 🚀 Start Laravel + queue + scheduler
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
