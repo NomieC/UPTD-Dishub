@@ -11,6 +11,7 @@ const Navbar = () => {
         { label: "Tentang Kami", link: "/tentangkami" },
         { label: "Dokumentasi", link: "/dokumentasi" },
         { label: "Sejarah", link: "/sejarah" },
+        { label: "Ppid", link: "/ppid" },
     ];
 
     useEffect(() => {
@@ -25,6 +26,7 @@ const Navbar = () => {
             { label: "Tentang Kami", link: "/tentangkami", order: 2 },
             { label: "Dokumentasi", link: "/dokumentasi", order: 3 },
             { label: "Sejarah", link: "/sejarah", order: 4 },
+            { label: "Ppid", link: "/ppid", order: 5 },
         ];
 
         fetch("/api/navlinks")
