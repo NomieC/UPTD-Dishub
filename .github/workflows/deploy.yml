@@ -13,6 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
+      - name: 📦 Install Railway CLI
+        run: |
+          curl -fsSL https://railway.app/install.sh | sh
+          echo "$HOME/.railway/bin" >> $GITHUB_PATH
+
       - name: 🔑 Authenticate with Railway
         run: railway login --token ${{ secrets.RAILWAY_TOKEN }}
 
@@ -22,5 +27,16 @@ jobs:
       - name: 🚀 Deploy Docker container
         run: railway up --service UPTD-Dishub --no-cache
 
+      - name: ⏳ Wait for deployment to be ready
+        run: |
+          echo "Waiting for deployment to be ready..."
+          sleep 30
+
       - name: 🛠 Run post-deploy script
-        run: railway run "bash post-deploy.sh"
+        run: |
+          echo "Running post-deploy script..."
+          railway run --service UPTD-Dishub "bash /var/www/html/post-deploy.sh" || {
+            echo "Post-deploy script failed, checking logs..."
+            railway logs --service UPTD-Dishub
+            exit 1
+          }
