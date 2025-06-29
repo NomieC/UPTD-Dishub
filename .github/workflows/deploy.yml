@@ -18,14 +18,22 @@ jobs:
           curl -fsSL https://railway.app/install.sh | sh
           echo "$HOME/.railway/bin" >> $GITHUB_PATH
 
-      - name: 🔑 Authenticate with Railway
-        run: railway login --token ${{ secrets.RAILWAY_TOKEN }}
+      - name: 🔑 Setup Railway Environment
+        run: |
+          echo "Setting up Railway authentication..."
+          echo "Railway CLI version: $(railway --version)"
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
       - name: 🔗 Link to Railway Project
-        run: railway link --project ${{ secrets.RAILWAY_PROJECT_ID }}
+        run: railway link ${{ secrets.RAILWAY_PROJECT_ID }}
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
       - name: 🚀 Deploy Docker container
-        run: railway up --service UPTD-Dishub --no-cache
+        run: railway up --service UPTD-Dishub --detach
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
       - name: ⏳ Wait for deployment to be ready
         run: |
