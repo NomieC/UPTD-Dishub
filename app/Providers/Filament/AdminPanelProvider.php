@@ -37,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
                 asset('images/Logo.png'),
             )
             ->favicon(
-                asset('images/Logo.png'),
+                url('images/Logo.png'),
             )
             ->brandLogoHeight('3rem')
             ->id('admin')

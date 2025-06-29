@@ -4,7 +4,7 @@ namespace App\Filament\Resources\YoutubeResource\Pages;
 
 use Exception;
 use Filament\Actions;
-use App\Services\YouTubeService;
+use App\Services\YoutubeService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Model;
 use Filament\Resources\Pages\CreateRecord;
