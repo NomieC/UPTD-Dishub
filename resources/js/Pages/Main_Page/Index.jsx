@@ -14,7 +14,7 @@ const index = () => {
         <GuestLayout>
             <div className="bg-gray-100 overflow-hidden">
                 <Header />
-                <Status />
+                {/* <Status /> */}
                 <VisiMisi />
                 <Video />
                 <Discover />
