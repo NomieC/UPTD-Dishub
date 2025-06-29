@@ -36,10 +36,6 @@ Route::get('/debug-manifest', function () {
 //     ]);
 // })->where('slug', '.*');
 
-Route::prefix('berita')->group(function () {
-    Route::get('/', [BeritaController::class, 'index'])->name('berita.index');
-    Route::get('/{slug}', [BeritaController::class, 'show'])->name('berita.show');
-});
 
 Route::get('/', function () {
     $data = Cache::remember('berita_lists', now()->addMinutes(10), function () {
@@ -88,7 +84,7 @@ Route::get('/dokumentasi', function () {
 });
 
 Route::get('/tentangkami', function () {
-    return Inertia::render('TentangKami/Index', [
+    return Inertia::render('TentangKami/index', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
@@ -173,6 +169,9 @@ Route::get('/{slug}', function ($slug) {
         'ppid' => 'PpidSop/index',
         'dokumentasi' => 'Dokumentasi/index',
         'tentangkami' => 'TentangKami/index',
+        'sejarah' => 'Sejarah/index',
+        'berita' => 'Berita/Berita',
+        
     ];
 
     if (array_key_exists($slug, $staticPages)) {

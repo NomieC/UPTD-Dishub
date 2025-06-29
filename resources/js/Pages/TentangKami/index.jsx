@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import GuestLayout from "@/Layouts/GuestLayout";
 
-const baganSegedeGedeAnjing1 = "/images/Bagan dishub.png";
+const baganbesar = "/images/Bagan dishub.png";
 const tentangKamiImage = "/images/gambar1.jpg";
 
 // Alur Booking: Tanpa gradasi, pakai warna solid biru
@@ -159,7 +159,7 @@ const TentangKamiFixed = () => {
                         <img
                             className="w-full max-w-5xl object-cover shadow-md rounded-lg"
                             alt="Bagan Organisasi"
-                            src={baganSegedeGedeAnjing1}
+                            src={baganbesar}
                         />
                     </div>
                 </div>

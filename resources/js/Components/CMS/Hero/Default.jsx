@@ -3,7 +3,6 @@ export default function HeroDefault({ content }) {
         return null;
     const array = content[0];
 
-    console.log("HeroDefault content:", content);
     return (
         <div className="bg-gray-100 h-screen z-[-1] overflow-hidden">
             <div className="relative h-full isolate px-6 pt-14 lg:px-8">

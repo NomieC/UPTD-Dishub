@@ -5,13 +5,13 @@ import HeaderB from './Hero/HeaderB'
 import HeaderC from './Hero/HeaderC'
 
 //Feature imports
-import FeatureDefault from './Hero/Default'
+import FeatureDefault from './Feature/Default'
 import FeatureA from './Feature/FeatureA'
 import FeatureB from './Feature/FeatureB'
 import FeatureC from './Feature/FeatureC'
 
 //Content imports
-import ContentDefault from './Hero/Default'
+import ContentDefault from './Content/Default'
 import ContentA from './Content/ContentA'
 import ContentB from './Content/ContentB'
 import ContentC from './Content/ContentC'
