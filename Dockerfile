@@ -1,48 +1,62 @@
-# Use official PHP image with FPM
+# 🐘 Use official PHP 8.2 with FPM
 FROM php:8.2-fpm
 
-# Install system dependencies
+# 🧱 Install system dependencies
 RUN apt-get update && apt-get install -y \
-    libzip-dev libpng-dev libjpeg-dev libfreetype6-dev libxml2-dev libonig-dev libicu-dev \
-    unzip git curl libpq-dev nodejs npm cron supervisor \
+    git curl zip unzip supervisor \
+    libpng-dev libjpeg-dev libfreetype6-dev \
+    libzip-dev libpq-dev libxml2-dev libonig-dev libicu-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo pdo_pgsql zip exif pcntl gd intl
 
-# Install Composer
+# 📦 Install Node.js 22.x (same as your local version)
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y nodejs
+
+# 🎼 Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Set working directory
+# 📁 Set working directory
 WORKDIR /var/www/html
 
-# Copy project files
+# 🧠 Copy the entire Laravel app
 COPY . .
 
-# Install PHP dependencies
+# 🛠 Prepare Laravel directories
+RUN mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# 🚀 Install PHP dependencies
 RUN composer install --no-interaction --optimize-autoloader
 
-# Install Node dependencies and build Vite assets
-RUN npm install && npm run build
+# 🔨 Build frontend with verbose output
+RUN echo "📋 Node version: $(node --version)" && \
+    echo "📋 NPM version: $(npm --version)" && \
+    npm ci --only=production=false && \
+    echo "🏗️ Starting Vite build..." && \
+    NODE_ENV=production npm run build && \
+    echo "✅ Build completed, checking manifest..." && \
+    ls -la public/build/ || echo "⚠️  Build directory not found"
 
-RUN echo "🔍 Listing build output..." && ls -lah public/build
-RUN echo "📄 Checking for manifest.json..." && cat public/build/manifest.json || echo "❌ No manifest found"
+# ✅ Check Vite manifest
+RUN if [ ! -f public/build/manifest.json ]; then \
+        echo "❌ MANIFEST NOT FOUND - Build failed!"; \
+        echo "📁 Contents of public/build:"; \
+        ls -la public/build/ || echo "Directory does not exist"; \
+        exit 1; \
+    else \
+        echo "✅ Manifest found successfully"; \
+        head -10 public/build/manifest.json; \
+    fi
 
-RUN php artisan config:clear
-RUN php artisan route:clear
-RUN php artisan view:clear
-
-# Laravel optimizations
-# RUN php artisan config:cache
-# RUN php artisan route:cache
-# RUN php artisan view:cache
-
-# Permissions
+# 🔐 Set correct permissions again
 RUN chown -R www-data:www-data storage bootstrap/cache
 
-# Copy supervisord config
+# 📜 Supervisor config
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
-# Expose port
+# 🌐 Expose port for Laravel serve
 EXPOSE 8000
 
-# Start all services
+# 🚀 Start Laravel via Supervisor (queue, schedule, app)
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

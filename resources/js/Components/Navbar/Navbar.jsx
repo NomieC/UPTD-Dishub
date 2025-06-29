@@ -82,7 +82,7 @@ const Navbar = () => {
             <div className="mx-auto flex items-center justify-between h-[72px] sm:h-[80px] md:h-[90px] w-full">
                 <div className="logo-container hidden sm:block">
                     <img
-                        src="/images/logo.png"
+                        src="/images/Logo.png"
                         alt="Logo"
                         className="w-16 h-15"
                     />
@@ -149,7 +149,7 @@ const Navbar = () => {
 
                 <div className="logo-container hidden sm:block">
                     <img
-                        src="/images/logo2.png"
+                        src="/images/Logo2.png"
                         alt="Logo"
                         className="w-16 h-15"
                     />
