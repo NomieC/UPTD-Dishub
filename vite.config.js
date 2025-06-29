@@ -11,6 +11,8 @@ export default defineConfig({
                 'resources/css/filament/admin/theme.css'
             ],
             refresh: true,
+            buildDirectory: 'build', // This ensures it puts manifest.json in public/build
+
         }),
         react(),
     ],
