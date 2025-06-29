@@ -1,0 +1,9 @@
+[build]
+nixpacksVersion = "1.28.0"
+
+[build.env]
+NODE_ENV = "production"
+NIXPACKS_NODE_VERSION = "22"
+
+[deploy]
+startCommand = "/usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"
