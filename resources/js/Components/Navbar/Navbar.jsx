@@ -2,8 +2,28 @@ import React, { useState, useEffect } from "react";
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isDarkBackground, setIsDarkBackground] = useState(false); // tambahan
+
+    // Cek warna background #beranda
+    useEffect(() => {
+        const checkBackgroundBrightness = () => {
+            const target = document.querySelector("#beranda");
+            if (!target) return;
+
+            const bgColor = window.getComputedStyle(target).backgroundColor;
+            const rgb = bgColor.match(/\d+/g);
+            if (!rgb) return;
+
+            const [r, g, b] = rgb.map(Number);
+            const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+            setIsDarkBackground(brightness < 128);
+        };
+
+        checkBackgroundBrightness();
+        window.addEventListener("resize", checkBackgroundBrightness);
+        return () => window.removeEventListener("resize", checkBackgroundBrightness);
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -14,117 +34,50 @@ const Navbar = () => {
     }, []);
 
     const menuItems = [
-        {
-            name: "Beranda",
-            link: "/",
-        },
-        {
-            name: "Berita",
-            link: "/berita",
-        },
+        { name: "Beranda", link: "/" },
+        { name: "Berita", link: "/berita" },
         {
             name: "Pelayanan",
             link: "#",
             megaMenu: [
-                {
-                    title: "SOP Pelayanan",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/sop",
-                },
-                {
-                    title: "Bookir",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/bookir",
-                },
+                { title: "SOP Pelayanan", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "/sop" },
+                { title: "Bookir", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "/bookir" },
             ],
         },
-
         {
             name: "Kelembagaan",
             link: "#",
             megaMenu: [
-                {
-                    title: "Struktur Organisasi",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Tugas & Fungsi",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Program Kerja",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Sejarah",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/sejarah",
-                },
+                { title: "Struktur Organisasi", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "#" },
+                { title: "Tugas & Fungsi", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "#" },
+                { title: "Program Kerja", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "#" },
+                { title: "Sejarah", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "/sejarah" },
             ],
         },
         {
             name: "PPID",
             link: "#",
             megaMenu: [
-                {
-                    title: "SOP PPID",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/ppid",
-                },
-                {
-                    title: "Dokumentasi",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/dokumentasi",
-                },
-                {
-                    title: "Profil PPID",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "#",
-                },
-                {
-                    title: "Berita PPID",
-                    description: "Lihat lebih lanjut",
-                    image: "/images/debug.jpg",
-                    link: "/",
-                },
+                { title: "SOP PPID", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "/ppid" },
+                { title: "Dokumentasi", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "/dokumentasi" },
+                { title: "Profil PPID", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "#" },
+                { title: "Berita PPID", description: "Lihat lebih lanjut", image: "/images/debug.jpg", link: "/" },
             ],
         },
-        {
-            name: "Profil",
-            link: "/tentangkami",
-        },
+        { name: "Profil", link: "/tentangkami" },
     ];
 
     return (
         <nav
             className={`fixed z-50 px-3 sm:px-4 transition-all duration-1000 w-full
-            ${
-                isScrolled
-                    ? "bg-white/50 md:shadow-lg backdrop-blur-md sm:rounded-full sm:left-1/2 sm:-translate-x-1/2 sm:w-[1000px] sm:mt-5"
-                    : "bg-white/30 md:backdrop-blur-lg shadow-md sm:left-1/2 sm:-translate-x-1/2 sm:w-full"
-            }
-          `}
+            ${isScrolled
+                ? "bg-white/50 md:shadow-lg backdrop-blur-md sm:rounded-full sm:left-1/2 sm:-translate-x-1/2 sm:w-[1000px] sm:mt-5"
+                : "bg-white/30 md:backdrop-blur-lg shadow-md sm:left-1/2 sm:-translate-x-1/2 sm:w-full"
+            }`}
         >
             <div className=" mx-auto flex items-center justify-between h-[72px] sm:h-[80px] md:h-[90px] w-full">
                 <div className="logo-container hidden sm:block">
-                    <img
-                        href="/"
-                        src="/images/logo.png"
-                        alt="Logo"
-                        className="w-16 h-15"
-                    />
+                    <img href="/" src="/images/logo.png" alt="Logo" className="w-16 h-15" />
                 </div>
 
                 {/* Desktop Menu */}
@@ -133,7 +86,9 @@ const Navbar = () => {
                         <li key={index} className="relative group">
                             <a
                                 href={item.link}
-                                className="text-gray-700 hover:text-blue-500"
+                                className={`${
+                                    isDarkBackground ? "text-white" : "text-gray-700"
+                                } hover:text-blue-500 transition-colors duration-300`}
                             >
                                 {item.name}
                             </a>
@@ -143,38 +98,29 @@ const Navbar = () => {
                                     style={{
                                         left: index > 3 ? "auto" : "50%",
                                         right: index > 3 ? "0" : "auto",
-                                        transform:
-                                            index > 3
-                                                ? "none"
-                                                : "translateX(-50%)",
+                                        transform: index > 3 ? "none" : "translateX(-50%)",
                                     }}
                                 >
                                     <div className="grid grid-cols-4 gap-2">
-                                        {item.megaMenu.map(
-                                            (submenu, subIndex) => (
-                                                <a
-                                                    key={subIndex}
-                                                    href={submenu.link}
-                                                    className="flex flex-col items-center text-center bg-gray-100/95 backdrop-blur-lg p-2 rounded-md hover:scale-105 hover:shadow-lg transition-all"
-                                                >
-                                                    <img
-                                                        src={submenu.image}
-                                                        alt={submenu.title}
-                                                        className="w-full h-[80px] object-cover rounded-md"
-                                                    />
-                                                    <div className="mt-1">
-                                                        <h3 className="text-sm font-semibold text-gray-700">
-                                                            {submenu.title}
-                                                        </h3>
-                                                        <p className="text-xs text-gray-500">
-                                                            {
-                                                                submenu.description
-                                                            }
-                                                        </p>
-                                                    </div>
-                                                </a>
-                                            )
-                                        )}
+                                        {item.megaMenu.map((submenu, subIndex) => (
+                                            <a
+                                                key={subIndex}
+                                                href={submenu.link}
+                                                className="flex flex-col items-center text-center bg-gray-100/95 backdrop-blur-lg p-2 rounded-md hover:scale-105 hover:shadow-lg transition-all"
+                                            >
+                                                <img
+                                                    src={submenu.image}
+                                                    alt={submenu.title}
+                                                    className="w-full h-[80px] object-cover rounded-md"
+                                                />
+                                                <div className="mt-1">
+                                                    <h3 className="text-sm font-semibold text-gray-700">
+                                                        {submenu.title}
+                                                    </h3>
+                                                    <p className="text-xs text-gray-500">{submenu.description}</p>
+                                                </div>
+                                            </a>
+                                        ))}
                                     </div>
                                 </div>
                             )}
@@ -182,13 +128,9 @@ const Navbar = () => {
                     ))}
                 </ul>
                 <div className="logo-container hidden sm:block">
-                    <img
-                        href="/"
-                        src="/images/logo2.png"
-                        alt="Logo"
-                        className="w-16 h-15"
-                    />
+                    <img href="/" src="/images/logo2.png" alt="Logo" className="w-16 h-15" />
                 </div>
+
                 {/* Hamburger Button */}
                 <button
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -224,28 +166,32 @@ const Navbar = () => {
                                 {!item.megaMenu ? (
                                     <a
                                         href={item.link}
-                                        className="text-gray-800 block"
+                                        className={`block ${
+                                            isDarkBackground ? "text-white" : "text-gray-800"
+                                        }`}
                                     >
                                         {item.name}
                                     </a>
                                 ) : (
                                     <details className="group">
-                                        <summary className="text-gray-800 cursor-pointer list-none flex justify-between items-center">
+                                        <summary
+                                            className={`cursor-pointer list-none flex justify-between items-center ${
+                                                isDarkBackground ? "text-white" : "text-gray-800"
+                                            }`}
+                                        >
                                             {item.name}
                                             <span className="text-xs">▼</span>
                                         </summary>
                                         <div className="pl-4 mt-1 flex flex-col gap-1">
-                                            {item.megaMenu.map(
-                                                (submenu, subIndex) => (
-                                                    <a
-                                                        key={subIndex}
-                                                        href={submenu.link}
-                                                        className="text-gray-600 text-sm"
-                                                    >
-                                                        {submenu.title}
-                                                    </a>
-                                                )
-                                            )}
+                                            {item.megaMenu.map((submenu, subIndex) => (
+                                                <a
+                                                    key={subIndex}
+                                                    href={submenu.link}
+                                                    className="text-gray-600 text-sm"
+                                                >
+                                                    {submenu.title}
+                                                </a>
+                                            ))}
                                         </div>
                                     </details>
                                 )}
