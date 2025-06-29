@@ -134,7 +134,7 @@ class EditBerita extends EditRecord
 
                 // update the tags, and if the article wants to be featured
                 $record->update([
-                    'status' => $data['status'] ?? 'draft',
+                    // 'status' => $data['status'] ?? 'draft',
                     'is_featured' => $data['is_featured'],
                     'tags' => $data['tags'],
                     'published_at' => $data['published_at'],

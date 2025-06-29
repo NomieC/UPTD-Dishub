@@ -4,7 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
 
-class YouTubeService
+class YoutubeService
 {
     public static function fetchVideoDetails(string $videoId): ?array
     {
