@@ -52,6 +52,9 @@ RUN if [ ! -f public/build/manifest.json ]; then \
 # 🔐 Set correct permissions again
 RUN chown -R www-data:www-data storage bootstrap/cache
 
+# 📜 Make deployment scripts executable
+RUN chmod +x post-deploy.sh railway-post-deploy.sh
+
 # 📜 Supervisor config
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 

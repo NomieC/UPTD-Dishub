@@ -7,3 +7,9 @@ NIXPACKS_NODE_VERSION = "22"
 
 [deploy]
 startCommand = "/usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Railway hooks
+[hooks]
+prestart = "bash /var/www/html/railway-post-deploy.sh"
