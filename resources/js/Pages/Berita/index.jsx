@@ -7,7 +7,7 @@ import CarouselBerita from "./Components/CarouselBerita";
 
 import { slideIn, fadeIn, textVariant } from "@/motion";
 import { motion } from "framer-motion";
-import { usePage } from "@inertiajs/react"; // <= ini penting
+import { Head, usePage } from "@inertiajs/react"; // <= ini penting
 import { fetchFeaturedBerita, fetchRecentBerita } from "@/api/berita";
 
 const Index = () => {
@@ -43,6 +43,7 @@ const Index = () => {
 
     return (
         <GuestLayout>
+            <Head title="Berita" />
             <div className="bg-gray-100 overflow-hidden ">
                 <div className="bg-gray-100 overflow-hidden md:px-16 lg:px-32 px-4 mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                     {/* Header */}

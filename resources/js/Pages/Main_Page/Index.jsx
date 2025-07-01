@@ -8,10 +8,12 @@ import Status from "./Components/Status";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/CallFooter";
 import GuestLayout from "@/Layouts/GuestLayout";
+import { Head } from "@inertiajs/react";
 
 const index = () => {
     return (
         <GuestLayout>
+            <Head title="Beranda" />
             <div className="bg-gray-100 overflow-hidden">
                 <Header />
                 {/* <Status /> */}

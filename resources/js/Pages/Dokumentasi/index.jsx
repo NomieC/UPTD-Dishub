@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Footer from "@/Components/Footer/CallFooter";
+import { Head } from "@inertiajs/react";
 
 const dokumentasiData = [
     {
@@ -85,6 +86,7 @@ const Dokumentasi = () => {
 
     return (
         <div className="bg-gray-100 min-h-screen">
+            <Head title="Dokumentasi" />
             <Navbar />
 
             <div className="max-w-7xl mx-auto pt-28 pb-16 px-4 sm:px-6 lg:px-8">
