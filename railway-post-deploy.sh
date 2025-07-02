@@ -31,6 +31,26 @@ fi
 echo "📋 Laravel Version:"
 php artisan --version
 
+echo "🔌 Checking database connection..."
+# Wait for database to be ready
+max_attempts=30
+attempt=1
+while [ $attempt -le $max_attempts ]; do
+    if php artisan migrate:status &>/dev/null; then
+        echo "✅ Database connection established"
+        break
+    else
+        echo "⏳ Waiting for database... (attempt $attempt/$max_attempts)"
+        sleep 2
+        attempt=$((attempt + 1))
+    fi
+done
+
+if [ $attempt -gt $max_attempts ]; then
+    echo "❌ Database connection failed after $max_attempts attempts"
+    exit 1
+fi
+
 echo "🗄️ Running migrations..."
 php artisan migrate --force
 
