@@ -71,7 +71,11 @@ RUN if [ ! -f public/build/manifest.json ]; then \
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 # 📜 Make deployment scripts executable
-RUN chmod +x post-deploy.sh railway-post-deploy.sh
+RUN chmod +x post-deploy.sh railway-post-deploy.sh check-deployment.sh
+
+# 🔧 Create entrypoint script that runs post-deploy tasks before starting supervisor
+RUN echo '#!/bin/bash\nset -e\necho "🚀 Container starting - running post-deployment tasks..."\n\n# Run post-deployment script\nif [ -f "/var/www/html/railway-post-deploy.sh" ]; then\n    echo "📜 Running railway-post-deploy.sh..."\n    bash /var/www/html/railway-post-deploy.sh\nelse\n    echo "⚠️ railway-post-deploy.sh not found, running basic post-deploy..."\n    bash /var/www/html/post-deploy.sh\nfi\n\necho "✅ Post-deployment tasks completed"\necho "🎯 Starting supervisor..."\n\n# Start supervisor\nexec "/usr/bin/supervisord" "-c" "/etc/supervisor/conf.d/supervisord.conf"' > /usr/local/bin/entrypoint.sh \
+    && chmod +x /usr/local/bin/entrypoint.sh
 
 # 📜 Supervisor config
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
@@ -79,5 +83,5 @@ COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 # 🌐 Expose port for Laravel serve
 EXPOSE 8000
 
-# 🚀 Start Laravel via Supervisor (queue, schedule, app)
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+# 🚀 Use entrypoint script that runs post-deploy then supervisor
+CMD ["/usr/local/bin/entrypoint.sh"]

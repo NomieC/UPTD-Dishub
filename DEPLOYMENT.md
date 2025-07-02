@@ -52,11 +52,24 @@ Supervisor manages three processes:
 - Logs are available in Railway dashboard
 
 ## Troubleshooting
-If deployment fails:
+
+### If deployment fails:
 1. Check Railway logs for error messages
 2. Verify database connection settings
 3. Ensure all environment variables are set
 4. Check that migrations run successfully
+
+### If images are not loading (storage link issue):
+1. Check Railway logs for post-deploy script execution
+2. Manually run the deployment check: `railway run bash check-deployment.sh`
+3. If storage link is missing, manually create it: `railway run php artisan storage:link`
+4. Verify the entrypoint script is running in logs
+
+### Common Issues:
+- **Storage link missing**: The post-deploy script might not have run
+- **Images not loading**: Check if `/storage/app/public` files are accessible via `/public/storage`
+- **Database errors**: Ensure Railway database service is connected properly
+- **Build failures**: Check that Node.js and PHP dependencies install correctly
 
 ## Environment Variables
 Set these in Railway dashboard:
