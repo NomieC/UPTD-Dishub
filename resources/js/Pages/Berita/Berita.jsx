@@ -126,7 +126,7 @@ const Berita = () => {
                                             <div className="bg-white mt-4 rounded-lg shadow p-4 hover:shadow-md transition">
                                                 <div className="flex gap-4">
                                                     <img
-                                                        src={`/storage/${item.thumbnails}`}
+                                                        src={`/storage/${item.thumbnail}`}
                                                         alt={item.thumbnail_alt}
                                                         className="w-16 h-16 object-cover rounded-md"
                                                     />
