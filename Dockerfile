@@ -38,15 +38,33 @@ RUN echo "📋 Node version: $(node --version)" && \
     echo "✅ Build completed, checking manifest..." && \
     ls -la public/build/ || echo "⚠️  Build directory not found"
 
+# 🔧 Fix manifest.json location for Railway
+RUN echo "🔍 Looking for manifest files..." && \
+    find public/build -name "manifest.json" -type f && \
+    if [ -f public/build/.vite/manifest.json ]; then \
+    echo "📋 Found manifest in .vite directory, copying to build root..."; \
+    cp public/build/.vite/manifest.json public/build/manifest.json; \
+    echo "✅ Manifest copied successfully"; \
+    elif [ -f public/build/manifest.json ]; then \
+    echo "✅ Manifest already in correct location"; \
+    else \
+    echo "❌ No manifest found in expected locations"; \
+    echo "📁 Contents of public/build:"; \
+    ls -la public/build/; \
+    echo "📁 Searching for any manifest files:"; \
+    find public/build -name "*manifest*" -type f || echo "No manifest files found"; \
+    exit 1; \
+    fi
+
 # ✅ Check Vite manifest
 RUN if [ ! -f public/build/manifest.json ]; then \
-        echo "❌ MANIFEST NOT FOUND - Build failed!"; \
-        echo "📁 Contents of public/build:"; \
-        ls -la public/build/ || echo "Directory does not exist"; \
-        exit 1; \
+    echo "❌ MANIFEST NOT FOUND - Build failed!"; \
+    echo "📁 Contents of public/build:"; \
+    ls -la public/build/ || echo "Directory does not exist"; \
+    exit 1; \
     else \
-        echo "✅ Manifest found successfully"; \
-        head -10 public/build/manifest.json; \
+    echo "✅ Manifest found successfully"; \
+    head -10 public/build/manifest.json; \
     fi
 
 # 🔐 Set correct permissions again
