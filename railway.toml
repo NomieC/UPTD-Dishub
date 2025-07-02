@@ -6,10 +6,6 @@ NODE_ENV = "production"
 NIXPACKS_NODE_VERSION = "22"
 
 [deploy]
-startCommand = "/usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"
+# Let the Dockerfile entrypoint handle post-deploy tasks and supervisor startup
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
-
-# Railway hooks
-[hooks]
-prestart = "bash /var/www/html/railway-post-deploy.sh"
