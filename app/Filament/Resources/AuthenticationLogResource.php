@@ -5,9 +5,10 @@ namespace App\Filament\Resources;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\HtmlString;
 use Filament\Tables\Filters\Filter;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Gate;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
@@ -50,11 +51,26 @@ class AuthenticationLogResource extends BaseAuthenticationLogResource
                 Tables\Columns\TextColumn::make('location')
                     ->label('Location')
                     ->formatStateUsing(function ($state) {
-                        if (! is_array($state)) {
-                            $state = json_decode($state, true);
+                        // Debug: log the raw state
+                        Log::info('Location column state:', ['state' => $state]);
+
+                        // Handle empty/null state
+                        if (empty($state) || $state === 'null') {
+                            return '—';
                         }
 
-                        if (! $state || ! isset($state['ip'])) {
+                        // If not an array, try to decode
+                        if (! is_array($state)) {
+                            $decoded = json_decode($state, true);
+                            if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
+                                Log::warning('Location column JSON decode failed', ['state' => $state, 'error' => json_last_error_msg()]);
+                                return '—';
+                            }
+                            $state = $decoded;
+                        }
+
+                        if (! isset($state['ip'])) {
+                            Log::warning('Location column missing IP', ['state' => $state]);
                             return '—';
                         }
 
@@ -72,6 +88,7 @@ class AuthenticationLogResource extends BaseAuthenticationLogResource
                     ->wrap()
                     ->searchable()
                     ->sortable(),
+
                 Tables\Columns\TextColumn::make('user_agent')
                     ->label(trans('filament-authentication-log::filament-authentication-log.column.user_agent'))
                     ->searchable()
