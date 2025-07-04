@@ -50,40 +50,22 @@ class AuthenticationLogResource extends BaseAuthenticationLogResource
                     ->sortable(['authenticatable_id']),
                 Tables\Columns\TextColumn::make('location')
                     ->label('Location')
-                    ->formatStateUsing(function ($state) {
-                        // Debug: log the raw state
-                        Log::info('Location column state:', ['state' => $state]);
-
-                        // Handle empty/null state
-                        if (empty($state) || $state === 'null') {
-                            return '—';
-                        }
-
-                        // If not an array, try to decode
-                        if (! is_array($state)) {
-                            $decoded = json_decode($state, true);
-                            if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
-                                Log::warning('Location column JSON decode failed', ['state' => $state, 'error' => json_last_error_msg()]);
-                                return '—';
+                    ->formatStateUsing(function ($state, $record) {
+                        $location = $record->getOriginal('location');
+                        if (is_string($location)) {
+                            $decoded = json_decode($location, true);
+                            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                                $location = $decoded;
                             }
-                            $state = $decoded;
                         }
-
-                        if (! isset($state['ip'])) {
-                            Log::warning('Location column missing IP', ['state' => $state]);
-                            return '—';
+                        if (is_array($location)) {
+                            $city = $location['city'] ?? null;
+                            $country = $location['country_name'] ?? $location['country'] ?? null;
+                            $prov = $location['state_prov'] ?? $location['state_name'] ?? null;
+                            $ip = $location['ip'] ?? null;
+                            return collect([$city, $prov, $country])->filter()->implode(', ') . ($ip ? " (IP: $ip)" : '');
                         }
-
-                        $city = $state['city'] ?? null;
-                        $country = $state['country_name'] ?? null;
-                        $emoji = $state['country_emoji'] ?? null;
-                        $ip = $state['ip'] ?? null;
-
-                        $location = collect([$city, $country])
-                            ->filter()
-                            ->implode(', ');
-
-                        return trim("{$location} {$emoji} (IP: {$ip})");
+                        return $location;
                     })
                     ->wrap()
                     ->searchable()
