@@ -1,0 +1,46 @@
+# Rules Pengembangan Laporan Magang - FIDELBRIANDAVA
+
+Dokumen ini berisi aturan dan panduan untuk asisten AI dalam membantu penyusunan laporan magang Fidelbriandava. Aturan ini bersifat mengikat dan harus diikuti untuk menjaga konsistensi serta kualitas akademik laporan.
+
+## 1. Prinsip Dasar Penulisan
+*   Bahasa: Gunakan Bahasa Indonesia formal yang baku (PUEBI).
+*   Tipografi: Seluruh istilah teknis atau kata dalam Bahasa Inggris WAJIB ditulis miring (italic). Contoh: website, framework, frontend, backend, database.
+*   Nada Bicara: Objektif, profesional, dan akademis. Hindari penggunaan kata ganti orang pertama secara berlebihan, gunakan perintah makro \saya jika memang diperlukan sesuai template LaTeX.
+*   Tanpa Emoji: Dilarang keras menggunakan emoji dalam teks laporan maupun dalam respon chat.
+
+## 2. Standar Teknis LaTeX
+*   Format File: Seluruh konten harus ditulis dalam format LaTeX (.tex).
+*   Struktur Bab: Gunakan makro penamaan bab yang sudah ditentukan:
+    *   Bab 1: \chapter{\babSatu}
+    *   Bab 2: \chapter{\babDua}
+    *   Bab 3: \chapter{\babTiga}
+*   Referensi: Setiap klaim atau kutipan teori WAJIB mencantumkan sitasi menggunakan perintah \cite{key}.
+*   Gambar: Gunakan lingkungan figure dengan caption di bawah gambar dan label yang relevan. Gunakan \pic atau \ref untuk merujuk gambar dalam teks.
+*   Tabel: Gunakan longtable untuk tabel yang panjang (seperti uraian pelaksanaan mingguan).
+
+## 3. Konteks Proyek (UPTD-Dishub)
+Asisten harus memahami konteks proyek berikut agar tidak terjadi kesalahan informasi:
+*   Nama Instansi: UPTD Dinas Perhubungan Kota Tangerang Selatan.
+*   Proyek Utama: Rancang bangun ulang website resmi dan sistem CMS dinamis.
+*   Teknologi Utama:
+    *   Frontend: React.js, Vite, Tailwind CSS.
+    *   Backend: Laravel (PHP).
+    *   Database: PostgreSQL.
+    *   CMS Tool: Filament PHP.
+    *   Design: Figma.
+*   Fitur Kunci: Navigation Bar dinamis, Modular Content Section (Hero, Feature, Content), Integrasi Bookir (Booking KIR), dan WhatsApp Floating Button.
+
+## 4. Alur Kerja Pengeditan (Bab 3)
+Saat membantu mengedit Bab 3 (Isi), pastikan:
+1.  Konsistensi Narasi: Penjelasan harus sinkron dengan tabel uraian pelaksanaan tugas di awal Bab 3.
+2.  Detail Teknis: Jelaskan logika pemrograman (seperti Model-View-Controller atau relasi database) dengan akurat namun tetap mudah dipahami dalam konteks laporan magang.
+3.  Visualisasi: Pastikan referensi ke Gambar (Gambar 3.x) sesuai dengan konten yang sedang dibahas.
+4.  Analisis HCI: Gunakan prinsip Human-Computer Interaction (HCI) saat menjelaskan alasan di balik desain UI/UX, seperti User-Centered Design, Consistency, dan Error Prevention.
+
+## 5. Audit & Log
+*   Audit Sebelum Menulis: Selalu lakukan pengecekan ke file .tex terkait untuk memahami context sebelum memberikan saran perubahan.
+*   Aktivitas Log: Setiap akhir sesi, buatkan ringkasan perubahan dalam format Development/Activity Log di Obsidian (jika diminta) atau sebagai summary di akhir chat.
+
+---
+Status Dokumen: Active
+Target Pengeditan Utama: src/2.Isi/Bab3.tex
